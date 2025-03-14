@@ -1,0 +1,80 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Character.h"
+#include "InputMappingContext.h"
+#include "PaperFlipbookComponent.h"
+#include "Camera/CameraComponent.h"
+#include "InputActionValue.h"
+#include "PaperPlayer.generated.h"
+
+class UCameraComponent;
+UCLASS()
+class QUACKPOCALYPSE_API APaperPlayer : public ACharacter
+{
+	GENERATED_BODY()
+
+public:
+	// Sets default values for this character's properties
+	APaperPlayer();
+
+	UPROPERTY(VisibleAnywhere, Category = "Component")
+	UPaperFlipbookComponent* FlipbookComponent;
+    
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UInputMappingContext* InputMap;
+    
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UInputAction* MoveVertAction;
+    	
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UInputAction* MoveDepthAction;
+    	
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UInputAction* JumpAction;
+    
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UInputAction* LookAction;
+    
+	UPROPERTY(EditAnywhere, Category = "Animations")
+	UPaperFlipbook* IdleFlipbook;
+    
+	UPROPERTY(EditAnywhere, Category = "Animations")
+	UPaperFlipbook* WalkFlipbook;
+    	
+	UPROPERTY(EditAnywhere, Category = "Animations")
+	UPaperFlipbook* JumpFlipbook;
+    
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Camera, meta = (AllowPrivateAccess = "true"))
+	UCameraComponent* FollowCamera;
+    
+	UPROPERTY(EditAnywhere, Category = "Input")
+	float RotationModifier;
+	
+	bool bIsFlipped = false;
+	bool bIsJumping = false;
+    
+    FRotator CameraDefaultRotation;
+    FRotator PlayerDefaultRotation;
+
+protected:
+	// Called when the game starts or when spawned
+	virtual void BeginPlay() override;
+	
+	void MoveDepth(const FInputActionValue& Value);
+    void MoveVert(const FInputActionValue& Value);
+    void Look(const FInputActionValue& Value);
+	void Jump() override;
+	void StopJumping() override;
+
+public:	
+	// Called every frame
+	virtual void Tick(float DeltaTime) override;
+
+	// Called to bind functionality to input
+	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+    
+    
+};

@@ -1,0 +1,167 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+
+#include "PaperPlayer.h"
+#include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
+#include "Camera/CameraComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
+
+// Sets default values
+APaperPlayer::APaperPlayer()
+{
+ 	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	PrimaryActorTick.bCanEverTick = true;
+	FlipbookComponent = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Flipbook"));
+	FlipbookComponent->SetupAttachment(RootComponent);
+	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
+	FollowCamera->SetupAttachment(RootComponent);
+	FollowCamera->bUsePawnControlRotation = true;
+	
+	GetCharacterMovement()->bOrientRotationToMovement = false;
+
+}
+
+// Called when the game starts or when spawned
+void APaperPlayer::BeginPlay()
+{
+	Super::BeginPlay();
+	CameraDefaultRotation = FollowCamera->GetComponentRotation();
+	PlayerDefaultRotation = FlipbookComponent->GetComponentRotation();
+	if(IdleFlipbook)
+	{
+		FlipbookComponent->SetFlipbook(IdleFlipbook);
+	}
+
+	APlayerController* PlayerController = Cast<APlayerController>(GetController());
+	if(PlayerController)
+	{
+		UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer());
+		if(Subsystem && InputMap)
+		{
+			Subsystem->AddMappingContext(InputMap, 0);
+		}
+	}
+}
+
+void APaperPlayer::MoveDepth(const FInputActionValue& Value)
+{
+	FVector2D MovementVector = Value.Get<FVector2D>();
+
+	if(!MovementVector.IsNearlyZero())
+	{
+		FVector MoveDirection = (MovementVector.Y * GetActorRightVector() + MovementVector.X * GetActorForwardVector());
+
+		MoveDirection.Z = 0.0f;
+		AddMovementInput(MoveDirection);
+
+		if(WalkFlipbook)
+		{
+			FlipbookComponent->SetFlipbook(WalkFlipbook);
+		}
+	}
+}
+
+void APaperPlayer::MoveVert(const FInputActionValue& Value)
+{
+	FVector2D MovementVector = Value.Get<FVector2D>();
+
+	if(!MovementVector.IsNearlyZero())
+	{
+		if (MovementVector.X < 0 && !bIsFlipped)
+		{
+			bIsFlipped = true;
+			UE_LOG(LogTemp,Warning, TEXT("FLIPPED"))
+			FlipbookComponent->SetRelativeRotation(PlayerDefaultRotation + FRotator(0,180,0));
+		}
+		else if(MovementVector.X > 0 && bIsFlipped)
+		{
+			bIsFlipped = false;
+			FlipbookComponent->SetRelativeRotation(PlayerDefaultRotation);
+		}
+		FVector MoveDirection = (MovementVector.X * GetActorRightVector() + MovementVector.Y * GetActorForwardVector());
+
+		MoveDirection.Z = 0.0f;
+		AddMovementInput(MoveDirection);
+	}
+	if(WalkFlipbook)
+	{
+		FlipbookComponent->SetFlipbook(WalkFlipbook);
+	}
+}
+
+void APaperPlayer::Look(const FInputActionValue& Value)
+{
+	FVector2D LookAxisVector = Value.Get<FVector2D>();
+
+	if (Controller != nullptr)
+	{
+		// add yaw and pitch input to controller
+		AddControllerYawInput(LookAxisVector.X/RotationModifier);
+	}
+}
+
+void APaperPlayer::Jump()
+{
+	Super::Jump();
+
+	if(JumpFlipbook)
+	{
+		FlipbookComponent->SetFlipbook(JumpFlipbook);
+	}
+}
+
+void APaperPlayer::StopJumping()
+{
+
+	Super::StopJumping();
+	if(bIsJumping && !GetCharacterMovement()->IsFalling())
+	{
+		bIsJumping = false;
+		FlipbookComponent->SetFlipbook(WalkFlipbook);
+	}
+}
+
+// Called every frame
+void APaperPlayer::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+	
+	if(GetVelocity().X == 0 && GetVelocity().Y == 0)
+	{
+		if(IdleFlipbook)
+		{
+			FlipbookComponent->SetFlipbook(IdleFlipbook);
+		}
+	}
+
+}
+
+// Called to bind functionality to input
+void APaperPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+	Super::SetupPlayerInputComponent(PlayerInputComponent);
+
+	UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent);
+	if(!EnhancedInputComponent){return;}
+	if(MoveVertAction)
+	{
+		EnhancedInputComponent->BindAction(MoveVertAction, ETriggerEvent::Triggered, this, &APaperPlayer::MoveVert);
+	}
+	if(MoveDepthAction)
+	{
+		EnhancedInputComponent->BindAction(MoveDepthAction, ETriggerEvent::Triggered, this, &APaperPlayer::MoveDepth);
+	}
+	if(LookAction)
+	{
+		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &APaperPlayer::Look);
+	}
+	if(JumpAction)
+	{
+		EnhancedInputComponent->BindAction(JumpAction,ETriggerEvent::Started,this, &APaperPlayer::Jump);
+		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Completed, this, &APaperPlayer::StopJumping);
+	}
+
+
+}
+
