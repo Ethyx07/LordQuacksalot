@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
+#include "WorldLogicManager.h"
 #include "WorldInstance.generated.h"
 
 /**
@@ -13,5 +14,22 @@ UCLASS()
 class QUACKPOCALYPSE_API UWorldInstance : public UGameInstance
 {
 	GENERATED_BODY()
+
+protected:
+	UPROPERTY(EditAnywhere)
+	TMap<FString, TSubclassOf<AWorldLogicManager>> WorldLogicManagers;
+
+	UPROPERTY()
+	AWorldLogicManager* CurrentWorldLogic;
+
+public:
+	virtual void Init() override;
+
+	UFUNCTION()
+	void SetCurrentWorldLogic(FString LevelKey);
+	void OnLevelLoaded(FString LevelKey);
+	
+
+	
 	
 };

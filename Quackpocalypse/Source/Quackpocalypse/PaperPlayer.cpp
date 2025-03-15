@@ -4,6 +4,7 @@
 #include "PaperPlayer.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
+#include "WorldInstance.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -16,9 +17,6 @@ APaperPlayer::APaperPlayer()
 	PrimaryActorTick.bCanEverTick = true;
 	FlipbookComponent = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Flipbook"));
 	FlipbookComponent->SetupAttachment(RootComponent);
-	// FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
-	// FollowCamera->SetupAttachment(RootComponent);
-	// FollowCamera->bUsePawnControlRotation = true;
 	
 	GetCharacterMovement()->bOrientRotationToMovement = false;
 
@@ -82,7 +80,6 @@ void APaperPlayer::MoveVert(const FInputActionValue& Value)
 		if (MovementVector.X < 0 && !bIsFlipped)
 		{
 			bIsFlipped = true;
-			UE_LOG(LogTemp,Warning, TEXT("FLIPPED"))
 			FlipbookComponent->SetRelativeRotation(PlayerDefaultRotation + FRotator(0,180,0));
 		}
 		else if(MovementVector.X > 0 && bIsFlipped)
@@ -115,7 +112,8 @@ void APaperPlayer::Look(const FInputActionValue& Value)
 void APaperPlayer::Jump()
 {
 	Super::Jump();
-
+	UWorldInstance* WorldInst = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
+	WorldInst->SetCurrentWorldLogic("West");
 	if(JumpFlipbook)
 	{
 		FlipbookComponent->SetFlipbook(JumpFlipbook);
