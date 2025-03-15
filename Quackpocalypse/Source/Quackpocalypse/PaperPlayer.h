@@ -47,15 +47,24 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Animations")
 	UPaperFlipbook* JumpFlipbook;
     
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Camera, meta = (AllowPrivateAccess = "true"))
-	UCameraComponent* FollowCamera;
+	/*UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Camera, meta = (AllowPrivateAccess = "true"))
+	UCameraComponent* FollowCamera;*/
     
 	UPROPERTY(EditAnywhere, Category = "Input")
 	float RotationModifier;
+
+	UPROPERTY(EditAnywhere, Category = "Camera")
+	FVector CameraOffsetLocation;
+
+	UPROPERTY(EditAnywhere, Category = "Camera")
+	FRotator CameraOffsetRotation;
 	
 	bool bIsFlipped = false;
 	bool bIsJumping = false;
-    
+
+	bool bFollowCamera = true;
+	
+	ACameraActor* FollowCamera;
     FRotator CameraDefaultRotation;
     FRotator PlayerDefaultRotation;
 

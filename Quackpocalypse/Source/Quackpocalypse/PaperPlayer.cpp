@@ -4,8 +4,10 @@
 #include "PaperPlayer.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
+#include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Kismet/GameplayStatics.h"
 
 // Sets default values
 APaperPlayer::APaperPlayer()
@@ -14,9 +16,9 @@ APaperPlayer::APaperPlayer()
 	PrimaryActorTick.bCanEverTick = true;
 	FlipbookComponent = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Flipbook"));
 	FlipbookComponent->SetupAttachment(RootComponent);
-	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
-	FollowCamera->SetupAttachment(RootComponent);
-	FollowCamera->bUsePawnControlRotation = true;
+	// FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
+	// FollowCamera->SetupAttachment(RootComponent);
+	// FollowCamera->bUsePawnControlRotation = true;
 	
 	GetCharacterMovement()->bOrientRotationToMovement = false;
 
@@ -26,7 +28,14 @@ APaperPlayer::APaperPlayer()
 void APaperPlayer::BeginPlay()
 {
 	Super::BeginPlay();
-	CameraDefaultRotation = FollowCamera->GetComponentRotation();
+	/*CameraDefaultRotation = FollowCamera->GetComponentRotation();*/
+	TArray<AActor*> CameraActor;
+	UGameplayStatics::GetAllActorsOfClassWithTag(GetWorld(), ACameraActor::StaticClass(), "FollowCamera", CameraActor);
+	if(CameraActor.Num() > 0)
+	{
+		FollowCamera = Cast<ACameraActor>(CameraActor[0]);
+		CameraDefaultRotation = FollowCamera->GetActorRotation();
+	}
 	PlayerDefaultRotation = FlipbookComponent->GetComponentRotation();
 	if(IdleFlipbook)
 	{
@@ -36,6 +45,8 @@ void APaperPlayer::BeginPlay()
 	APlayerController* PlayerController = Cast<APlayerController>(GetController());
 	if(PlayerController)
 	{
+		PlayerController->SetViewTargetWithBlend(FollowCamera, 0.1f);
+		
 		UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer());
 		if(Subsystem && InputMap)
 		{
@@ -126,6 +137,17 @@ void APaperPlayer::StopJumping()
 void APaperPlayer::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+	if(bFollowCamera)
+	{
+		FVector PlayerLocation = GetActorLocation();
+		FRotator PlayerRotation = GetActorRotation();
+		//FVector CameraLocation = FVector(PlayerLocation.X + CameraOffsetLocation.X, PlayerLocation.Y +CameraOffsetLocation.Y, CameraOffsetLocation.Z);
+		FVector CameraLocation = PlayerLocation + PlayerRotation.RotateVector(CameraOffsetLocation);
+		
+		FollowCamera->SetActorLocation(CameraLocation);
+		FollowCamera->SetActorRotation(PlayerRotation);
+	}
 	
 	if(GetVelocity().X == 0 && GetVelocity().Y == 0)
 	{
