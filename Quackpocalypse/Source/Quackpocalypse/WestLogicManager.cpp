@@ -4,23 +4,26 @@
 #include "WestLogicManager.h"
 
 #include "PaperPlayer.h"
+#include "GameFramework/PlayerStart.h"
 #include "Kismet/GameplayStatics.h"
 
 void AWestLogicManager::OnLevelStart()
 {
 	Super::OnLevelStart();
 	UE_LOG(LogTemp, Warning, TEXT("Cowboy moments"))
-	APaperPlayer* Player = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
-	Player->bFollowCamera = false;
+	APaperPlayer* TempPlayer = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
+	TempPlayer->bFollowCamera = false;
 
 	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
 
 	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
+	LevelPlayer = GetWorld()->SpawnActor<AWesternPlayer>(WesternPlayerClass);
+	LevelPlayer->SetActorLocation(PlayerStart->GetActorLocation());
+	TempPlayer->GetController()->Possess(LevelPlayer);
+	TempPlayer->Destroy();
 	PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
-
-	Player->SetActorLocation(CurrentCamera->GetActorLocation() - FVector(200,0,100));
 }
 
 void AWestLogicManager::CheckWinCondition()

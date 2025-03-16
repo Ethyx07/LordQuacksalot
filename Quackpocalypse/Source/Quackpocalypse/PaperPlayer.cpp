@@ -4,6 +4,7 @@
 #include "PaperPlayer.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
+#include "Interactable.h"
 #include "WorldInstance.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -17,6 +18,9 @@ APaperPlayer::APaperPlayer()
 	PrimaryActorTick.bCanEverTick = true;
 	FlipbookComponent = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Flipbook"));
 	FlipbookComponent->SetupAttachment(RootComponent);
+
+	InteractBox = CreateDefaultSubobject<UBoxComponent>(TEXT("Interact Box"));
+	InteractBox->SetupAttachment(FlipbookComponent);
 	
 	GetCharacterMovement()->bOrientRotationToMovement = false;
 
@@ -112,8 +116,6 @@ void APaperPlayer::Look(const FInputActionValue& Value)
 void APaperPlayer::Jump()
 {
 	Super::Jump();
-	UWorldInstance* WorldInst = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
-	WorldInst->SetCurrentWorldLogic("West");
 	if(JumpFlipbook)
 	{
 		FlipbookComponent->SetFlipbook(JumpFlipbook);
@@ -128,6 +130,32 @@ void APaperPlayer::StopJumping()
 	{
 		bIsJumping = false;
 		FlipbookComponent->SetFlipbook(WalkFlipbook);
+	}
+}
+
+void APaperPlayer::Interact()
+{
+	TArray<AActor*> OverlappingActors;
+	InteractBox->GetOverlappingActors(OverlappingActors);
+	
+	AActor* Interactable = nullptr;
+	float ClosestDist = FLT_MAX;
+	
+	for(AActor* InteractActor : OverlappingActors)
+	{
+		if(InteractActor->Implements<UInteractable>())
+		{
+			float Distance = FVector::Dist(InteractActor->GetActorLocation(), GetActorLocation());
+			if (Distance < ClosestDist)
+			{
+				ClosestDist = Distance;
+				Interactable = InteractActor;
+			}
+		}
+	}
+	if(Interactable)
+	{
+		IInteractable::Execute_Interact(Interactable, this);
 	}
 }
 
@@ -180,6 +208,10 @@ void APaperPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	{
 		EnhancedInputComponent->BindAction(JumpAction,ETriggerEvent::Started,this, &APaperPlayer::Jump);
 		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Completed, this, &APaperPlayer::StopJumping);
+	}
+	if(InteractAction)
+	{
+		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Triggered, this, &APaperPlayer::Interact);
 	}
 
 

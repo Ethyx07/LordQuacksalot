@@ -8,6 +8,7 @@
 #include "PaperFlipbookComponent.h"
 #include "Camera/CameraComponent.h"
 #include "InputActionValue.h"
+#include "Components/BoxComponent.h"
 #include "PaperPlayer.generated.h"
 
 class UCameraComponent;
@@ -22,6 +23,9 @@ public:
 
 	UPROPERTY(VisibleAnywhere, Category = "Component")
 	UPaperFlipbookComponent* FlipbookComponent;
+
+	UPROPERTY(EditAnywhere, Category = "Interact")
+	UBoxComponent* InteractBox;
     
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UInputMappingContext* InputMap;
@@ -37,6 +41,9 @@ public:
     
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UInputAction* LookAction;
+
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UInputAction* InteractAction;
     
 	UPROPERTY(EditAnywhere, Category = "Animations")
 	UPaperFlipbook* IdleFlipbook;
@@ -77,6 +84,7 @@ protected:
     void Look(const FInputActionValue& Value);
 	void Jump() override;
 	void StopJumping() override;
+	void Interact();
 
 public:	
 	// Called every frame

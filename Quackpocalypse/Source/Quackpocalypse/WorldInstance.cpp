@@ -28,7 +28,7 @@ void UWorldInstance::SetCurrentWorldLogic(FString LevelKey)
 		GetWorld()->GetTimerManager().SetTimer(LoadTimer, [this, LevelKey]()
 		{
 			OnLevelLoaded(LevelKey);
-		}, 5.0f, false);
+		}, 0.1f, false);
 	}
 }
 
