@@ -164,7 +164,7 @@ void APaperPlayer::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	if(bFollowCamera)
+	if(bFollowCamera && FollowCamera)
 	{
 		FVector PlayerLocation = GetActorLocation();
 		FRotator PlayerRotation = GetActorRotation();
@@ -173,6 +173,16 @@ void APaperPlayer::Tick(float DeltaTime)
 		
 		FollowCamera->SetActorLocation(CameraLocation);
 		FollowCamera->SetActorRotation(PlayerRotation);
+	}
+	else if(!FollowCamera)
+	{
+		TArray<AActor*> CameraActor;
+		UGameplayStatics::GetAllActorsOfClassWithTag(GetWorld(), ACameraActor::StaticClass(), "FollowCamera", CameraActor);
+		if(CameraActor.Num() > 0)
+		{
+			FollowCamera = Cast<ACameraActor>(CameraActor[0]);
+			CameraDefaultRotation = FollowCamera->GetActorRotation();
+		}
 	}
 	
 	if(GetVelocity().X == 0 && GetVelocity().Y == 0)
@@ -211,7 +221,7 @@ void APaperPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	}
 	if(InteractAction)
 	{
-		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Triggered, this, &APaperPlayer::Interact);
+		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Completed, this, &APaperPlayer::Interact);
 	}
 
 

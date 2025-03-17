@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "PaperPlayer.h"
 #include "WorldLogicManager.generated.h"
 
 UCLASS()
@@ -27,4 +28,10 @@ public:
 	virtual void OnLevelStart();
 	virtual void CheckWinCondition();
 	virtual void OnLevelEnd();
+	
+	UPROPERTY(EditAnywhere, Category = "SpawnInfo")
+	TSubclassOf<APaperPlayer> PlayerClass;
+
+	UPROPERTY(EditAnywhere, Category = "SpawnInfo")
+	APlayerStart* PlayerStart;
 };

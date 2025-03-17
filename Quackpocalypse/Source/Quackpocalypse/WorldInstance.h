@@ -22,12 +22,14 @@ protected:
 	UPROPERTY()
 	AWorldLogicManager* CurrentWorldLogic;
 
+	FString CurrentKey;
+
 public:
 	virtual void Init() override;
 
 	UFUNCTION()
-	void SetCurrentWorldLogic(FString LevelKey);
-	void OnLevelLoaded(FString LevelKey);
+	void SetCurrentWorldLogic(FString LevelKey, bool bReturningToLobby);
+	void OnLevelLoaded(FString LevelKey, bool bReturningToLobby);
 	
 
 	

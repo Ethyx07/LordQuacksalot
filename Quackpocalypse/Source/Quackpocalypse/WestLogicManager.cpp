@@ -19,7 +19,7 @@ void AWestLogicManager::OnLevelStart()
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
 
 	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
-	LevelPlayer = GetWorld()->SpawnActor<AWesternPlayer>(WesternPlayerClass);
+	LevelPlayer = GetWorld()->SpawnActor<AWesternPlayer>(PlayerClass);
 	LevelPlayer->SetActorLocation(PlayerStart->GetActorLocation());
 	TempPlayer->GetController()->Possess(LevelPlayer);
 	TempPlayer->Destroy();

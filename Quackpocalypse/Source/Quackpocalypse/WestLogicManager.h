@@ -39,8 +39,7 @@ class QUACKPOCALYPSE_API AWestLogicManager : public AWorldLogicManager
 	virtual void CheckWinCondition() override;
 	virtual void OnLevelEnd() override;
 
-	UPROPERTY(EditAnywhere, Category = "LevelStart")
-	APlayerStart* PlayerStart;
+	
 	
 	UPROPERTY(EditAnywhere)
 	TArray<FareaStruct> AreaData;
@@ -50,9 +49,7 @@ class QUACKPOCALYPSE_API AWestLogicManager : public AWorldLogicManager
 	ATriggerBox* CurrentBounds;
 	int CurrentGoal;
 	ACameraActor* CurrentCamera;
-
-	UPROPERTY(EditAnywhere)
-	TSubclassOf<AWesternPlayer> WesternPlayerClass;
+	
 	
 	AWesternPlayer* LevelPlayer;
 	

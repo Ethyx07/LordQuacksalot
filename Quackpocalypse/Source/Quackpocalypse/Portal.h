@@ -20,6 +20,9 @@ public:
 	FString LevelKey;
 
 	UPROPERTY(EditAnywhere)
+	bool bReturningToLobby = false;
+
+	UPROPERTY(EditAnywhere)
 	UStaticMeshComponent* PortalComponent;
 
 protected:

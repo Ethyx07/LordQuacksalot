@@ -3,17 +3,18 @@
 
 #include "WorldInstance.h"
 
+#include "LobbyLogicManager.h"
 #include "Kismet/GameplayStatics.h"
 
 
 void UWorldInstance::Init()
 {
 	Super::Init();
-	UE_LOG(LogTemp, Warning, TEXT("Initialised"))
+	SetCurrentWorldLogic("Lobby", false);
 	
 }
 
-void UWorldInstance::SetCurrentWorldLogic(FString LevelKey)
+void UWorldInstance::SetCurrentWorldLogic(FString LevelKey, bool bReturningToLobby)
 {
 	if(WorldLogicManagers.Contains(LevelKey))
 	{
@@ -22,23 +23,39 @@ void UWorldInstance::SetCurrentWorldLogic(FString LevelKey)
 		{
 			CurrentWorldLogic = nullptr;
 		}
+		
 		FTimerHandle LoadTimer;
 		FLatentActionInfo LatentInfo;
-		UGameplayStatics::LoadStreamLevel(this, "West", true, true, LatentInfo);
-		GetWorld()->GetTimerManager().SetTimer(LoadTimer, [this, LevelKey]()
+		UGameplayStatics::LoadStreamLevel(this, FName(LevelKey), true, true, LatentInfo);
+		GetWorld()->GetTimerManager().SetTimer(LoadTimer, [this, LevelKey, bReturningToLobby]()
 		{
-			OnLevelLoaded(LevelKey);
-		}, 0.1f, false);
+			OnLevelLoaded(LevelKey, bReturningToLobby);
+		}, 0.2f, false);
 	}
 }
 
-void UWorldInstance::OnLevelLoaded(FString LevelKey)
+void UWorldInstance::OnLevelLoaded(FString LevelKey, bool bReturningToLobby)
 {
 	TArray<AActor*> WorldLogic;
 	UGameplayStatics::GetAllActorsOfClassWithTag(GetWorld(), AWorldLogicManager::StaticClass(), FName(LevelKey), WorldLogic);
+
 	CurrentWorldLogic = Cast<AWorldLogicManager>(WorldLogic[0]);
 	WorldLogic.Empty();
-		
-	CurrentWorldLogic->OnLevelStart();
+
+	FLatentActionInfo LatentInfo;
+	if(WorldLogicManagers.Contains(CurrentKey))
+	{
+		UGameplayStatics::UnloadStreamLevel(this, FName(CurrentKey), LatentInfo, true);
+	}
+	CurrentKey = LevelKey;
+	if(bReturningToLobby)
+	{
+		Cast<ALobbyLogicManager>(CurrentWorldLogic)->OnLevelReturn();
+	}
+	else
+	{
+		CurrentWorldLogic->OnLevelStart();
+	}
+	
 }
 
