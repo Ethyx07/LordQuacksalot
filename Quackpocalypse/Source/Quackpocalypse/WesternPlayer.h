@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "PaperPlayer.h"
+#include "Engine/TriggerBox.h"
 #include "WesternPlayer.generated.h"
 
 /**
@@ -21,4 +22,11 @@ public:
 	UPaperFlipbookComponent* GunFlipbook;
 
 	virtual void Tick(float DeltaSeconds) override;
+	
+	void SetAreaBounds(ATriggerBox* Bounds);
+
+	ATriggerBox* CurrentBounds;
+	
+	float yMinBounds;
+	float yMaxBounds;
 };

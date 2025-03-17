@@ -24,6 +24,8 @@ void AWestLogicManager::OnLevelStart()
 	TempPlayer->GetController()->Possess(LevelPlayer);
 	TempPlayer->Destroy();
 	PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
+
+	LevelPlayer->SetAreaBounds(CurrentBounds);
 }
 
 void AWestLogicManager::CheckWinCondition()
