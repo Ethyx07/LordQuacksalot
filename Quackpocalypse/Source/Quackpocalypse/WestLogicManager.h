@@ -26,6 +26,9 @@ struct FareaStruct
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "AreaData")
 	ATriggerBox* AreaBounds;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "AreaData")
+	ATriggerBox* ExitBox;
 	
 };
 
@@ -38,6 +41,10 @@ public:
 	virtual void OnLevelStart() override;
 	virtual void CheckWinCondition() override;
 	virtual void OnLevelEnd() override;
+	void LoadNextSection();
+	void LoadFinalSection();
+	UFUNCTION()
+	void OnExitBoxEntered(AActor* BoxActor, AActor* OverlappedActor);
 
 	FVector GetCurrentCameraPos();
 
@@ -49,11 +56,13 @@ public:
 	int CurrentAreaIndex = 0;
 
 	ATriggerBox* CurrentBounds;
+	ATriggerBox* CurrentExitBox;
 	int CurrentGoal;
 	ACameraActor* CurrentCamera;
 	
 	
 	AWesternPlayer* LevelPlayer;
+	APlayerController* PlayerController;
 	
 	
 };

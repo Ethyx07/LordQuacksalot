@@ -17,25 +17,84 @@ void AWestLogicManager::OnLevelStart()
 	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
+	CurrentExitBox = AreaData[CurrentAreaIndex].ExitBox;
 
-	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
+	PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
 	LevelPlayer = GetWorld()->SpawnActor<AWesternPlayer>(PlayerClass);
 	LevelPlayer->SetActorLocation(PlayerStart->GetActorLocation());
+	
 	TempPlayer->GetController()->Possess(LevelPlayer);
 	TempPlayer->Destroy();
+	
 	PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
 
 	LevelPlayer->SetAreaBounds(CurrentBounds);
+
+	if(CurrentExitBox)
+	{
+		CurrentExitBox->OnActorBeginOverlap.AddDynamic(this, &AWestLogicManager::OnExitBoxEntered);
+	}
 }
 
 void AWestLogicManager::CheckWinCondition()
 {
 	Super::CheckWinCondition();
+	if(LevelPlayer->CurrentKills >= CurrentGoal)
+	{
+		
+	}
 }
 
 void AWestLogicManager::OnLevelEnd()
 {
 	Super::OnLevelEnd();
+}
+
+void AWestLogicManager::LoadNextSection()
+{
+	CurrentExitBox->OnActorBeginOverlap.RemoveDynamic(this, &AWestLogicManager::OnExitBoxEntered);
+	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
+	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
+	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
+	CurrentExitBox = AreaData[CurrentAreaIndex].ExitBox;
+
+	PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
+	LevelPlayer->SetAreaBounds(CurrentBounds);
+
+	CurrentExitBox->OnActorBeginOverlap.AddDynamic(this, &AWestLogicManager::OnExitBoxEntered);
+	
+}
+
+void AWestLogicManager::LoadFinalSection()
+{
+	CurrentAreaIndex = AreaData.Num() - 1;
+	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
+	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
+	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
+
+	PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
+	LevelPlayer->SetAreaBounds(CurrentBounds);
+	
+	
+}
+
+void AWestLogicManager::OnExitBoxEntered(AActor* BoxActor, AActor* OverlappedActor)
+{
+	if(OverlappedActor == LevelPlayer)
+	{
+		if(LevelPlayer->CurrentKills >= CurrentGoal)
+		{
+			CurrentAreaIndex += 1;
+			if(CurrentAreaIndex >= AreaData.Num() - 1)
+			{
+				LoadFinalSection();
+			}
+			else
+			{
+				LoadNextSection();
+			}
+		}
+	}
 }
 
 FVector AWestLogicManager::GetCurrentCameraPos()

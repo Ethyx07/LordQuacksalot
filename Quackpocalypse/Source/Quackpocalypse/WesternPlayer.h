@@ -38,6 +38,7 @@ public:
 	
 	float yMinBounds;
 	float yMaxBounds;
+	int CurrentKills = 0;
 };
 
 

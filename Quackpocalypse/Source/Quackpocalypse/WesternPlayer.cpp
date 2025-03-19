@@ -78,9 +78,13 @@ void AWesternPlayer::Shoot()
 	if(HitActor)
 	{
 		UE_LOG(LogTemp, Warning, TEXT("%s"), *HitActor->GetName());
+		CurrentKills += 1;
+		LogicManager->CheckWinCondition();
 	}
 	
 }
+
+
 
 AActor* AWesternPlayer::HitTarget(FVector StartLocation, FVector EndLocation)
 {
