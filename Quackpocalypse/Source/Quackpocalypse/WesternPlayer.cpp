@@ -1,8 +1,20 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "WesternPlayer.h"
-#include "Engine/TriggerBox.h"
 
+#include "EnhancedInputComponent.h"
+#include "WestLogicManager.h"
+#include "WorldInstance.h"
+#include "Engine/TriggerBox.h"
+#include "Kismet/GameplayStatics.h"
+
+
+void AWesternPlayer::BeginPlay()
+{
+	Super::BeginPlay();
+	UGameplayStatics::GetPlayerController(GetWorld(), 0)->bShowMouseCursor = true;
+	
+}
 
 void AWesternPlayer::Tick(float DeltaSeconds)
 {
@@ -29,7 +41,61 @@ void AWesternPlayer::Tick(float DeltaSeconds)
 	
 }
 
+void AWesternPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+	Super::SetupPlayerInputComponent(PlayerInputComponent);
+	UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent);
+	if(ShootAction)
+	{
+		EnhancedInputComponent->BindAction(ShootAction, ETriggerEvent::Completed, this, &AWesternPlayer::Shoot);
+	}
+}
+
 void AWesternPlayer::SetAreaBounds(ATriggerBox* Bounds)
 {
 	CurrentBounds = Bounds;
+}
+
+void AWesternPlayer::Shoot()
+{
+	APlayerController* PlayerController = Cast<APlayerController>(GetController());
+	float MouseX, MouseY;
+	PlayerController->GetMousePosition(MouseX, MouseY);
+
+	FVector WorldLocation, WorldDirection;
+	PlayerController->DeprojectScreenPositionToWorld(MouseX, MouseY, WorldLocation, WorldDirection);
+	
+	UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
+	AWestLogicManager* LogicManager = Cast<AWestLogicManager>(WorldInstance->GetCurrentLogic());
+
+	FVector CameraLocation = LogicManager->GetCurrentCameraPos();
+
+	FVector StartLocation = WorldLocation;
+	StartLocation.X = CameraLocation.X;
+	//UE_LOG(LogTemp, Warning, TEXT("X: %f, Y: %f, Z: %f"), StartLocation.X, StartLocation.Y, StartLocation.Z);
+
+	AActor* HitActor = HitTarget(StartLocation, StartLocation + (WorldDirection * 10000.0f));
+	if(HitActor)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("%s"), *HitActor->GetName());
+	}
+	
+}
+
+AActor* AWesternPlayer::HitTarget(FVector StartLocation, FVector EndLocation)
+{
+	FHitResult HitResult;
+	FCollisionQueryParams QueryParams;
+	QueryParams.AddIgnoredActor(this);
+
+	bool bHit = GetWorld()->LineTraceSingleByChannel(
+	  HitResult,
+	  StartLocation,
+	  EndLocation,
+	  ECC_Visibility, // Use visibility channel for hits
+	  QueryParams
+  );
+
+	DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Red, false, 2.0, 0, 2.0);
+	return HitResult.GetActor();
 }

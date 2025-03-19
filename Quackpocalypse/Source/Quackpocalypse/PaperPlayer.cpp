@@ -55,6 +55,7 @@ void APaperPlayer::BeginPlay()
 			Subsystem->AddMappingContext(InputMap, 0);
 		}
 	}
+	UGameplayStatics::GetPlayerController(GetWorld(), 0)->bShowMouseCursor = false;
 }
 
 void APaperPlayer::MoveDepth(const FInputActionValue& Value)

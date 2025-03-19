@@ -37,3 +37,15 @@ void AWestLogicManager::OnLevelEnd()
 {
 	Super::OnLevelEnd();
 }
+
+FVector AWestLogicManager::GetCurrentCameraPos()
+{
+	if(CurrentCamera)
+	{
+		return CurrentCamera->GetActorLocation();
+	}
+	return FVector(0,0,0);
+	
+}
+
+

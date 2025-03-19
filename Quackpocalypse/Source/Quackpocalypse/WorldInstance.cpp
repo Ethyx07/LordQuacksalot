@@ -59,3 +59,8 @@ void UWorldInstance::OnLevelLoaded(FString LevelKey, bool bReturningToLobby)
 	
 }
 
+AWorldLogicManager* UWorldInstance::GetCurrentLogic()
+{
+	return CurrentWorldLogic;
+}
+

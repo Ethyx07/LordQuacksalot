@@ -34,10 +34,12 @@ class QUACKPOCALYPSE_API AWestLogicManager : public AWorldLogicManager
 {
 
 	GENERATED_BODY()
-
+public:
 	virtual void OnLevelStart() override;
 	virtual void CheckWinCondition() override;
 	virtual void OnLevelEnd() override;
+
+	FVector GetCurrentCameraPos();
 
 	
 	

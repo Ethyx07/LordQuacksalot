@@ -21,12 +21,23 @@ public:
 	UPROPERTY(EditAnywhere, Category = "WeaponAttachment")
 	UPaperFlipbookComponent* GunFlipbook;
 
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UInputAction* ShootAction;
+
+	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
+	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 	
 	void SetAreaBounds(ATriggerBox* Bounds);
+	void Shoot();
+
+	AActor* HitTarget(FVector StartLocation, FVector EndLocation);
+	
 
 	ATriggerBox* CurrentBounds;
 	
 	float yMinBounds;
 	float yMaxBounds;
 };
+
+

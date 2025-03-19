@@ -30,6 +30,8 @@ public:
 	UFUNCTION()
 	void SetCurrentWorldLogic(FString LevelKey, bool bReturningToLobby);
 	void OnLevelLoaded(FString LevelKey, bool bReturningToLobby);
+
+	AWorldLogicManager* GetCurrentLogic();
 	
 
 	
