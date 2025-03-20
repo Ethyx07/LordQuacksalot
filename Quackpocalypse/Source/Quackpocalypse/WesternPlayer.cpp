@@ -1,3 +1,4 @@
+
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "WesternPlayer.h"
@@ -13,6 +14,7 @@ void AWesternPlayer::BeginPlay()
 {
 	Super::BeginPlay();
 	UGameplayStatics::GetPlayerController(GetWorld(), 0)->bShowMouseCursor = true;
+	UGameplayStatics::GetPlayerController(GetWorld(), 0)->CurrentMouseCursor = EMouseCursor::Crosshairs;
 	
 }
 

@@ -45,6 +45,7 @@ void APaperPlayer::BeginPlay()
 	}
 
 	APlayerController* PlayerController = Cast<APlayerController>(GetController());
+	UGameplayStatics::GetPlayerController(GetWorld(), 0)->CurrentMouseCursor = EMouseCursor::Default;
 	if(PlayerController)
 	{
 		PlayerController->SetViewTargetWithBlend(FollowCamera, 0.1f);
