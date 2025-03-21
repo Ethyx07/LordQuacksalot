@@ -18,10 +18,16 @@ class QUACKPOCALYPSE_API AWesternPlayer : public APaperPlayer
 	GENERATED_BODY()
 
 public:
-
+	AWesternPlayer();
 	
 	UPROPERTY(EditAnywhere, Category = "WeaponAttachment")
 	UPaperFlipbookComponent* GunFlipbook;
+
+	UPROPERTY(EditAnywhere, Category = "WeaponAttachment")
+	UPaperFlipbook* ReloadFlipbook;
+
+	UPROPERTY(EditAnywhere, Category = "WeaponAttachment")
+	UPaperFlipbook* DefaultGunFlipbook;
 
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UInputAction* ShootAction;

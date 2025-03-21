@@ -15,7 +15,9 @@ void UCrosshairWidget::ReloadComplete()
 {
 	if(Owner)
 	{
-		Cast<AWesternPlayer>(Owner)->bCanFire = true;
+		AWesternPlayer* Player = Cast<AWesternPlayer>(Owner);
+		Player->bCanFire = true;
+		Player->GunFlipbook->SetFlipbook(Player->DefaultGunFlipbook);
 	}
 }
 

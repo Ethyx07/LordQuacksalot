@@ -13,6 +13,13 @@
 #include "Kismet/GameplayStatics.h"
 
 
+AWesternPlayer::AWesternPlayer() : Super()
+{
+	
+	GunFlipbook = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Gun"));
+	GunFlipbook->SetupAttachment(FlipbookComponent);
+}
+
 void AWesternPlayer::BeginPlay()
 {
 	Super::BeginPlay();
@@ -75,6 +82,7 @@ void AWesternPlayer::Shoot()
 {
 	if(bCanFire)
 	{
+		GunFlipbook->SetFlipbook(ReloadFlipbook);
 		bCanFire = false;
 		APlayerController* PlayerController = Cast<APlayerController>(GetController());
 		float MouseX, MouseY;
