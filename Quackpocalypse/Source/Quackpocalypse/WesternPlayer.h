@@ -5,6 +5,8 @@
 #include "CoreMinimal.h"
 #include "PaperPlayer.h"
 #include "Engine/TriggerBox.h"
+#include "Blueprint/UserWidget.h"
+#include "Animation/WidgetAnimation.h"
 #include "WesternPlayer.generated.h"
 
 /**
@@ -24,6 +26,12 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UInputAction* ShootAction;
 
+	UPROPERTY(EditAnywhere, Category = "Crosshair")
+	UUserWidget* CrosshairWidget;
+
+	UPROPERTY(EditAnywhere, Category = "Crosshair")
+	TSubclassOf<UUserWidget> CrosshairClass;
+
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
@@ -39,6 +47,7 @@ public:
 	float yMinBounds;
 	float yMaxBounds;
 	int CurrentKills = 0;
+	bool bCanFire = true;
 };
 
 
