@@ -18,6 +18,7 @@ AWesternPlayer::AWesternPlayer() : Super()
 	
 	GunFlipbook = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Gun"));
 	GunFlipbook->SetupAttachment(FlipbookComponent);
+
 }
 
 void AWesternPlayer::BeginPlay()
