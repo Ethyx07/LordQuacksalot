@@ -54,6 +54,12 @@ public:
     	
 	UPROPERTY(EditAnywhere, Category = "Animations")
 	UPaperFlipbook* JumpFlipbook;
+
+	UPROPERTY(EditAnywhere, Category = "Animations")
+	UPaperFlipbook* FallFlipbook;
+	
+	UPROPERTY(EditAnywhere, Category = "Animations")
+	UPaperFlipbook* LandFlipbook;
     
 	/*UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Camera, meta = (AllowPrivateAccess = "true"))
 	UCameraComponent* FollowCamera;*/
@@ -94,6 +100,8 @@ protected:
 	void Jump() override;
 	void StopJumping() override;
 	void Interact();
+
+	void Falling() override;
 	
 
 public:	
