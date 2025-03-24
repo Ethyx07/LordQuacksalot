@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "DialogueWidget.h"
 #include "GameFramework/Character.h"
 #include "InputMappingContext.h"
 #include "PaperFlipbookComponent.h"
@@ -65,6 +66,12 @@ public:
 
 	UPROPERTY(EditAnywhere, Category = "Camera")
 	FRotator CameraOffsetRotation;
+
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<UDialogueWidget> DialogueClass;
+
+	UPROPERTY()
+	UDialogueWidget* DialogueWidget;
 	
 	bool bIsFlipped = false;
 	bool bIsJumping = false;
@@ -74,6 +81,8 @@ public:
 	ACameraActor* FollowCamera;
     FRotator CameraDefaultRotation;
     FRotator PlayerDefaultRotation;
+
+	APlayerController* MainPlayerController;
 
 protected:
 	// Called when the game starts or when spawned
@@ -85,6 +94,7 @@ protected:
 	void Jump() override;
 	void StopJumping() override;
 	void Interact();
+	
 
 public:	
 	// Called every frame
@@ -92,6 +102,6 @@ public:
 
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
-    
+	virtual void ClearViewport();
     
 };

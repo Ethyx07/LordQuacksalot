@@ -30,7 +30,7 @@ APaperPlayer::APaperPlayer()
 void APaperPlayer::BeginPlay()
 {
 	Super::BeginPlay();
-	/*CameraDefaultRotation = FollowCamera->GetComponentRotation();*/
+	
 	TArray<AActor*> CameraActor;
 	UGameplayStatics::GetAllActorsOfClassWithTag(GetWorld(), ACameraActor::StaticClass(), "FollowCamera", CameraActor);
 	if(CameraActor.Num() > 0)
@@ -44,19 +44,27 @@ void APaperPlayer::BeginPlay()
 		FlipbookComponent->SetFlipbook(IdleFlipbook);
 	}
 
-	APlayerController* PlayerController = Cast<APlayerController>(GetController());
-	UGameplayStatics::GetPlayerController(GetWorld(), 0)->CurrentMouseCursor = EMouseCursor::Default;
-	if(PlayerController)
+	MainPlayerController = Cast<APlayerController>(UGameplayStatics::GetPlayerController(GetWorld(), 0));
+	MainPlayerController->CurrentMouseCursor = EMouseCursor::Default;
+	if(MainPlayerController)
 	{
-		PlayerController->SetViewTargetWithBlend(FollowCamera, 0.1f);
+		MainPlayerController->SetViewTargetWithBlend(FollowCamera, 0.1f);
+		MainPlayerController->SetShowMouseCursor(false);
+		if(DialogueClass)
+		{
+			DialogueWidget = CreateWidget<UDialogueWidget>(MainPlayerController, DialogueClass);
+			if(DialogueWidget)
+			{
+				DialogueWidget->AddToViewport();
+			}
 		
-		UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer());
+		}
+		UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(MainPlayerController->GetLocalPlayer());
 		if(Subsystem && InputMap)
 		{
 			Subsystem->AddMappingContext(InputMap, 0);
 		}
 	}
-	UGameplayStatics::GetPlayerController(GetWorld(), 0)->bShowMouseCursor = false;
 }
 
 void APaperPlayer::MoveDepth(const FInputActionValue& Value)
@@ -158,6 +166,14 @@ void APaperPlayer::Interact()
 	if(Interactable)
 	{
 		IInteractable::Execute_Interact(Interactable, this);
+	}
+}
+
+void APaperPlayer::ClearViewport()
+{
+	if(DialogueWidget)
+	{
+		DialogueWidget->RemoveFromParent();
 	}
 }
 

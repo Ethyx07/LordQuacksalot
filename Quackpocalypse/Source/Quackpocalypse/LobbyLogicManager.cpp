@@ -31,4 +31,5 @@ void ALobbyLogicManager::OnLevelReturn()
 	TempPlayer->GetController()->Possess(Player);
 	TempPlayer->Destroy();
 	PlayerController->SetViewTargetWithBlend(Player->FollowCamera, 0.5);
+	Player->DialogueWidget->DialogueText->SetText(FText::FromString("BEEENNNSAASS"));
 }

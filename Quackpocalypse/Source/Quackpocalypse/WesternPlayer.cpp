@@ -24,15 +24,15 @@ AWesternPlayer::AWesternPlayer() : Super()
 void AWesternPlayer::BeginPlay()
 {
 	Super::BeginPlay();
-	UGameplayStatics::GetPlayerController(GetWorld(), 0)->bShowMouseCursor = true;
-	UGameplayStatics::GetPlayerController(GetWorld(), 0)->CurrentMouseCursor = EMouseCursor::None; //Setting mouse cursor widget, needs to be custom widget for animations
+	MainPlayerController->bShowMouseCursor = true;
+	MainPlayerController->CurrentMouseCursor = EMouseCursor::None; //Setting mouse cursor widget, needs to be custom widget for animations
 	if(CrosshairClass)
 	{
-		CrosshairWidget = CreateWidget<UUserWidget>(UGameplayStatics::GetPlayerController(GetWorld(), 0), CrosshairClass);
+		CrosshairWidget = CreateWidget<UCrosshairWidget>(MainPlayerController, CrosshairClass);
 		if(CrosshairWidget)
 		{
 			CrosshairWidget->AddToViewport();
-			Cast<UCrosshairWidget>(CrosshairWidget)->Owner = this;
+			CrosshairWidget->Owner = this;
 		}
 		
 	}
@@ -71,6 +71,18 @@ void AWesternPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 	if(ShootAction)
 	{
 		EnhancedInputComponent->BindAction(ShootAction, ETriggerEvent::Completed, this, &AWesternPlayer::Shoot);
+	}
+}
+
+void AWesternPlayer::ClearViewport()
+{
+	if(DialogueWidget)
+	{
+		DialogueWidget->RemoveFromParent();
+	}
+	if(CrosshairWidget)
+	{
+		CrosshairWidget->RemoveFromParent();
 	}
 }
 

@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "CrosshairWidget.h"
 #include "PaperPlayer.h"
 #include "Engine/TriggerBox.h"
 #include "Blueprint/UserWidget.h"
@@ -32,15 +33,17 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UInputAction* ShootAction;
 
-	UPROPERTY(EditAnywhere, Category = "Crosshair")
-	UUserWidget* CrosshairWidget;
+	UPROPERTY()
+	UCrosshairWidget* CrosshairWidget;
 
 	UPROPERTY(EditAnywhere, Category = "Crosshair")
-	TSubclassOf<UUserWidget> CrosshairClass;
+	TSubclassOf<UCrosshairWidget> CrosshairClass;
 
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+
+	virtual void ClearViewport() override;
 	
 	void SetAreaBounds(ATriggerBox* Bounds);
 	void Shoot();

@@ -16,6 +16,15 @@ void UWorldInstance::Init()
 
 void UWorldInstance::SetCurrentWorldLogic(FString LevelKey, bool bReturningToLobby)
 {
+	if(GetWorld()->GetFirstPlayerController())
+	{
+		APaperPlayer* Player = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
+		if(Player)
+		{
+			Player->ClearViewport();
+		}
+	}
+	
 	if(WorldLogicManagers.Contains(LevelKey))
 	{
 		UE_LOG(LogTemp, Warning, TEXT ("%s"), *LevelKey)
