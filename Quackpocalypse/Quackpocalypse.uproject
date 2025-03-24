@@ -24,19 +24,11 @@
 		},
 		{
 			"Name": "FMODStudio",
-<<<<<<< Updated upstream
 			"Enabled": true
 		},
 		{
 			"Name": "FMODStudioNiagara",
 			"Enabled": true
-=======
-			"Enabled": false
-		},
-		{
-			"Name": "FMODStudioNiagara",
-			"Enabled": false
->>>>>>> Stashed changes
 		}
 	]
 }

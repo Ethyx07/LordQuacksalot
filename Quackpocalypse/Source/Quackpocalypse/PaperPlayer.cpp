@@ -126,7 +126,6 @@ void APaperPlayer::Look(const FInputActionValue& Value)
 void APaperPlayer::Jump()
 {
 	Super::Jump();
-	bIsJumping = true;
 	if(JumpFlipbook)
 	{
 		FlipbookComponent->SetFlipbook(JumpFlipbook);
@@ -140,7 +139,7 @@ void APaperPlayer::StopJumping()
 	if(bIsJumping && !GetCharacterMovement()->IsFalling())
 	{
 		bIsJumping = false;
-		FlipbookComponent->SetFlipbook(LandFlipbook);
+		FlipbookComponent->SetFlipbook(WalkFlipbook);
 	}
 }
 
@@ -167,15 +166,6 @@ void APaperPlayer::Interact()
 	if(Interactable)
 	{
 		IInteractable::Execute_Interact(Interactable, this);
-	}
-}
-
-void APaperPlayer::Falling()
-{
-	Super::Falling();
-	if(FallFlipbook && GetVelocity().Z <= 0 )
-	{
-		FlipbookComponent->SetFlipbook(FallFlipbook);
 	}
 }
 
@@ -213,7 +203,7 @@ void APaperPlayer::Tick(float DeltaTime)
 		}
 	}
 	
-	if(GetVelocity().X == 0 && GetVelocity().Y == 0 && !bIsJumping)
+	if(GetVelocity().X == 0 && GetVelocity().Y == 0)
 	{
 		if(IdleFlipbook)
 		{
@@ -229,10 +219,7 @@ void APaperPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
 	UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent);
-	if(!EnhancedInputComponent)
-	{
-		return;
-	}
+	if(!EnhancedInputComponent){return;}
 	if(MoveVertAction)
 	{
 		EnhancedInputComponent->BindAction(MoveVertAction, ETriggerEvent::Triggered, this, &APaperPlayer::MoveVert);
