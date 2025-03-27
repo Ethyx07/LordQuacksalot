@@ -78,7 +78,7 @@ void APaperPlayer::MoveDepth(const FInputActionValue& Value)
 		MoveDirection.Z = 0.0f;
 		AddMovementInput(MoveDirection);
 
-		if(WalkFlipbook && !bIsJumping) //Walk anim only used when not jumping
+		if(WalkFlipbook && CurrentMovementState != CharacterMovementState::Jump) //Walk anim only used when not jumping
 		{
 			FlipbookComponent->SetFlipbook(WalkFlipbook);
 		}
@@ -106,7 +106,7 @@ void APaperPlayer::MoveVert(const FInputActionValue& Value)
 		MoveDirection.Z = 0.0f;
 		AddMovementInput(MoveDirection);
 	}
-	if(WalkFlipbook && !bIsJumping)
+	if(WalkFlipbook && CurrentMovementState != CharacterMovementState::Jump)
 	{
 		FlipbookComponent->SetFlipbook(WalkFlipbook);
 	}
@@ -129,7 +129,7 @@ void APaperPlayer::Jump()
 	if(JumpFlipbook)
 	{
 		FlipbookComponent->SetFlipbook(JumpFlipbook);
-		bIsJumping = true;
+		CurrentMovementState = CharacterMovementState::Jump;
 	}
 }
 
@@ -166,6 +166,21 @@ void APaperPlayer::Interact()
 	}
 }
 
+void APaperPlayer::Dashing()
+{
+	CurrentMovementState = CharacterMovementState::Dash;
+	FVector ForwardDirection = GetVelocity();
+	ForwardDirection.Z = 0;
+	ForwardDirection.Normalize();
+	LaunchCharacter(ForwardDirection * DashDistance, true, false);
+	GetWorld()->GetTimerManager().SetTimer(PlayerTimer, this, &APaperPlayer::ResetMovementState, 0.5f, false);
+}
+
+void APaperPlayer::ResetMovementState()
+{
+	CurrentMovementState = CharacterMovementState::Neutral;
+}
+
 void APaperPlayer::ClearViewport()
 {
 	if(DialogueWidget)
@@ -177,8 +192,8 @@ void APaperPlayer::ClearViewport()
 // Called every frame
 void APaperPlayer::Tick(float DeltaTime)
 {
+	
 	Super::Tick(DeltaTime);
-	UE_LOG(LogTemp, Warning, TEXT("%p"), FlipbookComponent->GetFlipbook())
 	if(bFollowCamera && FollowCamera)
 	{
 		FVector PlayerLocation = GetActorLocation();
@@ -200,29 +215,29 @@ void APaperPlayer::Tick(float DeltaTime)
 		}
 	}
 	
-	if(GetVelocity().X == 0 && GetVelocity().Y == 0 && !bIsJumping)
+	if(GetVelocity().X == 0 && GetVelocity().Y == 0 && CurrentMovementState != CharacterMovementState::Jump)
 	{
 		if(IdleFlipbook)
 		{
 			FlipbookComponent->SetFlipbook(IdleFlipbook);
 		}
 	}
-	if(GetVelocity().Z < 0) //Checks if player is falling and plays falling portion of animation
+	if(GetVelocity().Z < 0 && CurrentMovementState != CharacterMovementState::Dash) //Checks if player is falling and plays falling portion of animation
 	{
-		bIsJumping = true;
+		CurrentMovementState = CharacterMovementState::Jump;
 		if(FallFlipbook)
 		{
 			FlipbookComponent->SetFlipbook(FallFlipbook);
 		}
 	}
-	else if(GetVelocity().Z == 0 && bIsJumping) //Only plays if player has jumped or had been falling and landed
+	else if(GetVelocity().Z == 0 && CurrentMovementState == CharacterMovementState::Jump) //Only plays if player has jumped or had been falling and landed
 	{
 		
 		FlipbookComponent->SetFlipbook(LandFlipbook);
 		landDelay += DeltaTime; //Using 0.3 because the land is 3 frames at 10fps and 1 of the frames is 2 frames long (0.4 total)
 		if(landDelay >= 0.3)
 		{
-			bIsJumping = false;
+			CurrentMovementState = CharacterMovementState::Neutral;
 			landDelay = 0;
 		}
 	}
@@ -256,6 +271,10 @@ void APaperPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	if(InteractAction)
 	{
 		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Completed, this, &APaperPlayer::Interact);
+	}
+	if(DashInteraction)
+	{
+		EnhancedInputComponent->BindAction(DashInteraction, ETriggerEvent::Started, this, &APaperPlayer::Dashing);
 	}
 
 

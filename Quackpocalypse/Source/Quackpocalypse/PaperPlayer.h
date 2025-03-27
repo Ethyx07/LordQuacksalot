@@ -12,8 +12,18 @@
 #include "Components/BoxComponent.h"
 #include "PaperPlayer.generated.h"
 
+UENUM(BlueprintType)
+enum class CharacterMovementState : uint8
+{
+	Neutral UMETA(DisplayName = "Neutral"),
+	Jump UMETA(DisplayName = "Jump"),
+	Dash UMETA(DisplayName = "Dash")
+};
+
 class UCameraComponent;
 UCLASS()
+
+
 class QUACKPOCALYPSE_API APaperPlayer : public ACharacter
 {
 	GENERATED_BODY()
@@ -45,6 +55,9 @@ public:
 
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UInputAction* InteractAction;
+
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UInputAction* DashInteraction;
     
 	UPROPERTY(EditAnywhere, Category = "Animations")
 	UPaperFlipbook* IdleFlipbook;
@@ -76,13 +89,18 @@ public:
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UDialogueWidget> DialogueClass;
 
+	UPROPERTY(EditAnywhere)
+	CharacterMovementState CurrentMovementState = CharacterMovementState::Neutral;
+
 	UPROPERTY()
 	UDialogueWidget* DialogueWidget;
 	
 	bool bIsFlipped = false;
 
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, Category = "Movement")
 	bool bIsJumping = false;
+	UPROPERTY(EditAnywhere, Category = "Movement")
+	float DashDistance = 6000;
 	
 
 	bool bFollowCamera = true;
@@ -91,6 +109,7 @@ public:
 	ACameraActor* FollowCamera;
     FRotator CameraDefaultRotation;
     FRotator PlayerDefaultRotation;
+	FTimerHandle PlayerTimer;
 
 	APlayerController* MainPlayerController;
 
@@ -104,6 +123,9 @@ protected:
 	void Jump() override;
 	void StopJumping() override;
 	void Interact();
+	void Dashing();
+	void ResetMovementState();
+	
 	
 
 public:	
