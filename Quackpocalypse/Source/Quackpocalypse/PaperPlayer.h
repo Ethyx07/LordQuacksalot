@@ -22,7 +22,7 @@ public:
 	// Sets default values for this character's properties
 	APaperPlayer();
 
-	UPROPERTY(VisibleAnywhere, Category = "Component")
+	UPROPERTY(VisibleAnywhere, Category = "Component", BlueprintReadWrite)
 	UPaperFlipbookComponent* FlipbookComponent;
 
 	UPROPERTY(EditAnywhere, Category = "Interact")
@@ -54,6 +54,12 @@ public:
     	
 	UPROPERTY(EditAnywhere, Category = "Animations")
 	UPaperFlipbook* JumpFlipbook;
+	
+	UPROPERTY(EditAnywhere, Category = "Animations")
+	UPaperFlipbook* FallFlipbook;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Animations")
+	UPaperFlipbook* LandFlipbook;
     
 	/*UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Camera, meta = (AllowPrivateAccess = "true"))
 	UCameraComponent* FollowCamera;*/
@@ -74,10 +80,14 @@ public:
 	UDialogueWidget* DialogueWidget;
 	
 	bool bIsFlipped = false;
+
+	UPROPERTY(EditAnywhere)
 	bool bIsJumping = false;
+	
 
 	bool bFollowCamera = true;
-	
+
+	float landDelay = 0;
 	ACameraActor* FollowCamera;
     FRotator CameraDefaultRotation;
     FRotator PlayerDefaultRotation;

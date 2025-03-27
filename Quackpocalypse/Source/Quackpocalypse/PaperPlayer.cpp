@@ -78,7 +78,7 @@ void APaperPlayer::MoveDepth(const FInputActionValue& Value)
 		MoveDirection.Z = 0.0f;
 		AddMovementInput(MoveDirection);
 
-		if(WalkFlipbook)
+		if(WalkFlipbook && !bIsJumping) //Walk anim only used when not jumping
 		{
 			FlipbookComponent->SetFlipbook(WalkFlipbook);
 		}
@@ -106,7 +106,7 @@ void APaperPlayer::MoveVert(const FInputActionValue& Value)
 		MoveDirection.Z = 0.0f;
 		AddMovementInput(MoveDirection);
 	}
-	if(WalkFlipbook)
+	if(WalkFlipbook && !bIsJumping)
 	{
 		FlipbookComponent->SetFlipbook(WalkFlipbook);
 	}
@@ -129,6 +129,7 @@ void APaperPlayer::Jump()
 	if(JumpFlipbook)
 	{
 		FlipbookComponent->SetFlipbook(JumpFlipbook);
+		bIsJumping = true;
 	}
 }
 
@@ -136,11 +137,7 @@ void APaperPlayer::StopJumping()
 {
 
 	Super::StopJumping();
-	if(bIsJumping && !GetCharacterMovement()->IsFalling())
-	{
-		bIsJumping = false;
-		FlipbookComponent->SetFlipbook(WalkFlipbook);
-	}
+	
 }
 
 void APaperPlayer::Interact()
@@ -181,7 +178,7 @@ void APaperPlayer::ClearViewport()
 void APaperPlayer::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
+	UE_LOG(LogTemp, Warning, TEXT("%p"), FlipbookComponent->GetFlipbook())
 	if(bFollowCamera && FollowCamera)
 	{
 		FVector PlayerLocation = GetActorLocation();
@@ -203,11 +200,30 @@ void APaperPlayer::Tick(float DeltaTime)
 		}
 	}
 	
-	if(GetVelocity().X == 0 && GetVelocity().Y == 0)
+	if(GetVelocity().X == 0 && GetVelocity().Y == 0 && !bIsJumping)
 	{
 		if(IdleFlipbook)
 		{
 			FlipbookComponent->SetFlipbook(IdleFlipbook);
+		}
+	}
+	if(GetVelocity().Z < 0) //Checks if player is falling and plays falling portion of animation
+	{
+		bIsJumping = true;
+		if(FallFlipbook)
+		{
+			FlipbookComponent->SetFlipbook(FallFlipbook);
+		}
+	}
+	else if(GetVelocity().Z == 0 && bIsJumping) //Only plays if player has jumped or had been falling and landed
+	{
+		
+		FlipbookComponent->SetFlipbook(LandFlipbook);
+		landDelay += DeltaTime; //Using 0.3 because the land is 3 frames at 10fps and 1 of the frames is 2 frames long (0.4 total)
+		if(landDelay >= 0.3)
+		{
+			bIsJumping = false;
+			landDelay = 0;
 		}
 	}
 
