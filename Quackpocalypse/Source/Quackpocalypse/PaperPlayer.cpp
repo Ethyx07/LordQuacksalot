@@ -53,7 +53,7 @@ void APaperPlayer::BeginPlay()
 		if(DialogueClass)
 		{
 			DialogueWidget = CreateWidget<UDialogueWidget>(MainPlayerController, DialogueClass);
-			if(DialogueWidget)
+			if(DialogueWidget && !bInMainMenu)
 			{
 				DialogueWidget->AddToViewport();
 			}

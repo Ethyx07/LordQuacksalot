@@ -10,7 +10,6 @@
 void UWorldInstance::Init()
 {
 	Super::Init();
-	SetCurrentWorldLogic("Lobby", false);
 	
 }
 

@@ -15,9 +15,9 @@
 UENUM(BlueprintType)
 enum class CharacterMovementState : uint8
 {
-	Neutral UMETA(DisplayName = "Neutral"),
-	Jump UMETA(DisplayName = "Jump"),
-	Dash UMETA(DisplayName = "Dash")
+	Neutral,
+	Jump,
+	Dash
 };
 
 class UCameraComponent;
@@ -104,7 +104,7 @@ public:
 	
 
 	bool bFollowCamera = true;
-
+	bool bInMainMenu = true;
 	float landDelay = 0;
 	ACameraActor* FollowCamera;
     FRotator CameraDefaultRotation;
