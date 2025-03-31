@@ -18,19 +18,17 @@ void AWestLogicManager::OnLevelStart()
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
 	CurrentExitBox = AreaData[CurrentAreaIndex].ExitBox;
-	
-	NextAreaLight->SetActorLocation(CurrentExitBox->GetActorLocation());
+	FVector AreaLight = CurrentExitBox->GetActorLocation() + FVector(0,0,210);
+	NextAreaLight->SetActorLocation(AreaLight);
 	
 	PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
 	LevelPlayer = GetWorld()->SpawnActor<AWesternPlayer>(PlayerClass);
-	LevelPlayer->SetActorLocation(PlayerStart->GetActorLocation());
+	LevelPlayer->SetActorLocation(AreaData[CurrentAreaIndex].SpawnLocation->GetActorLocation());
 	
 	TempPlayer->GetController()->Possess(LevelPlayer);
 	TempPlayer->Destroy();
 	
 	PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
-
-	LevelPlayer->SetAreaBounds(CurrentBounds);
 
 	if(CurrentExitBox)
 	{
@@ -59,10 +57,12 @@ void AWestLogicManager::LoadNextSection()
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
 	CurrentExitBox = AreaData[CurrentAreaIndex].ExitBox;
+	LevelPlayer->SetActorLocation(AreaData[CurrentAreaIndex].SpawnLocation->GetActorLocation());
 	NextAreaLight->SetBrightness(0);
-	NextAreaLight->SetActorLocation(CurrentExitBox->GetActorLocation());
+	FVector AreaLight = CurrentExitBox->GetActorLocation() + FVector(0,0,210);
+	NextAreaLight->SetActorLocation(AreaLight);
 	PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
-	LevelPlayer->SetAreaBounds(CurrentBounds);
+	
 
 	CurrentExitBox->OnActorBeginOverlap.AddDynamic(this, &AWestLogicManager::OnExitBoxEntered);
 	
@@ -74,9 +74,9 @@ void AWestLogicManager::LoadFinalSection()
 	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
-
+	LevelPlayer->SetActorLocation(AreaData[CurrentAreaIndex].SpawnLocation->GetActorLocation());
 	PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
-	LevelPlayer->SetAreaBounds(CurrentBounds);
+	
 	
 	
 }

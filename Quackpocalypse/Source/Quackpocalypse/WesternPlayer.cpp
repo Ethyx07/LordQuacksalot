@@ -67,20 +67,6 @@ void AWesternPlayer::Tick(float DeltaSeconds)
 			landDelay = 0;
 		}
 		}
-	if(CurrentBounds)
-	{
-		FVector Origin;
-		FVector BoxExtent;
-		FVector NewLocation = GetActorLocation();
-
-		CurrentBounds->GetActorBounds(false, Origin, BoxExtent);
-		
-		
-		NewLocation.Y = FMath::Clamp(NewLocation.Y, Origin.Y - (BoxExtent.Y/2), Origin.Y + (BoxExtent.Y/2));
-		NewLocation.X = FMath::Clamp(NewLocation.X, Origin.X - (BoxExtent.X/2), Origin.X + (BoxExtent.X/2));
-		SetActorLocation(NewLocation);
-	}
-	
 }
 
 void AWesternPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -110,10 +96,6 @@ void AWesternPlayer::ClearViewport()
 	}
 }
 
-void AWesternPlayer::SetAreaBounds(ATriggerBox* Bounds)
-{
-	CurrentBounds = Bounds;
-}
 
 void AWesternPlayer::Shoot()
 {

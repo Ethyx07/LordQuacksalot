@@ -3,10 +3,12 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "NavigationSystem.h"
 #include "WesternPlayer.h"
 #include "WorldLogicManager.h"
 #include "Engine/TriggerBox.h"
 #include "Camera/CameraActor.h"
+#include "Engine/BlockingVolume.h"
 #include "Engine/SpotLight.h"
 #include "WestLogicManager.generated.h"
 
@@ -26,10 +28,26 @@ struct FareaStruct
 	int TargetGoal;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "AreaData")
-	ATriggerBox* AreaBounds;
+	ABlockingVolume* AreaBounds;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "AreaData")
+	AActor* SpawnLocation;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "AreaData")
 	ATriggerBox* ExitBox;
+	
+};
+
+USTRUCT(BlueprintType)
+struct FEnemySpawns
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnemySpawn")
+	TArray<AActor*> SpawnLocations;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnemySpawn")
+	TArray<UNavigationSystemV1*> NavArea;
 	
 };
 
@@ -49,7 +67,8 @@ public:
 
 	FVector GetCurrentCameraPos();
 
-	
+	UPROPERTY(EditAnywhere)
+	TArray<FEnemySpawns> EnemySpawnArea;
 	
 	UPROPERTY(EditAnywhere)
 	TArray<FareaStruct> AreaData;
@@ -59,7 +78,7 @@ public:
 
 	int CurrentAreaIndex = 0;
 
-	ATriggerBox* CurrentBounds;
+	ABlockingVolume* CurrentBounds;
 	ATriggerBox* CurrentExitBox;
 	int CurrentGoal;
 	ACameraActor* CurrentCamera;

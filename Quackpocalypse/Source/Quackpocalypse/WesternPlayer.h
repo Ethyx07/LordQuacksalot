@@ -51,17 +51,13 @@ public:
 
 	virtual void ClearViewport() override;
 	
-	void SetAreaBounds(ATriggerBox* Bounds);
 	void Shoot();
 	void SpawnBullet(FVector HitLocation);
 
 	FVector HitTarget(FVector StartLocation, FVector EndLocation);
 	
 	FVector CurrentHitLocation;
-	ATriggerBox* CurrentBounds;
 	
-	float yMinBounds;
-	float yMaxBounds;
 	int CurrentKills = 0;
 	bool bCanFire = true;
 };
