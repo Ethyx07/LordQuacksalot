@@ -25,7 +25,7 @@ ABulletProjectile::ABulletProjectile()
 void ABulletProjectile::BeginPlay()
 {
 	Super::BeginPlay();
-	
+	GetWorld()->GetTimerManager().SetTimer(Lifespan, this, &ABulletProjectile::EndLifespan, 5, false);
 	
 }
 
@@ -40,6 +40,12 @@ void ABulletProjectile::Tick(float DeltaTime)
 		FlipbookComponent->SetWorldRotation(FlipbookComponent->GetComponentRotation() + FRotator(0,180,0));
 		bIsFlipped = true;
 	}
+	if(OwningActor && bRotates)
+	{
+		FlipbookComponent->AddLocalRotation(FRotator(10,0,0));
+		FRotator rotator = FlipbookComponent->GetRelativeRotation();
+		
+	}
 	
 }
 
@@ -50,9 +56,16 @@ void ABulletProjectile::OnBulletOverlap(UPrimitiveComponent* OverlappedComponent
 	{
 		if(OtherActor->Implements<UDamageable>())
 		{
-			//IDamageable::Execute_DealDamage(this, OtherActor, OwningActor);
+			IDamageable::Execute_DealDamage(this, OtherActor, OwningActor);
+			
 		}
+		Destroy();
 	}
 	
+}
+
+void ABulletProjectile::EndLifespan()
+{
+	Destroy();
 }
 

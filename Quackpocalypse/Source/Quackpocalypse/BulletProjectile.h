@@ -34,15 +34,26 @@ public:
 	UPROPERTY(EditAnywhere)
 	float MovementSpeed = 10;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool bIsAlive = true;
+
 	bool bIsFlipped = false;
+	
+	UPROPERTY(EditAnywhere)
+	bool bRotates = true;
 	
 	FVector MovementDirection;
 	
 	AActor* OwningActor;
+	FTimerHandle Lifespan;
 	
 	UFUNCTION()
 	void OnBulletOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComponent, int32 OtherBodyIndex, bool
 	bFromSweep, const FHitResult& SweepResult);
+
+	void EndLifespan();
 	
 
 };
+
+
