@@ -3,7 +3,9 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "BulletProjectile.h"
 #include "CrosshairWidget.h"
+#include "Damageable.h"
 #include "PaperPlayer.h"
 #include "Engine/TriggerBox.h"
 #include "Blueprint/UserWidget.h"
@@ -14,7 +16,7 @@
  * 
  */
 UCLASS()
-class QUACKPOCALYPSE_API AWesternPlayer : public APaperPlayer
+class QUACKPOCALYPSE_API AWesternPlayer : public APaperPlayer, public IDamageable
 {
 	GENERATED_BODY()
 
@@ -39,18 +41,23 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Crosshair")
 	TSubclassOf<UCrosshairWidget> CrosshairClass;
 
+	UPROPERTY(EditAnywhere, Category = "Projectile")
+	TSubclassOf<ABulletProjectile> BulletClass;
+
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+	virtual void DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) override;
 
 	virtual void ClearViewport() override;
 	
 	void SetAreaBounds(ATriggerBox* Bounds);
 	void Shoot();
+	void SpawnBullet(FVector HitLocation);
 
-	AActor* HitTarget(FVector StartLocation, FVector EndLocation);
+	FVector HitTarget(FVector StartLocation, FVector EndLocation);
 	
-
+	FVector CurrentHitLocation;
 	ATriggerBox* CurrentBounds;
 	
 	float yMinBounds;

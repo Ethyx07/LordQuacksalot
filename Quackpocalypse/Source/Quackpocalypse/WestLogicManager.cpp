@@ -18,7 +18,9 @@ void AWestLogicManager::OnLevelStart()
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
 	CurrentExitBox = AreaData[CurrentAreaIndex].ExitBox;
-
+	
+	NextAreaLight->SetActorLocation(CurrentExitBox->GetActorLocation());
+	
 	PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
 	LevelPlayer = GetWorld()->SpawnActor<AWesternPlayer>(PlayerClass);
 	LevelPlayer->SetActorLocation(PlayerStart->GetActorLocation());
@@ -41,7 +43,7 @@ void AWestLogicManager::CheckWinCondition()
 	Super::CheckWinCondition();
 	if(LevelPlayer->CurrentKills >= CurrentGoal)
 	{
-		
+		NextAreaLight->SetBrightness(100);
 	}
 }
 
@@ -57,7 +59,8 @@ void AWestLogicManager::LoadNextSection()
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
 	CurrentExitBox = AreaData[CurrentAreaIndex].ExitBox;
-
+	NextAreaLight->SetBrightness(0);
+	NextAreaLight->SetActorLocation(CurrentExitBox->GetActorLocation());
 	PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
 	LevelPlayer->SetAreaBounds(CurrentBounds);
 

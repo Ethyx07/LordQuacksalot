@@ -50,10 +50,10 @@ void APaperPlayer::BeginPlay()
 	{
 		MainPlayerController->SetViewTargetWithBlend(FollowCamera, 0.1f);
 		MainPlayerController->SetShowMouseCursor(false);
-		if(DialogueClass)
+		if(DialogueClass && !bInMainMenu)
 		{
 			DialogueWidget = CreateWidget<UDialogueWidget>(MainPlayerController, DialogueClass);
-			if(DialogueWidget && !bInMainMenu)
+			if(DialogueWidget)
 			{
 				DialogueWidget->AddToViewport();
 			}
@@ -65,6 +65,7 @@ void APaperPlayer::BeginPlay()
 			Subsystem->AddMappingContext(InputMap, 0);
 		}
 	}
+	
 }
 
 void APaperPlayer::MoveDepth(const FInputActionValue& Value)

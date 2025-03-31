@@ -7,6 +7,7 @@
 #include "WorldLogicManager.h"
 #include "Engine/TriggerBox.h"
 #include "Camera/CameraActor.h"
+#include "Engine/SpotLight.h"
 #include "WestLogicManager.generated.h"
 
 /**
@@ -52,6 +53,9 @@ public:
 	
 	UPROPERTY(EditAnywhere)
 	TArray<FareaStruct> AreaData;
+
+	UPROPERTY(EditAnywhere)
+	ASpotLight* NextAreaLight;
 
 	int CurrentAreaIndex = 0;
 

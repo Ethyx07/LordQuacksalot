@@ -1,0 +1,58 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+
+#include "BulletProjectile.h"
+
+#include "Damageable.h"
+#include "PaperPlayer.h"
+#include "WesternPlayer.h"
+
+// Sets default values
+ABulletProjectile::ABulletProjectile()
+{
+ 	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	PrimaryActorTick.bCanEverTick = true;
+	FlipbookComponent = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Bullet Projectile"));
+	CollisionBox = CreateDefaultSubobject<UCapsuleComponent>(TEXT("Collision Box"));
+	
+	FlipbookComponent->SetupAttachment(RootComponent);
+	CollisionBox->SetupAttachment(FlipbookComponent);
+
+	CollisionBox->OnComponentBeginOverlap.AddDynamic(this, &ABulletProjectile::OnBulletOverlap);
+}
+
+// Called when the game starts or when spawned
+void ABulletProjectile::BeginPlay()
+{
+	Super::BeginPlay();
+	
+	
+}
+
+// Called every frame
+void ABulletProjectile::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+	FVector NextLocation = GetActorLocation() + MovementDirection * MovementSpeed * DeltaTime;
+	AddActorWorldOffset(MovementDirection * MovementSpeed * DeltaTime, true);
+	if(MovementDirection.Y < 0 && !bIsFlipped)
+	{
+		FlipbookComponent->SetWorldRotation(FlipbookComponent->GetComponentRotation() + FRotator(0,180,0));
+		bIsFlipped = true;
+	}
+	
+}
+
+void ABulletProjectile::OnBulletOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+	UPrimitiveComponent* OtherComponent, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	if(OtherActor != OwningActor && OwningActor)
+	{
+		if(OtherActor->Implements<UDamageable>())
+		{
+			//IDamageable::Execute_DealDamage(this, OtherActor, OwningActor);
+		}
+	}
+	
+}
+
