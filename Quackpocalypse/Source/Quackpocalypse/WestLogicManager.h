@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "CowboyDuck.h"
 #include "NavigationSystem.h"
 #include "WesternPlayer.h"
 #include "WorldLogicManager.h"
@@ -65,6 +66,8 @@ public:
 	UFUNCTION()
 	void OnExitBoxEntered(AActor* BoxActor, AActor* OverlappedActor);
 
+	void StartAreaSpawning();
+
 	FVector GetCurrentCameraPos();
 
 	UPROPERTY(EditAnywhere)
@@ -74,10 +77,16 @@ public:
 	TArray<FareaStruct> AreaData;
 
 	UPROPERTY(EditAnywhere)
+	TSubclassOf<ACowboyDuck> CowboyDuckClass;
+
+	UPROPERTY(EditAnywhere)
 	ASpotLight* NextAreaLight;
 
 	int CurrentAreaIndex = 0;
+	bool bEnemyCanSpawn = true;
 
+    TArray<AActor*> EnemySpawnLocations;
+    TArray<UNavigationSystemV1*> EnemyNavAreas;
 	ABlockingVolume* CurrentBounds;
 	ATriggerBox* CurrentExitBox;
 	int CurrentGoal;

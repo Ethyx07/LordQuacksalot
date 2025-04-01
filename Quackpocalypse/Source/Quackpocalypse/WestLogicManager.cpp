@@ -20,6 +20,8 @@ void AWestLogicManager::OnLevelStart()
 	CurrentExitBox = AreaData[CurrentAreaIndex].ExitBox;
 	FVector AreaLight = CurrentExitBox->GetActorLocation() + FVector(0,0,210);
 	NextAreaLight->SetActorLocation(AreaLight);
+	EnemySpawnLocations = EnemySpawnArea[CurrentAreaIndex].SpawnLocations;
+	EnemyNavAreas = EnemySpawnArea[CurrentAreaIndex].NavArea;
 	
 	PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
 	LevelPlayer = GetWorld()->SpawnActor<AWesternPlayer>(PlayerClass);
@@ -34,6 +36,7 @@ void AWestLogicManager::OnLevelStart()
 	{
 		CurrentExitBox->OnActorBeginOverlap.AddDynamic(this, &AWestLogicManager::OnExitBoxEntered);
 	}
+	StartAreaSpawning();
 }
 
 void AWestLogicManager::CheckWinCondition()
@@ -52,11 +55,15 @@ void AWestLogicManager::OnLevelEnd()
 
 void AWestLogicManager::LoadNextSection()
 {
-	CurrentExitBox->OnActorBeginOverlap.RemoveDynamic(this, &AWestLogicManager::OnExitBoxEntered);
+	CurrentExitBox->OnActorBeginOverlap.RemoveDynamic(this, &AWestLogicManager::OnExitBoxEntered); //Updating area data
 	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
 	CurrentExitBox = AreaData[CurrentAreaIndex].ExitBox;
+	
+	EnemySpawnLocations = EnemySpawnArea[CurrentAreaIndex].SpawnLocations; //Updating enemy spawn data
+	EnemyNavAreas = EnemySpawnArea[CurrentAreaIndex].NavArea;
+	
 	LevelPlayer->SetActorLocation(AreaData[CurrentAreaIndex].SpawnLocation->GetActorLocation());
 	NextAreaLight->SetBrightness(0);
 	FVector AreaLight = CurrentExitBox->GetActorLocation() + FVector(0,0,210);
@@ -74,6 +81,10 @@ void AWestLogicManager::LoadFinalSection()
 	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
+
+	EnemySpawnLocations = EnemySpawnArea[CurrentAreaIndex].SpawnLocations;
+	EnemyNavAreas = EnemySpawnArea[CurrentAreaIndex].NavArea;
+	
 	LevelPlayer->SetActorLocation(AreaData[CurrentAreaIndex].SpawnLocation->GetActorLocation());
 	PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
 	
@@ -97,6 +108,17 @@ void AWestLogicManager::OnExitBoxEntered(AActor* BoxActor, AActor* OverlappedAct
 				LoadNextSection();
 			}
 		}
+	}
+}
+
+void AWestLogicManager::StartAreaSpawning()
+{
+	if(bEnemyCanSpawn)
+	{
+		int spawnIndex = FMath::RandRange(0,EnemySpawnLocations.Num()-1);
+		FVector SpawnLocation = EnemySpawnLocations[spawnIndex]->GetActorLocation();
+		FRotator SpawnRotation = EnemySpawnLocations[spawnIndex]->GetActorRotation();
+		GetWorld()->SpawnActor(CowboyDuckClass, &SpawnLocation, &SpawnRotation);
 	}
 }
 
