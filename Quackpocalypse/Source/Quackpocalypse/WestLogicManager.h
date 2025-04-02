@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "CowboyDuck.h"
 #include "NavigationSystem.h"
+#include "Spawner.h"
 #include "WesternPlayer.h"
 #include "WorldLogicManager.h"
 #include "Engine/TriggerBox.h"
@@ -45,7 +46,7 @@ struct FEnemySpawns
 	GENERATED_BODY()
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnemySpawn")
-	TArray<AActor*> SpawnLocations;
+	TArray<ASpawner*> SpawnLocations;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EnemySpawn")
 	TArray<UNavigationSystemV1*> NavArea;
@@ -85,7 +86,7 @@ public:
 	int CurrentAreaIndex = 0;
 	bool bEnemyCanSpawn = true;
 
-    TArray<AActor*> EnemySpawnLocations;
+    TArray<ASpawner*> EnemySpawnLocations;
     TArray<UNavigationSystemV1*> EnemyNavAreas;
 	ABlockingVolume* CurrentBounds;
 	ATriggerBox* CurrentExitBox;
@@ -95,6 +96,7 @@ public:
 	
 	AWesternPlayer* LevelPlayer;
 	APlayerController* PlayerController;
-	
+
+	FTimerHandle SpawnTimer;
 	
 };

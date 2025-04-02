@@ -25,6 +25,7 @@ ABulletProjectile::ABulletProjectile()
 void ABulletProjectile::BeginPlay()
 {
 	Super::BeginPlay();
+	CollisionBox->SetUseCCD(true);
 	GetWorld()->GetTimerManager().SetTimer(Lifespan, this, &ABulletProjectile::EndLifespan, 5, false);
 	
 }
@@ -43,8 +44,6 @@ void ABulletProjectile::Tick(float DeltaTime)
 	if(OwningActor && bRotates)
 	{
 		FlipbookComponent->AddLocalRotation(FRotator(10,0,0));
-		FRotator rotator = FlipbookComponent->GetRelativeRotation();
-		
 	}
 	
 }
@@ -56,7 +55,7 @@ void ABulletProjectile::OnBulletOverlap(UPrimitiveComponent* OverlappedComponent
 	{
 		if(OtherActor->Implements<UDamageable>())
 		{
-			IDamageable::Execute_DealDamage(this, OtherActor, OwningActor);
+			IDamageable::Execute_DealDamage(OtherActor, OtherActor, OwningActor);
 			
 		}
 		Destroy();

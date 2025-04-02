@@ -121,8 +121,6 @@ void AWesternPlayer::Shoot()
 		if(!HitLocation.IsZero())
 		{
 			SpawnBullet(HitLocation);
-			CurrentKills += 1;
-			LogicManager->CheckWinCondition();
 		}
 		if(CrosshairWidget)
 		{

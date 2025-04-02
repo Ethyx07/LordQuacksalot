@@ -3,12 +3,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Damageable.h"
 #include "PaperFlipbookComponent.h"
+#include "Spawner.h"
 #include "GameFramework/Character.h"
 #include "CowboyDuck.generated.h"
 
 UCLASS()
-class QUACKPOCALYPSE_API ACowboyDuck : public ACharacter
+class QUACKPOCALYPSE_API ACowboyDuck : public ACharacter, public IDamageable
 {
 	GENERATED_BODY()
 
@@ -22,6 +24,8 @@ public:
 	UPROPERTY(EditAnywhere)
 	UCapsuleComponent* CollisionComponent;
 
+	ASpawner* Spawner;
+
 
 protected:
 	// Called when the game starts or when spawned
@@ -33,5 +37,7 @@ public:
 
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+	virtual void DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) override;
+	
 
 };

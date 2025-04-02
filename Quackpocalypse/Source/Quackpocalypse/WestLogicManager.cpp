@@ -44,6 +44,7 @@ void AWestLogicManager::CheckWinCondition()
 	Super::CheckWinCondition();
 	if(LevelPlayer->CurrentKills >= CurrentGoal)
 	{
+		LevelPlayer->CurrentKills = CurrentGoal;
 		NextAreaLight->SetBrightness(100);
 	}
 }
@@ -116,10 +117,17 @@ void AWestLogicManager::StartAreaSpawning()
 	if(bEnemyCanSpawn)
 	{
 		int spawnIndex = FMath::RandRange(0,EnemySpawnLocations.Num()-1);
-		FVector SpawnLocation = EnemySpawnLocations[spawnIndex]->GetActorLocation();
-		FRotator SpawnRotation = EnemySpawnLocations[spawnIndex]->GetActorRotation();
-		GetWorld()->SpawnActor(CowboyDuckClass, &SpawnLocation, &SpawnRotation);
+		AActor* TempActor = EnemySpawnLocations[spawnIndex]->SpawnEnemy();
+		if(TempActor)
+		{
+			ACowboyDuck* SpawnedDuck = Cast<ACowboyDuck>(TempActor);
+			if(SpawnedDuck)
+			{
+				SpawnedDuck->Spawner = EnemySpawnLocations[CurrentAreaIndex];
+			}
+		}
 	}
+	GetWorld()->GetTimerManager().SetTimer(SpawnTimer, this, &AWestLogicManager::StartAreaSpawning, 0.5f, false);
 }
 
 FVector AWestLogicManager::GetCurrentCameraPos()
