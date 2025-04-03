@@ -27,7 +27,7 @@ void ASpawner::Tick(float DeltaTime)
 
 AActor* ASpawner::SpawnEnemy()
 {
-	if(!SpawnedEnemy)
+	if(SpawnedEnemy == nullptr)
 	{
 		FVector SpawnLocation = GetActorLocation();
 		FRotator SpawnRotation = GetActorRotation();

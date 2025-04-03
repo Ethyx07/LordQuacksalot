@@ -18,6 +18,7 @@ class QUACKPOCALYPSE_API ACowboyDuck : public ACharacter, public IDamageable
 public:
 	// Sets default values for this character's properties
 	ACowboyDuck();
+	void Flee();
 
 	UPROPERTY(EditAnywhere)
 	UPaperFlipbookComponent* EnemyFlipbook;

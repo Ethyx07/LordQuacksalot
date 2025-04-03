@@ -22,6 +22,9 @@ class QUACKPOCALYPSE_API AWesternPlayer : public APaperPlayer, public IDamageabl
 
 public:
 	AWesternPlayer();
+
+	UFUNCTION(BlueprintImplementableEvent)
+	void PlayShootAudio();
 	
 	UPROPERTY(EditAnywhere, Category = "WeaponAttachment")
 	UPaperFlipbookComponent* GunFlipbook;

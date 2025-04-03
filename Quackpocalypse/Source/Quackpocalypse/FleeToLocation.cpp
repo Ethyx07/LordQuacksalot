@@ -1,0 +1,67 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+
+#include "FleeToLocation.h"
+
+#include "CowboyDuckController.h"
+
+UFleeToLocation::UFleeToLocation()
+{
+	bNotifyTick = true;
+}
+
+EBTNodeResult::Type UFleeToLocation::ExecuteTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory)
+{
+	UBehaviorTreeComponent* Component = &OwnerComp;
+
+	if(!Component)
+	{
+		return EBTNodeResult::Failed;
+	}
+	ACowboyDuckController* MyController = Cast<ACowboyDuckController>(Component->GetOwner());
+	if(!MyController)
+	{
+		return EBTNodeResult::Failed;
+	}
+	UBlackboardComponent* BlackboardComp = MyController->BlackboardComponent;
+	if(!BlackboardComp)
+	{
+		return EBTNodeResult::Failed;
+	}
+	TargetLocation = MyController->FleeLocation;
+	
+	return EBTNodeResult::InProgress;
+}
+
+void UFleeToLocation::TickTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory, float DeltaSeconds)
+{
+	UBehaviorTreeComponent* Component = &OwnerComp;
+
+	if(!Component)
+	{
+		return;
+	}
+	ACowboyDuckController* MyController = Cast<ACowboyDuckController>(Component->GetOwner());
+	if(!MyController)
+	{
+		return;
+	}
+	APawn* AIPawn = MyController->GetPawn();
+	if(!AIPawn)
+	{
+		return;
+	}
+	AIPawn->SetActorEnableCollision(false);
+	FVector CurrentLocation = AIPawn->GetActorLocation();
+	FVector Direction = (TargetLocation - CurrentLocation).GetSafeNormal();
+	float Speed = 600.0f;
+
+	FVector NewLocation = CurrentLocation + Direction * Speed * DeltaSeconds;
+	AIPawn->SetActorLocation(NewLocation);
+	
+	if (FVector::Dist(CurrentLocation, TargetLocation) < 50.0f) // Stop when close enough
+		{
+			AIPawn->Destroy();
+			FinishLatentTask(OwnerComp, EBTNodeResult::Succeeded);
+		}
+}

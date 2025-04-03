@@ -28,7 +28,6 @@ void ACowboyDuckController::BeginPlay()
 
 void ACowboyDuckController::ShootAtTarget()
 {
-	BlackboardComponent->ClearValue("bCanShoot");
 	Controlled->EnemyFlipbook->SetFlipbook(ShootFlipbook);
 	GetWorld()->GetTimerManager().SetTimer(AnimationTimer, this, &ACowboyDuckController::ResetAnimation, Controlled->EnemyFlipbook->GetFlipbookLength(), false);
 	FVector TargetDirection = TargetPlayer->GetActorLocation() -  GetPawn()->GetActorLocation();
@@ -38,13 +37,17 @@ void ACowboyDuckController::ShootAtTarget()
 	ABulletProjectile* TempBullet = Cast<ABulletProjectile>(GetWorld()->SpawnActor(BulletClass, &SpawnLocation, &SpawnRotation));
 	TempBullet->MovementDirection = TargetDirection;
 	TempBullet->OwningActor = this;
-	GetWorld()->GetTimerManager().SetTimer(ShootTimer, this, &ACowboyDuckController::ResetShoot, ShootCooldown, false);
 }
 
-void ACowboyDuckController::ResetShoot()
+void ACowboyDuckController::Flee()
 {
-	BlackboardComponent->SetValueAsBool("bCanShoot", true);
+	Controlled->EnemyFlipbook->SetFlipbook(FlyFlipbook);
+	BlackboardComponent->ClearValue("bCanShoot");
+	BlackboardComponent->SetValueAsBool("bFleeing", true);
+	BlackboardComponent->SetValueAsVector("MoveToPosition", FleeLocation);
 }
+
+
 
 void ACowboyDuckController::ResetAnimation()
 {

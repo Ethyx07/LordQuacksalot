@@ -30,5 +30,8 @@ public:
 	
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<AActor> EnemyClass;
+
+	UPROPERTY(EditAnywhere)
+	FVector FleeDirection;
 	
 };

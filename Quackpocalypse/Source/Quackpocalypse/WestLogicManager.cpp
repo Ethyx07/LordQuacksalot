@@ -3,6 +3,7 @@
 
 #include "WestLogicManager.h"
 
+#include "CowboyDuckController.h"
 #include "PaperPlayer.h"
 #include "GameFramework/PlayerStart.h"
 #include "Kismet/GameplayStatics.h"
@@ -44,7 +45,16 @@ void AWestLogicManager::CheckWinCondition()
 	Super::CheckWinCondition();
 	if(LevelPlayer->CurrentKills >= CurrentGoal)
 	{
+		bEnemyCanSpawn = false;
+		TArray<AActor*> SpawnedEnemies;
+		UGameplayStatics::GetAllActorsOfClass(GetWorld(), ACowboyDuck::StaticClass(), SpawnedEnemies);
+		for (auto SpawnedEnemy : SpawnedEnemies)
+		{
+			ACowboyDuck* TempEnemy = Cast<ACowboyDuck>(SpawnedEnemy);
+			TempEnemy->Flee();
+		}
 		LevelPlayer->CurrentKills = CurrentGoal;
+		
 		NextAreaLight->SetBrightness(100);
 	}
 }
@@ -56,6 +66,7 @@ void AWestLogicManager::OnLevelEnd()
 
 void AWestLogicManager::LoadNextSection()
 {
+	
 	CurrentExitBox->OnActorBeginOverlap.RemoveDynamic(this, &AWestLogicManager::OnExitBoxEntered); //Updating area data
 	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
@@ -64,6 +75,7 @@ void AWestLogicManager::LoadNextSection()
 	
 	EnemySpawnLocations = EnemySpawnArea[CurrentAreaIndex].SpawnLocations; //Updating enemy spawn data
 	EnemyNavAreas = EnemySpawnArea[CurrentAreaIndex].NavArea;
+	bEnemyCanSpawn = true;
 	
 	LevelPlayer->SetActorLocation(AreaData[CurrentAreaIndex].SpawnLocation->GetActorLocation());
 	NextAreaLight->SetBrightness(0);
@@ -73,7 +85,6 @@ void AWestLogicManager::LoadNextSection()
 	
 
 	CurrentExitBox->OnActorBeginOverlap.AddDynamic(this, &AWestLogicManager::OnExitBoxEntered);
-	
 }
 
 void AWestLogicManager::LoadFinalSection()
@@ -85,12 +96,10 @@ void AWestLogicManager::LoadFinalSection()
 
 	EnemySpawnLocations = EnemySpawnArea[CurrentAreaIndex].SpawnLocations;
 	EnemyNavAreas = EnemySpawnArea[CurrentAreaIndex].NavArea;
+	bEnemyCanSpawn = true;
 	
 	LevelPlayer->SetActorLocation(AreaData[CurrentAreaIndex].SpawnLocation->GetActorLocation());
 	PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
-	
-	
-	
 }
 
 void AWestLogicManager::OnExitBoxEntered(AActor* BoxActor, AActor* OverlappedActor)
@@ -123,7 +132,9 @@ void AWestLogicManager::StartAreaSpawning()
 			ACowboyDuck* SpawnedDuck = Cast<ACowboyDuck>(TempActor);
 			if(SpawnedDuck)
 			{
-				SpawnedDuck->Spawner = EnemySpawnLocations[CurrentAreaIndex];
+				SpawnedDuck->Spawner = EnemySpawnLocations[spawnIndex];
+				ACowboyDuckController* DuckController = Cast<ACowboyDuckController>(SpawnedDuck->GetController());
+				DuckController->FleeLocation =  EnemySpawnLocations[spawnIndex]->FleeDirection;
 				//SpawnedDuck->SetNavigationRegion(EnemyNavAreas[CurrentAreaIndex]);
 			}
 		}

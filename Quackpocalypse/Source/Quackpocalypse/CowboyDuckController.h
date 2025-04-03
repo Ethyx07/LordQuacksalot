@@ -26,7 +26,7 @@ public:
 	virtual void BeginPlay() override;
 
 	void ShootAtTarget();
-	void ResetShoot();
+	void Flee();
 	void ResetAnimation();
 
 	UPROPERTY(EditDefaultsOnly, Category = Blackboard)
@@ -55,6 +55,9 @@ public:
 	
 	UPROPERTY(EditAnywhere)
 	float ShootCooldown = 2.0f;
+
+	UPROPERTY(EditAnywhere)
+	FVector FleeLocation;
 	
 	FTimerHandle ShootTimer;
 	FTimerHandle AnimationTimer;

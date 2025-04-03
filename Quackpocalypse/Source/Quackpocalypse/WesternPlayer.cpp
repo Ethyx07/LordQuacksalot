@@ -101,6 +101,7 @@ void AWesternPlayer::Shoot()
 {
 	if(bCanFire)
 	{
+		PlayShootAudio();
 		GunFlipbook->SetFlipbook(ReloadFlipbook);
 		bCanFire = false;
 		APlayerController* PlayerController = Cast<APlayerController>(GetController());

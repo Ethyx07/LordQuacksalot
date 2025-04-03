@@ -7,6 +7,7 @@
 #include "WesternPlayer.h"
 #include "WestLogicManager.h"
 #include "WorldInstance.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 
 // Sets default values
@@ -18,6 +19,12 @@ ACowboyDuck::ACowboyDuck()
 	EnemyFlipbook = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Flipbook"));
 	EnemyFlipbook->SetupAttachment(RootComponent);
 	
+}
+
+void ACowboyDuck::Flee()
+{
+	Cast<ACowboyDuckController>(GetController())->Flee();
+	GetCharacterMovement()->GravityScale = 0;
 }
 
 // Called when the game starts or when spawned
@@ -62,7 +69,9 @@ void ACowboyDuck::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor
 void ACowboyDuck::EnemyDespawn()
 {
 	Spawner->ResetSpawner();
-	this->Destroy();
+	UE_LOG(LogTemp, Warning, TEXT("%s"), *Spawner->GetName())
+	GetRootComponent()->DestroyComponent();
+	Destroy();
 }
 
 void ACowboyDuck::SetNavigationRegion(UNavigationSystemV1* NavigationSystem)
