@@ -3,6 +3,7 @@
 
 #include "CowboyDuck.h"
 
+#include "CowboyDuckController.h"
 #include "WesternPlayer.h"
 #include "WestLogicManager.h"
 #include "WorldInstance.h"
@@ -13,6 +14,9 @@ ACowboyDuck::ACowboyDuck()
 {
  	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
+
+	EnemyFlipbook = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Flipbook"));
+	EnemyFlipbook->SetupAttachment(RootComponent);
 	
 }
 
@@ -20,7 +24,7 @@ ACowboyDuck::ACowboyDuck()
 void ACowboyDuck::BeginPlay()
 {
 	Super::BeginPlay();
-	
+	Cast<ACowboyDuckController>(GetController())->Controlled = this;
 }
 
 // Called every frame
@@ -48,7 +52,26 @@ void ACowboyDuck::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor
 		Player->CurrentKills += 1;
 		LogicManager->CheckWinCondition();
 	}
+	EnemyFlipbook->SetFlipbook(DieFlipbook);
+	GetWorld()->GetTimerManager().SetTimer(ActionTimer, this, &ACowboyDuck::EnemyDespawn, EnemyFlipbook->GetFlipbookLength(), false);
+	
+	
+	
+}
+
+void ACowboyDuck::EnemyDespawn()
+{
 	Spawner->ResetSpawner();
 	this->Destroy();
+}
+
+void ACowboyDuck::SetNavigationRegion(UNavigationSystemV1* NavigationSystem)
+{
+	//Cast<ACowboyDuckController>(GetController())->NavigationSystem = Cast<UNavigationSystemV1>(NavigationSystem);
+}
+
+void ACowboyDuck::UpdateFlipbook(UPaperFlipbook* Flipbook)
+{
+	EnemyFlipbook->SetFlipbook(Flipbook);
 }
 

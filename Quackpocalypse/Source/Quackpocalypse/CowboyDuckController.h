@@ -5,6 +5,11 @@
 #include "CoreMinimal.h"
 #include "AIController.h"
 #include "NavigationSystem.h"
+#include "BulletProjectile.h"
+#include "CowboyDuck.h"
+#include "PaperFlipbookComponent.h"
+#include "BehaviorTree/BehaviorTree.h"
+#include "BehaviorTree/BlackboardComponent.h"
 #include "CowboyDuckController.generated.h"
 
 /**
@@ -19,6 +24,44 @@ public:
 	ACowboyDuckController();
 
 	virtual void BeginPlay() override;
+
+	void ShootAtTarget();
+	void ResetShoot();
+	void ResetAnimation();
+
+	UPROPERTY(EditDefaultsOnly, Category = Blackboard)
+	UBlackboardData* AIBlackboard;
 	
+	UPROPERTY(EditDefaultsOnly, Category = Blackboard)
+	UBehaviorTree* BehaviorTree;
+	
+	UPROPERTY(EditDefaultsOnly, Category = Blackboard)
+	UBlackboardComponent* BlackboardComponent;
+
+	UPROPERTY(EditAnywhere, Category = "Projectile")
+	TSubclassOf<ABulletProjectile> BulletClass;
+	
+	UPROPERTY(EditAnywhere, Category = "Animation")
+	UPaperFlipbook* ShootFlipbook;
+	
+	UPROPERTY(EditAnywhere, Category = "Animation")
+	UPaperFlipbook* FlyFlipbook;
+
+	UPROPERTY(EditAnywhere, Category = "Animation")
+	UPaperFlipbook* IdleFlipbook;
+	
+	UPROPERTY(EditAnywhere, Category = "Animation")
+	UPaperFlipbook* WalkFlipbook;
+	
+	UPROPERTY(EditAnywhere)
+	float ShootCooldown = 2.0f;
+	
+	FTimerHandle ShootTimer;
+	FTimerHandle AnimationTimer;
+	UNavigationSystemV1* NavigationSystem;
 	APawn* TargetPlayer;
+
+	ACowboyDuck* Controlled;
+
+	
 };

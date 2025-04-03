@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Damageable.h"
+#include "NavigationSystem.h"
 #include "PaperFlipbookComponent.h"
 #include "Spawner.h"
 #include "GameFramework/Character.h"
@@ -21,9 +22,11 @@ public:
 	UPROPERTY(EditAnywhere)
 	UPaperFlipbookComponent* EnemyFlipbook;
 
-	UPROPERTY(EditAnywhere)
-	UCapsuleComponent* CollisionComponent;
+	UPROPERTY(EditAnywhere, Category = "Animation")
+	UPaperFlipbook* DieFlipbook;
+	
 
+	FTimerHandle ActionTimer;
 	ASpawner* Spawner;
 
 
@@ -38,6 +41,8 @@ public:
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	virtual void DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) override;
-	
+	void EnemyDespawn();
+	void SetNavigationRegion(UNavigationSystemV1* NavigationSystem);
+	void UpdateFlipbook(UPaperFlipbook* Flipbook);
 
 };

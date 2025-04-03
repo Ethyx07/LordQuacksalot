@@ -114,7 +114,7 @@ void AWestLogicManager::OnExitBoxEntered(AActor* BoxActor, AActor* OverlappedAct
 
 void AWestLogicManager::StartAreaSpawning()
 {
-	if(bEnemyCanSpawn)
+	if(bEnemyCanSpawn && EnemySpawnLocations.Num() > 0)
 	{
 		int spawnIndex = FMath::RandRange(0,EnemySpawnLocations.Num()-1);
 		AActor* TempActor = EnemySpawnLocations[spawnIndex]->SpawnEnemy();
@@ -124,6 +124,7 @@ void AWestLogicManager::StartAreaSpawning()
 			if(SpawnedDuck)
 			{
 				SpawnedDuck->Spawner = EnemySpawnLocations[CurrentAreaIndex];
+				//SpawnedDuck->SetNavigationRegion(EnemyNavAreas[CurrentAreaIndex]);
 			}
 		}
 	}
