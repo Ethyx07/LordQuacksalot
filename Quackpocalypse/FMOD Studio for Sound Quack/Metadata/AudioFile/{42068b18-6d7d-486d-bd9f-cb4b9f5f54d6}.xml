@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{42068b18-6d7d-486d-bd9f-cb4b9f5f54d6}">
+		<property name="assetPath">
+			<value>06_Body falling.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>1.3898639455782313</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{ccf6f9dd-e20a-4e3f-9103-6aa3b37f232e}</destination>
+		</relationship>
+	</object>
+</objects>
