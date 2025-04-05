@@ -68,7 +68,6 @@ public:
 	void OnExitBoxEntered(AActor* BoxActor, AActor* OverlappedActor);
 
 	void StartAreaSpawning();
-	void StartBossFight();
 
 	FVector GetCurrentCameraPos();
 
@@ -79,16 +78,12 @@ public:
 	TArray<FareaStruct> AreaData;
 
 	UPROPERTY(EditAnywhere)
-	ASpawner* BossSpawner;
+	TSubclassOf<ACowboyDuck> CowboyDuckClass;
 
 	UPROPERTY(EditAnywhere)
 	ASpotLight* NextAreaLight;
 
-	UPROPERTY(EditAnywhere)
-	AActor* TrophySpawnLocation;
-	
 	int CurrentAreaIndex = 0;
-	bool bInFinalArea = false;
 	bool bEnemyCanSpawn = true;
 
     TArray<ASpawner*> EnemySpawnLocations;
@@ -97,7 +92,6 @@ public:
 	ATriggerBox* CurrentExitBox;
 	int CurrentGoal;
 	ACameraActor* CurrentCamera;
-
 	
 	
 	AWesternPlayer* LevelPlayer;

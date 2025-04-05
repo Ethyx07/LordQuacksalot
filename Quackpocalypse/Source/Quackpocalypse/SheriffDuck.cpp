@@ -3,26 +3,15 @@
 
 #include "SheriffDuck.h"
 
-#include "CowboyDuckController.h"
-#include "WesternPlayer.h"
-#include "WestLogicManager.h"
-#include "WorldInstance.h"
 #include "Kismet/GameplayStatics.h"
 
 ASheriffDuck::ASheriffDuck() : Super()
 {
-	
-}
-
-void ASheriffDuck::BeginPlay()
-{
-	Cast<ACowboyDuckController>(GetController())->Controlled = this;
 	if(BossWidgetClass)
 	{
 		BossUI = CreateWidget<UBossBarWidget>(GetWorld()->GetFirstPlayerController(), BossWidgetClass);
 		if(BossUI)
 		{
-			BossUI->AddToViewport();
 			BossUI->SetupUI(BossName, EnemyHealth);
 		}
 	}
@@ -30,28 +19,14 @@ void ASheriffDuck::BeginPlay()
 
 void ASheriffDuck::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor)
 {
-	EnemyHealth -= 1;
+	Super::DealDamage_Implementation(HitActor, FiredActor);
 	BossUI->UpdateUI(EnemyHealth);
-	
+	FVector SpawnLocation = GetActorLocation();
+	FRotator SpawnRotation = GetActorRotation();
 	if(EnemyHealth <= 0)
 	{
-		FRotator SpawnRotation = FRotator(0,0, 90);
-		EnemyFlipbook->SetFlipbook(DieFlipbook);
-		GetWorld()->SpawnActor(TrophyClass, &TrophySpawnLocation, &SpawnRotation);
-		if(BossUI)
-		{
-			BossUI->DeleteUI();
-		}
-		GetWorld()->GetTimerManager().SetTimer(ActionTimer, this, &ASheriffDuck::EnemyDespawn, EnemyFlipbook->GetFlipbookLength(), false);
-
-		
+		GetWorld()->SpawnActor(TrophyClass, &SpawnLocation, &SpawnRotation);
+		BossUI->DeleteUI();
 	}
-	
-}
-
-void ASheriffDuck::EnemyDespawn()
-{
-	Cast<ACowboyDuckController>(GetController())->BlackboardComponent->ClearValue("bCanShoot");
-	Cast<ACowboyDuckController>(GetController())->UnPossess();
 	
 }
