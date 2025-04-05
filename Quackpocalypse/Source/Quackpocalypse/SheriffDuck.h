@@ -19,8 +19,9 @@ class QUACKPOCALYPSE_API ASheriffDuck : public ACowboyDuck
 
 public:
 	ASheriffDuck();
-
+	virtual void BeginPlay() override;
 	virtual void DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) override;
+	void EnemyDespawn();
 
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<ATrophy> TrophyClass;
@@ -32,5 +33,8 @@ public:
 	TSubclassOf<UBossBarWidget> BossWidgetClass;
 
 	UBossBarWidget* BossUI;
+	
+	FVector TrophySpawnLocation;
+	
 	
 };

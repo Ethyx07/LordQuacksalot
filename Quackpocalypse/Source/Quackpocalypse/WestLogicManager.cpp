@@ -5,6 +5,7 @@
 
 #include "CowboyDuckController.h"
 #include "PaperPlayer.h"
+#include "SheriffDuck.h"
 #include "GameFramework/PlayerStart.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -54,6 +55,10 @@ void AWestLogicManager::CheckWinCondition()
 			TempEnemy->Flee();
 		}
 		LevelPlayer->CurrentKills = CurrentGoal;
+		if(bInFinalArea)
+		{
+			StartBossFight();
+		}
 		
 		NextAreaLight->SetBrightness(100);
 	}
@@ -89,6 +94,7 @@ void AWestLogicManager::LoadNextSection()
 
 void AWestLogicManager::LoadFinalSection()
 {
+	bInFinalArea = true;
 	CurrentBounds->SetActorEnableCollision(false);
 	CurrentAreaIndex = AreaData.Num() - 1;
 	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
@@ -142,6 +148,17 @@ void AWestLogicManager::StartAreaSpawning()
 		}
 	}
 	GetWorld()->GetTimerManager().SetTimer(SpawnTimer, this, &AWestLogicManager::StartAreaSpawning, 0.5f, false);
+}
+
+void AWestLogicManager::StartBossFight()
+{
+	ASheriffDuck* SheriffBoss = Cast<ASheriffDuck>(BossSpawner->SpawnEnemy());
+	if(SheriffBoss)
+	{
+		SheriffBoss->Spawner = BossSpawner;
+		SheriffBoss->TrophySpawnLocation = TrophySpawnLocation->GetActorLocation();
+		UE_LOG(LogTemp, Warning, TEXT("Boss Encounter"));
+	}
 }
 
 FVector AWestLogicManager::GetCurrentCameraPos()
