@@ -84,17 +84,7 @@ void AWesternPlayer::DealDamage_Implementation(AActor* HitActor, AActor* FiredAc
 	UE_LOG(LogTemp, Warning, TEXT("%s hit %s"), *FiredActor->GetName(), *HitActor->GetName())
 }
 
-void AWesternPlayer::ClearViewport()
-{
-	if(DialogueWidget)
-	{
-		DialogueWidget->RemoveFromParent();
-	}
-	if(CrosshairWidget)
-	{
-		CrosshairWidget->RemoveFromParent();
-	}
-}
+
 
 
 void AWesternPlayer::Shoot()

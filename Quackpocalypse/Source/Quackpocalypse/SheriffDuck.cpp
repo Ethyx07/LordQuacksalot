@@ -35,7 +35,7 @@ void ASheriffDuck::DealDamage_Implementation(AActor* HitActor, AActor* FiredActo
 	
 	if(EnemyHealth <= 0)
 	{
-		FRotator SpawnRotation = FRotator(0,0, 90);
+		FRotator SpawnRotation = FRotator(0,90, 0);
 		EnemyFlipbook->SetFlipbook(DieFlipbook);
 		GetWorld()->SpawnActor(TrophyClass, &TrophySpawnLocation, &SpawnRotation);
 		if(BossUI)

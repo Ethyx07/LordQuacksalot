@@ -51,8 +51,7 @@ public:
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 	virtual void DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) override;
-
-	virtual void ClearViewport() override;
+	
 	
 	void Shoot();
 	void SpawnBullet(FVector HitLocation);

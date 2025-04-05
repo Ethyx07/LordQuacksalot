@@ -182,13 +182,6 @@ void APaperPlayer::ResetMovementState()
 	CurrentMovementState = CharacterMovementState::Neutral;
 }
 
-void APaperPlayer::ClearViewport()
-{
-	if(DialogueWidget)
-	{
-		DialogueWidget->RemoveFromParent();
-	}
-}
 
 // Called every frame
 void APaperPlayer::Tick(float DeltaTime)

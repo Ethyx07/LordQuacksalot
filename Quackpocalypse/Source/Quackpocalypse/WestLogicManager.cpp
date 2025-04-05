@@ -15,6 +15,7 @@ void AWestLogicManager::OnLevelStart()
 	UE_LOG(LogTemp, Warning, TEXT("Cowboy moments"))
 	APaperPlayer* TempPlayer = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
 	TempPlayer->bFollowCamera = false;
+	CurrentAreaIndex = 0;
 
 	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
@@ -24,7 +25,6 @@ void AWestLogicManager::OnLevelStart()
 	NextAreaLight->SetActorLocation(AreaLight);
 	EnemySpawnLocations = EnemySpawnArea[CurrentAreaIndex].SpawnLocations;
 	EnemyNavAreas = EnemySpawnArea[CurrentAreaIndex].NavArea;
-	CurrentBounds->SetActorEnableCollision(true);
 	PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
 	LevelPlayer = GetWorld()->SpawnActor<AWesternPlayer>(PlayerClass);
 	LevelPlayer->SetActorLocation(AreaData[CurrentAreaIndex].SpawnLocation->GetActorLocation());
@@ -71,13 +71,11 @@ void AWestLogicManager::OnLevelEnd()
 
 void AWestLogicManager::LoadNextSection()
 {
-	CurrentBounds->SetActorEnableCollision(false);
 	CurrentExitBox->OnActorBeginOverlap.RemoveDynamic(this, &AWestLogicManager::OnExitBoxEntered); //Updating area data
 	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
 	CurrentExitBox = AreaData[CurrentAreaIndex].ExitBox;
-	CurrentBounds->SetActorEnableCollision(true);
 	EnemySpawnLocations = EnemySpawnArea[CurrentAreaIndex].SpawnLocations; //Updating enemy spawn data
 	EnemyNavAreas = EnemySpawnArea[CurrentAreaIndex].NavArea;
 	bEnemyCanSpawn = true;
@@ -95,12 +93,10 @@ void AWestLogicManager::LoadNextSection()
 void AWestLogicManager::LoadFinalSection()
 {
 	bInFinalArea = true;
-	CurrentBounds->SetActorEnableCollision(false);
 	CurrentAreaIndex = AreaData.Num() - 1;
 	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
-	CurrentBounds->SetActorEnableCollision(true);
 	
 	EnemySpawnLocations = EnemySpawnArea[CurrentAreaIndex].SpawnLocations;
 	EnemyNavAreas = EnemySpawnArea[CurrentAreaIndex].NavArea;
