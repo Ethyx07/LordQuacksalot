@@ -75,6 +75,7 @@ void ACowboyDuck::EnemyDespawn()
 {
 	Spawner->ResetSpawner();
 	UE_LOG(LogTemp, Warning, TEXT("%s"), *Spawner->GetName())
+	bool bDestroy = Destroy()
 	GetRootComponent()->DestroyComponent();
 	Destroy();
 }

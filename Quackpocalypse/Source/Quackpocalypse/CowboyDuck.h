@@ -45,7 +45,7 @@ public:
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	virtual void DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) override;
-	void EnemyDespawn();
+	virtual void EnemyDespawn();
 	void SetNavigationRegion(UNavigationSystemV1* NavigationSystem);
 	void UpdateFlipbook(UPaperFlipbook* Flipbook);
 

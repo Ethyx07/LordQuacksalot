@@ -40,13 +40,16 @@ void ASheriffDuck::DealDamage_Implementation(AActor* HitActor, AActor* FiredActo
 		{
 			BossUI->DeleteUI();
 		}
-
-		
+		EnemyFlipbook->SetFlipbook(DieFlipbook);
+		Cast<ACowboyDuckController>(GetController())->Dying();
+		GetWorld()->GetTimerManager().SetTimer(
+			ActionTimer,
+			this,
+			&ASheriffDuck::EnemyDespawn,
+			EnemyFlipbook->GetFlipbookLength(),
+			false
+		);
 	}
 	
 }
 
-void ASheriffDuck::EnemyDespawn()
-{
-	
-}

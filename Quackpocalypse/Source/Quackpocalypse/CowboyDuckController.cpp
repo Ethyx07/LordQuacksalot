@@ -42,6 +42,7 @@ void ACowboyDuckController::ShootAtTarget()
 void ACowboyDuckController::Dying()
 {
 	BlackboardComponent->SetValueAsBool("bDying", true);
+	BlackboardComponent->ClearValue("bCanShoot");
 }
 
 void ACowboyDuckController::Flee()
