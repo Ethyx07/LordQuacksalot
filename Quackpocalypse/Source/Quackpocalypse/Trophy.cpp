@@ -36,7 +36,7 @@ void ATrophy::Interact_Implementation(AActor* Interactor)
 {
 	IInteractable::Interact_Implementation(Interactor);
 	UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
-	WorldInstance->OnLevelLoaded("Lobby", true);
+	WorldInstance->SetCurrentWorldLogic("Lobby", true);
 	WorldInstance->CompletedLevels[LevelKey] = true;
 }
 
