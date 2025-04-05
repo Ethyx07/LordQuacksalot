@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{12cd67cc-5ec0-4e16-b079-fd9ef0cf899a}">
 		<property name="assetPath">
-			<value>09_light rain.wav</value>
+			<value>Ambience/09_light rain.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>44.0999985</value>

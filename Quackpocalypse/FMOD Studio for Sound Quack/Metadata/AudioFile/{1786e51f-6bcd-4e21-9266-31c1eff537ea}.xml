@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{1786e51f-6bcd-4e21-9266-31c1eff537ea}">
 		<property name="assetPath">
-			<value>Heavy Rain Loop.wav</value>
+			<value>Ambience/Heavy Rain Loop.wav</value>
 		</property>
 		<property name="isStreaming">
 			<value>true</value>

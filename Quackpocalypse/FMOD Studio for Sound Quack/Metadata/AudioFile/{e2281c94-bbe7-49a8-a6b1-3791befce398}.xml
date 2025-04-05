@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{e2281c94-bbe7-49a8-a6b1-3791befce398}">
 		<property name="assetPath">
-			<value>04_Horse breathing.wav</value>
+			<value>Ambience/04_Horse breathing.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>44.0999985</value>
