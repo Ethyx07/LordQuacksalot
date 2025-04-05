@@ -25,6 +25,9 @@ public:
 
 	UPROPERTY(EditAnywhere, Category = "Animation")
 	UPaperFlipbook* DieFlipbook;
+
+	UPROPERTY(EditAnywhere, Category = "Stats")
+	int EnemyHealth = 1;
 	
 
 	FTimerHandle ActionTimer;

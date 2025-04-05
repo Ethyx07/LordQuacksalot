@@ -39,6 +39,11 @@ void ACowboyDuckController::ShootAtTarget()
 	TempBullet->OwningActor = this;
 }
 
+void ACowboyDuckController::Dying()
+{
+	BlackboardComponent->SetValueAsBool("bDying", true);
+}
+
 void ACowboyDuckController::Flee()
 {
 	Controlled->EnemyFlipbook->SetFlipbook(FlyFlipbook);

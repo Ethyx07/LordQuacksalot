@@ -28,6 +28,7 @@ public:
 	void ShootAtTarget();
 	void Flee();
 	void ResetAnimation();
+	void Dying();
 
 	UPROPERTY(EditDefaultsOnly, Category = Blackboard)
 	UBlackboardData* AIBlackboard;

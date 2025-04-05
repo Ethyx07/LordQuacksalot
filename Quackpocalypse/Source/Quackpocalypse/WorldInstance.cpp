@@ -51,12 +51,12 @@ void UWorldInstance::OnLevelLoaded(FString LevelKey, bool bReturningToLobby)
 	WorldLogic.Empty();
 
 	FLatentActionInfo LatentInfo;
-	if(WorldLogicManagers.Contains(CurrentKey))
+	if(WorldLogicManagers.Contains(CurrentKey)) //Checks if there is a current key value and unloads that level
 	{
 		UGameplayStatics::UnloadStreamLevel(this, FName(CurrentKey), LatentInfo, true);
 	}
 	CurrentKey = LevelKey;
-	if(bReturningToLobby)
+	if(bReturningToLobby) //Only calls on level return for lobby because it has extra cleanup to do
 	{
 		Cast<ALobbyLogicManager>(CurrentWorldLogic)->OnLevelReturn();
 	}

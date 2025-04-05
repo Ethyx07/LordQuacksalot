@@ -18,6 +18,7 @@ class QUACKPOCALYPSE_API UWorldInstance : public UGameInstance
 protected:
 	UPROPERTY(EditAnywhere)
 	TMap<FString, TSubclassOf<AWorldLogicManager>> WorldLogicManagers;
+	
 
 	UPROPERTY()
 	AWorldLogicManager* CurrentWorldLogic;
@@ -30,6 +31,9 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void SetCurrentWorldLogic(FString LevelKey, bool bReturningToLobby);
 	void OnLevelLoaded(FString LevelKey, bool bReturningToLobby);
+
+	UPROPERTY(EditAnywhere)
+	TMap<FString, bool> CompletedLevels;
 
 	AWorldLogicManager* GetCurrentLogic();
 	

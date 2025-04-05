@@ -32,6 +32,7 @@ void ACowboyDuck::BeginPlay()
 {
 	Super::BeginPlay();
 	Cast<ACowboyDuckController>(GetController())->Controlled = this;
+	
 }
 
 // Called every frame
@@ -51,18 +52,18 @@ void ACowboyDuck::SetupPlayerInputComponent(UInputComponent* PlayerInputComponen
 void ACowboyDuck::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor)
 {
 	//IDamageable::DealDamage_Implementation(HitActor, FiredActor);
+	EnemyHealth -= 1;
 	AWesternPlayer* Player = Cast<AWesternPlayer>(FiredActor);
 	UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
 	AWestLogicManager* LogicManager = Cast<AWestLogicManager>(WorldInstance->GetCurrentLogic());
-	if(Player)
+	if(Player && EnemyHealth <= 0)
 	{
 		Player->CurrentKills += 1;
 		LogicManager->CheckWinCondition();
+		EnemyFlipbook->SetFlipbook(DieFlipbook);
+		Cast<ACowboyDuckController>(GetController())->Dying();
+		GetWorld()->GetTimerManager().SetTimer(ActionTimer, this, &ACowboyDuck::EnemyDespawn, EnemyFlipbook->GetFlipbookLength(), false);
 	}
-	EnemyFlipbook->SetFlipbook(DieFlipbook);
-	GetWorld()->GetTimerManager().SetTimer(ActionTimer, this, &ACowboyDuck::EnemyDespawn, EnemyFlipbook->GetFlipbookLength(), false);
-	
-	
 	
 }
 

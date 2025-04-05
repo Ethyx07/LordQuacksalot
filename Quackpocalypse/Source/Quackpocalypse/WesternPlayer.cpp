@@ -159,5 +159,6 @@ FVector AWesternPlayer::HitTarget(FVector StartLocation, FVector EndLocation)
   );
 	
 	//DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Red, false, 2.0, 0, 2.0);
+	//UE_LOG(LogTemp, Warning, TEXT("%s"), *HitResult.GetActor()->GetName())
 	return HitResult.ImpactPoint;
 }
