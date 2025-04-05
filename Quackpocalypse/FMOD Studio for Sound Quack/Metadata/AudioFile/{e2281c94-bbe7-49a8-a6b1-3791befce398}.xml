@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{e2281c94-bbe7-49a8-a6b1-3791befce398}">
+		<property name="assetPath">
+			<value>Ambience/04_Horse breathing.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>2.453061224489796</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{ccf6f9dd-e20a-4e3f-9103-6aa3b37f232e}</destination>
+		</relationship>
+	</object>
+</objects>

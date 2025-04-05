@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="Workspace" id="{61f0be1c-854d-4063-ae03-7a9fcb4ff450}">
+		<property name="builtBanksOutputDirectory">
+			<value>../../Downloads/quackpocalypse/Quackpocalypse/Content/FMOD</value>
+		</property>
+		<relationship name="masterEventFolder">
+			<destination>{753f95f2-9a34-469f-bcca-3206ff4f6ca5}</destination>
+		</relationship>
+		<relationship name="masterTagFolder">
+			<destination>{805c98a5-4f53-4a23-9b6b-7c2948ec8bc6}</destination>
+		</relationship>
+		<relationship name="masterEffectPresetFolder">
+			<destination>{0d9dd2c0-463f-46b8-acd2-7a7cc8385c52}</destination>
+		</relationship>
+		<relationship name="masterParameterPresetFolder">
+			<destination>{20e33787-8525-4009-9cab-a3df38204ebc}</destination>
+		</relationship>
+		<relationship name="masterBankFolder">
+			<destination>{f7516f92-2f43-4691-949e-3328b5b8ef09}</destination>
+		</relationship>
+		<relationship name="masterSandboxFolder">
+			<destination>{97f3b83a-d255-4d13-aa35-f8346c47baae}</destination>
+		</relationship>
+		<relationship name="masterAssetFolder">
+			<destination>{ccf6f9dd-e20a-4e3f-9103-6aa3b37f232e}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{bfaef50f-5ecb-4c86-a55d-8dd711849572}</destination>
+		</relationship>
+		<relationship name="profilerSessionFolder">
+			<destination>{72700085-a57a-4fd2-8e5e-2bfd4fc04a88}</destination>
+		</relationship>
+		<relationship name="platforms">
+			<destination>{806427eb-c297-4e7a-a84c-9cb571b9d5b7}</destination>
+		</relationship>
+	</object>
+</objects>
