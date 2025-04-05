@@ -30,19 +30,16 @@ void ASheriffDuck::BeginPlay()
 
 void ASheriffDuck::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor)
 {
-	EnemyHealth -= 1;
+	Super::DealDamage_Implementation(HitActor, FiredActor);
 	BossUI->UpdateUI(EnemyHealth);
-	
 	if(EnemyHealth <= 0)
 	{
 		FRotator SpawnRotation = FRotator(0,90, 0);
-		EnemyFlipbook->SetFlipbook(DieFlipbook);
 		GetWorld()->SpawnActor(TrophyClass, &TrophySpawnLocation, &SpawnRotation);
 		if(BossUI)
 		{
 			BossUI->DeleteUI();
 		}
-		GetWorld()->GetTimerManager().SetTimer(ActionTimer, this, &ASheriffDuck::EnemyDespawn, EnemyFlipbook->GetFlipbookLength(), false);
 
 		
 	}
@@ -51,7 +48,5 @@ void ASheriffDuck::DealDamage_Implementation(AActor* HitActor, AActor* FiredActo
 
 void ASheriffDuck::EnemyDespawn()
 {
-	Cast<ACowboyDuckController>(GetController())->BlackboardComponent->ClearValue("bCanShoot");
-	Cast<ACowboyDuckController>(GetController())->UnPossess();
 	
 }

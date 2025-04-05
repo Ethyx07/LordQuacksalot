@@ -4,6 +4,7 @@
 #include "CowboyDuck.h"
 
 #include "CowboyDuckController.h"
+#include "SheriffDuck.h"
 #include "WesternPlayer.h"
 #include "WestLogicManager.h"
 #include "WorldInstance.h"
@@ -58,8 +59,11 @@ void ACowboyDuck::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor
 	AWestLogicManager* LogicManager = Cast<AWestLogicManager>(WorldInstance->GetCurrentLogic());
 	if(Player && EnemyHealth <= 0)
 	{
-		Player->CurrentKills += 1;
-		LogicManager->CheckWinCondition();
+		if(!Cast<ASheriffDuck>(this))
+		{
+			Player->CurrentKills += 1;
+			LogicManager->CheckWinCondition();
+		}
 		EnemyFlipbook->SetFlipbook(DieFlipbook);
 		Cast<ACowboyDuckController>(GetController())->Dying();
 		GetWorld()->GetTimerManager().SetTimer(ActionTimer, this, &ACowboyDuck::EnemyDespawn, EnemyFlipbook->GetFlipbookLength(), false);

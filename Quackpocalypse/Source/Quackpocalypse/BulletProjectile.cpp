@@ -14,8 +14,10 @@ ABulletProjectile::ABulletProjectile()
 	PrimaryActorTick.bCanEverTick = true;
 	FlipbookComponent = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Bullet Projectile"));
 	CollisionBox = CreateDefaultSubobject<UCapsuleComponent>(TEXT("Collision Box"));
+
+	RootComponent = FlipbookComponent;
 	
-	FlipbookComponent->SetupAttachment(RootComponent);
+	//FlipbookComponent->SetupAttachment(RootComponent);
 	CollisionBox->SetupAttachment(FlipbookComponent);
 
 	CollisionBox->OnComponentBeginOverlap.AddDynamic(this, &ABulletProjectile::OnBulletOverlap);
