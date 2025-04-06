@@ -22,18 +22,18 @@ public:
 	virtual void BeginPlay() override;
 	virtual void DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) override;
 
-	UPROPERTY(EditAnywhere)
-	TSubclassOf<ATrophy> TrophyClass;
+		/*UPROPERTY(EditAnywhere)
+		TSubclassOf<ATrophy> TrophyClass;
 
-	UPROPERTY(EditAnywhere)
-	FString BossName;
+		UPROPERTY(EditAnywhere)
+		FString BossName;
 
-	UPROPERTY(EditAnywhere)
-	TSubclassOf<UBossBarWidget> BossWidgetClass;
+		UPROPERTY(EditAnywhere)
+		TSubclassOf<UBossBarWidget> BossWidgetClass;
 
-	UBossBarWidget* BossUI;
-	
-	FVector TrophySpawnLocation;
+		UBossBarWidget* BossUI;
+		
+		FVector TrophySpawnLocation;*/
 	
 	
 };

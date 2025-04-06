@@ -3,6 +3,7 @@
 
 #include "CowboyDuck.h"
 
+#include "BossBarWidget.h"
 #include "CowboyDuckController.h"
 #include "SheriffDuck.h"
 #include "WesternPlayer.h"
@@ -33,6 +34,15 @@ void ACowboyDuck::BeginPlay()
 {
 	Super::BeginPlay();
 	Cast<ACowboyDuckController>(GetController())->Controlled = this;
+	if(BossWidgetClass)
+	{
+		BossUI = CreateWidget<UBossBarWidget>(GetWorld()->GetFirstPlayerController(), BossWidgetClass);
+		if(BossUI)
+		{
+			BossUI->AddToViewport();
+			BossUI->SetupUI(BossName, EnemyHealth);
+		}
+	}
 	
 }
 
@@ -57,9 +67,19 @@ void ACowboyDuck::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor
 	AWesternPlayer* Player = Cast<AWesternPlayer>(FiredActor);
 	UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
 	AWestLogicManager* LogicManager = Cast<AWestLogicManager>(WorldInstance->GetCurrentLogic());
+	if(BossUI)
+	{
+		BossUI->UpdateUI(EnemyHealth);
+	}
 	if(Player && EnemyHealth <= 0)
 	{
-		if(!Cast<ASheriffDuck>(this))
+		if(BossUI)
+		{
+			BossUI->DeleteUI();
+			FRotator SpawnRotation = FRotator(0,90, 0);
+			GetWorld()->SpawnActor(TrophyClass, &TrophySpawnLocation, &SpawnRotation);
+		}
+		if(!BossUI)
 		{
 			Player->CurrentKills += 1;
 			LogicManager->CheckWinCondition();
@@ -75,7 +95,6 @@ void ACowboyDuck::EnemyDespawn()
 {
 	Spawner->ResetSpawner();
 	UE_LOG(LogTemp, Warning, TEXT("%s"), *Spawner->GetName())
-	bool bDestroy = Destroy()
 	GetRootComponent()->DestroyComponent();
 	Destroy();
 }

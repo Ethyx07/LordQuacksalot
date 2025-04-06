@@ -7,6 +7,8 @@
 #include "NavigationSystem.h"
 #include "PaperFlipbookComponent.h"
 #include "Spawner.h"
+#include "BossBarWidget.h"
+#include "Trophy.h"
 #include "GameFramework/Character.h"
 #include "CowboyDuck.generated.h"
 
@@ -32,6 +34,19 @@ public:
 
 	FTimerHandle ActionTimer;
 	ASpawner* Spawner;
+
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<ATrophy> TrophyClass;
+
+	UPROPERTY(EditAnywhere)
+	FString BossName;
+
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<UBossBarWidget> BossWidgetClass;
+
+	UBossBarWidget* BossUI;
+		
+	FVector TrophySpawnLocation;
 
 
 protected:

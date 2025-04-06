@@ -148,7 +148,7 @@ void AWestLogicManager::StartAreaSpawning()
 
 void AWestLogicManager::StartBossFight()
 {
-	ASheriffDuck* SheriffBoss = Cast<ASheriffDuck>(BossSpawner->SpawnEnemy());
+	ACowboyDuck* SheriffBoss = Cast<ACowboyDuck>(BossSpawner->SpawnEnemy());
 	if(SheriffBoss)
 	{
 		SheriffBoss->Spawner = BossSpawner;
