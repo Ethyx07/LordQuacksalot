@@ -37,6 +37,17 @@ public:
 
 	UPROPERTY(EditAnywhere, Category = "Interact")
 	UBoxComponent* InteractBox;
+
+	UPROPERTY(EditAnywhere, Category = "Attachments") 
+	UStaticMeshComponent* AttachmentComponent; 
+	
+	UPROPERTY(EditAnywhere, Category = "Attachments") 
+	UPaperFlipbookComponent* BadgeSprite; 
+	
+	UPROPERTY(EditAnywhere, Category = "Attachments")
+	TMap<FString, UPaperFlipbookComponent*> AttachmentList; 
+	
+
     
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UInputMappingContext* InputMap;
