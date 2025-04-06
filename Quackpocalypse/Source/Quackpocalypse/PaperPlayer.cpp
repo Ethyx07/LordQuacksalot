@@ -21,6 +21,15 @@ APaperPlayer::APaperPlayer()
 
 	InteractBox = CreateDefaultSubobject<UBoxComponent>(TEXT("Interact Box"));
 	InteractBox->SetupAttachment(FlipbookComponent);
+
+	AttachmentComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Attachment Component")); 
+	AttachmentComponent->SetupAttachment(FlipbookComponent);
+	
+	BadgeSprite = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Badge Sprite"));
+	BadgeSprite->SetupAttachment(AttachmentComponent);
+
+	BadgeSprite->SetVisibility(false);
+
 	
 	GetCharacterMovement()->bOrientRotationToMovement = false;
 
@@ -49,7 +58,7 @@ void APaperPlayer::BeginPlay()
 	if(MainPlayerController)
 	{
 		MainPlayerController->SetViewTargetWithBlend(FollowCamera, 0.1f);
-		MainPlayerController->SetShowMouseCursor(false);
+		//MainPlayerController->SetShowMouseCursor(false);
 		if(DialogueClass && !bInMainMenu)
 		{
 			DialogueWidget = CreateWidget<UDialogueWidget>(MainPlayerController, DialogueClass);
