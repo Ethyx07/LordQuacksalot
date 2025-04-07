@@ -10,9 +10,9 @@ ACowboyDuckController::ACowboyDuckController()
 {
 }
 
-void ACowboyDuckController::BeginPlay()
+void ACowboyDuckController::OnPossess(APawn* InPawn)
 {
-	Super::BeginPlay();
+	Super::OnPossess(InPawn);
 	TargetPlayer = GetWorld()->GetFirstPlayerController()->GetPawn();
 	if(!AIBlackboard)
 	{
@@ -24,6 +24,21 @@ void ACowboyDuckController::BeginPlay()
 	}
 	UseBlackboard(AIBlackboard, BlackboardComponent);
 	RunBehaviorTree(BehaviorTree);
+}
+
+void ACowboyDuckController::BeginPlay()
+{
+	Super::BeginPlay();
+	
+}
+
+void ACowboyDuckController::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	if(TargetPlayer)
+	{
+		BlackboardComponent->SetValueAsVector("PlayerPosition", TargetPlayer->GetActorLocation());
+	}
 }
 
 void ACowboyDuckController::ShootAtTarget()
@@ -59,3 +74,5 @@ void ACowboyDuckController::ResetAnimation()
 {
 	Controlled->EnemyFlipbook->SetFlipbook(IdleFlipbook);
 }
+
+

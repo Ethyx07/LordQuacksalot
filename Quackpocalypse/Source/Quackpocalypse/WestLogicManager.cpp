@@ -12,6 +12,7 @@
 void AWestLogicManager::OnLevelStart()
 {
 	Super::OnLevelStart();
+	PlayQuack();
 	UE_LOG(LogTemp, Warning, TEXT("Cowboy moments"))
 	APaperPlayer* TempPlayer = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
 	TempPlayer->bFollowCamera = false;
@@ -46,6 +47,7 @@ void AWestLogicManager::CheckWinCondition()
 	Super::CheckWinCondition();
 	if(LevelPlayer->CurrentKills >= CurrentGoal)
 	{
+		EndQuack();
 		bEnemyCanSpawn = false;
 		TArray<AActor*> SpawnedEnemies;
 		UGameplayStatics::GetAllActorsOfClass(GetWorld(), ACowboyDuck::StaticClass(), SpawnedEnemies);
@@ -66,11 +68,25 @@ void AWestLogicManager::CheckWinCondition()
 
 void AWestLogicManager::OnLevelEnd()
 {
-	Super::OnLevelEnd();
+	bEnemyCanSpawn = false;
+	TArray<AActor*> Enemies;
+	TArray<AActor*>Projectiles;
+	UGameplayStatics::GetAllActorsOfClass(GetWorld(), ACowboyDuck::StaticClass(), Enemies);
+	UGameplayStatics::GetAllActorsOfClass(GetWorld(), ABulletProjectile::StaticClass(), Projectiles);
+	for(AActor* Enemy : Enemies)
+	{
+		Enemy->Destroy();
+	}
+	for(AActor* Proj : Projectiles)
+	{
+		Proj->Destroy();
+		
+	}
 }
 
 void AWestLogicManager::LoadNextSection()
 {
+	PlayQuack();
 	CurrentExitBox->OnActorBeginOverlap.RemoveDynamic(this, &AWestLogicManager::OnExitBoxEntered); //Updating area data
 	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
@@ -93,6 +109,7 @@ void AWestLogicManager::LoadNextSection()
 void AWestLogicManager::LoadFinalSection()
 {
 	bInFinalArea = true;
+	EnterFinalArea();
 	CurrentAreaIndex = AreaData.Num() - 1;
 	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;

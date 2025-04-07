@@ -52,6 +52,9 @@ public:
 	UPROPERTY(EditAnywhere, Category = "PlayerUI")
 	TSubclassOf<UPlayerDataWidget> PlayerDataClass;
 
+	UPROPERTY(EditAnywhere)
+	int PlayerHealth;
+
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
@@ -67,7 +70,8 @@ public:
 	
 	int CurrentKills = 0;
 	bool bCanFire = true;
-	int PlayerHealth;
+
+	
 };
 
 

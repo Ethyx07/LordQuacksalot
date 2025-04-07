@@ -67,6 +67,15 @@ public:
 	UFUNCTION()
 	void OnExitBoxEntered(AActor* BoxActor, AActor* OverlappedActor);
 
+	UFUNCTION(BlueprintImplementableEvent)
+	void EnterFinalArea();
+
+	UFUNCTION(BlueprintImplementableEvent)
+	void PlayQuack();
+
+	UFUNCTION(BlueprintImplementableEvent)
+	void EndQuack();
+
 	void StartAreaSpawning();
 	void StartBossFight();
 
@@ -101,6 +110,9 @@ public:
 	
 	
 	AWesternPlayer* LevelPlayer;
+	
+	
+	
 	APlayerController* PlayerController;
 
 	FTimerHandle SpawnTimer;

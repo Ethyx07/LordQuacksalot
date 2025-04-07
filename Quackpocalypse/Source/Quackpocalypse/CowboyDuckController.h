@@ -23,7 +23,9 @@ class QUACKPOCALYPSE_API ACowboyDuckController : public AAIController
 public:
 	ACowboyDuckController();
 
+	virtual void OnPossess(APawn* InPawn) override;
 	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
 
 	void ShootAtTarget();
 	void Flee();

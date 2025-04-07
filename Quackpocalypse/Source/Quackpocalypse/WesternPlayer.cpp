@@ -88,7 +88,15 @@ void AWesternPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 
 void AWesternPlayer::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor)
 {
-	UE_LOG(LogTemp, Warning, TEXT("%s hit %s"), *FiredActor->GetName(), *HitActor->GetName())
+	PlayerHealth -= 1;
+	PlayerDataWidget->UpdateHealth(PlayerHealth);
+	if(PlayerHealth <= 0)
+	{
+		UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
+		AWestLogicManager* WestLogic = Cast<AWestLogicManager>(WorldInstance->GetCurrentLogic());
+		WestLogic->OnLevelEnd();
+		WorldInstance->SetCurrentWorldLogic("Lobby", true);
+	}
 }
 
 
