@@ -10,6 +10,7 @@
 #include "Engine/TriggerBox.h"
 #include "Blueprint/UserWidget.h"
 #include "Animation/WidgetAnimation.h"
+#include "PlayerDataWidget.h"
 #include "WesternPlayer.generated.h"
 
 /**
@@ -40,12 +41,16 @@ public:
 
 	UPROPERTY()
 	UCrosshairWidget* CrosshairWidget;
+	UPlayerDataWidget* PlayerDataWidget;
 
 	UPROPERTY(EditAnywhere, Category = "Crosshair")
 	TSubclassOf<UCrosshairWidget> CrosshairClass;
 
 	UPROPERTY(EditAnywhere, Category = "Projectile")
 	TSubclassOf<ABulletProjectile> BulletClass;
+
+	UPROPERTY(EditAnywhere, Category = "PlayerUI")
+	TSubclassOf<UPlayerDataWidget> PlayerDataClass;
 
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
@@ -62,6 +67,7 @@ public:
 	
 	int CurrentKills = 0;
 	bool bCanFire = true;
+	int PlayerHealth;
 };
 
 

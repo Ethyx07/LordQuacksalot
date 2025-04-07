@@ -8,6 +8,7 @@
 #include "InputMappingContext.h"
 #include "PaperFlipbookComponent.h"
 #include "Camera/CameraComponent.h"
+#include "PaperSpriteComponent.h"
 #include "InputActionValue.h"
 #include "Components/BoxComponent.h"
 #include "PaperPlayer.generated.h"
@@ -38,16 +39,14 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Interact")
 	UBoxComponent* InteractBox;
 
-	UPROPERTY(EditAnywhere, Category = "Attachments") 
-	UStaticMeshComponent* AttachmentComponent; 
+	/*UPROPERTY(EditAnywhere, Category = "Attachments") 
+	USceneComponent* AttachmentComponent; 
 	
 	UPROPERTY(EditAnywhere, Category = "Attachments") 
-	UPaperFlipbookComponent* BadgeSprite; 
+	UPaperSpriteComponent* BadgeSprite; 
 	
 	UPROPERTY(EditAnywhere, Category = "Attachments")
-	TMap<FString, UPaperFlipbookComponent*> AttachmentList; 
-	
-
+	TMap<FString, UPaperSpriteComponent*> AttachmentList;  */
     
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UInputMappingContext* InputMap;
@@ -72,6 +71,9 @@ public:
     
 	UPROPERTY(EditAnywhere, Category = "Animations")
 	UPaperFlipbook* IdleFlipbook;
+
+	UPROPERTY(EditAnywhere, Category = "Animations")
+	UPaperFlipbook* DashFlipbook;
     
 	UPROPERTY(EditAnywhere, Category = "Animations")
 	UPaperFlipbook* WalkFlipbook;

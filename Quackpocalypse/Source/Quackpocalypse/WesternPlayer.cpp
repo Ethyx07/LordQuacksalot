@@ -36,6 +36,13 @@ void AWesternPlayer::BeginPlay()
 		}
 		
 	}
+	if(PlayerDataClass)
+		PlayerDataWidget = CreateWidget<UPlayerDataWidget>(MainPlayerController, PlayerDataClass);
+	if(PlayerDataWidget)
+	{
+		PlayerDataWidget->AddToViewport();
+		PlayerDataWidget->SetHealth(PlayerHealth);
+	}
 	
 }
 

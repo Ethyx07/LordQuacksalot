@@ -2,6 +2,7 @@
 
 
 #include "PaperPlayer.h"
+
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "Interactable.h"
@@ -10,6 +11,7 @@
 #include "Camera/CameraComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
+#include "PaperSpriteComponent.h"
 
 // Sets default values
 APaperPlayer::APaperPlayer()
@@ -22,14 +24,15 @@ APaperPlayer::APaperPlayer()
 	InteractBox = CreateDefaultSubobject<UBoxComponent>(TEXT("Interact Box"));
 	InteractBox->SetupAttachment(FlipbookComponent);
 
-	AttachmentComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Attachment Component")); 
+	/*AttachmentComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Attachment Component")); 
 	AttachmentComponent->SetupAttachment(FlipbookComponent);
 	
-	BadgeSprite = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Badge Sprite"));
+	BadgeSprite = CreateDefaultSubobject<UPaperSpriteComponent>(TEXT("Badge Sprite"));
 	BadgeSprite->SetupAttachment(AttachmentComponent);
 
 	BadgeSprite->SetVisibility(false);
 
+	AttachmentList.Add("West", BadgeSprite);*/
 	
 	GetCharacterMovement()->bOrientRotationToMovement = false;
 
@@ -39,7 +42,16 @@ APaperPlayer::APaperPlayer()
 void APaperPlayer::BeginPlay()
 {
 	Super::BeginPlay();
-	
+	/*UWorldInstance* CurrentWorld = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
+	for( TPair<FString, bool> LevelStatus : CurrentWorld->CompletedLevels)
+	{
+		FString LevelKey = LevelStatus.Key;
+		bool bIsComplete = LevelStatus.Value;
+		if(AttachmentList.Contains(LevelKey))
+		{
+			AttachmentList[LevelKey]->SetVisibility(bIsComplete);
+		}
+	}*/
 	TArray<AActor*> CameraActor;
 	UGameplayStatics::GetAllActorsOfClassWithTag(GetWorld(), ACameraActor::StaticClass(), "FollowCamera", CameraActor);
 	if(CameraActor.Num() > 0)
@@ -58,7 +70,7 @@ void APaperPlayer::BeginPlay()
 	if(MainPlayerController)
 	{
 		MainPlayerController->SetViewTargetWithBlend(FollowCamera, 0.1f);
-		//MainPlayerController->SetShowMouseCursor(false);
+		MainPlayerController->SetShowMouseCursor(false);
 		if(DialogueClass && !bInMainMenu)
 		{
 			DialogueWidget = CreateWidget<UDialogueWidget>(MainPlayerController, DialogueClass);
@@ -88,7 +100,7 @@ void APaperPlayer::MoveDepth(const FInputActionValue& Value)
 		MoveDirection.Z = 0.0f;
 		AddMovementInput(MoveDirection);
 
-		if(WalkFlipbook && CurrentMovementState != CharacterMovementState::Jump) //Walk anim only used when not jumping
+		if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral) //Walk anim only used when not jumping
 		{
 			FlipbookComponent->SetFlipbook(WalkFlipbook);
 		}
@@ -116,7 +128,7 @@ void APaperPlayer::MoveVert(const FInputActionValue& Value)
 		MoveDirection.Z = 0.0f;
 		AddMovementInput(MoveDirection);
 	}
-	if(WalkFlipbook && CurrentMovementState != CharacterMovementState::Jump)
+	if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral)
 	{
 		FlipbookComponent->SetFlipbook(WalkFlipbook);
 	}
@@ -179,11 +191,16 @@ void APaperPlayer::Interact()
 void APaperPlayer::Dashing()
 {
 	CurrentMovementState = CharacterMovementState::Dash;
+	if(DashFlipbook)
+	{
+		FlipbookComponent->SetFlipbook(DashFlipbook);
+	}
+	
 	FVector ForwardDirection = GetVelocity();
 	ForwardDirection.Z = 0;
 	ForwardDirection.Normalize();
 	LaunchCharacter(ForwardDirection * DashDistance, true, false);
-	GetWorld()->GetTimerManager().SetTimer(PlayerTimer, this, &APaperPlayer::ResetMovementState, 0.5f, false);
+	GetWorld()->GetTimerManager().SetTimer(PlayerTimer, this, &APaperPlayer::ResetMovementState, FlipbookComponent->GetFlipbookLength(), false);
 }
 
 void APaperPlayer::ResetMovementState()
@@ -218,7 +235,7 @@ void APaperPlayer::Tick(float DeltaTime)
 		}
 	}
 	
-	if(GetVelocity().X == 0 && GetVelocity().Y == 0 && CurrentMovementState != CharacterMovementState::Jump)
+	if(GetVelocity().X == 0 && GetVelocity().Y == 0 && CurrentMovementState  == CharacterMovementState::Neutral)
 	{
 		if(IdleFlipbook)
 		{

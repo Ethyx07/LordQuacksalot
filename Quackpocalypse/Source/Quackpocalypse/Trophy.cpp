@@ -22,6 +22,7 @@ ATrophy::ATrophy()
 void ATrophy::BeginPlay()
 {
 	Super::BeginPlay();
+	InitialLocation = GetActorLocation();
 	
 }
 
@@ -29,6 +30,14 @@ void ATrophy::BeginPlay()
 void ATrophy::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	RunningTime += DeltaTime;
+
+	float DeltaZ = FMath::Sin(RunningTime * BobbingSpeed) * BobbingAmplitude;
+	FVector NewLocation = InitialLocation;
+	NewLocation.Z += DeltaZ;
+
+	SetActorLocation(NewLocation);
+	
 
 }
 
@@ -36,8 +45,8 @@ void ATrophy::Interact_Implementation(AActor* Interactor)
 {
 	IInteractable::Interact_Implementation(Interactor);
 	UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
-	WorldInstance->SetCurrentWorldLogic("Lobby", true);
 	WorldInstance->CompletedLevels[LevelKey] = true;
+	WorldInstance->SetCurrentWorldLogic("Lobby", true);
 	Destroy();
 }
 

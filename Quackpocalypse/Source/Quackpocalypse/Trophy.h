@@ -38,4 +38,14 @@ public:
 	UPROPERTY(EditAnywhere)
 	FString LevelKey;
 
+	float RunningTime = 0.0f;
+
+	UPROPERTY(EditAnywhere)
+	float BobbingSpeed = 2.5f;
+
+	UPROPERTY(EditAnywhere)
+	float BobbingAmplitude = 10.0f;
+
+	FVector InitialLocation;
+
 };
