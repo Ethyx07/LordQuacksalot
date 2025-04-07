@@ -31,6 +31,7 @@ AActor* ASpawner::SpawnEnemy()
 	{
 		FVector SpawnLocation = GetActorLocation();
 		FRotator SpawnRotation = GetActorRotation();
+		//SpawnLocation.Z = SpawnFloor.Z;
 		SpawnedEnemy = GetWorld()->SpawnActor(EnemyClass, &SpawnLocation, &SpawnRotation);
 		return SpawnedEnemy;
 	}
