@@ -3,7 +3,7 @@
 
 #include "CowboyDuckController.h"
 
-#include "BulletProjectile.h"
+#include "Quackpocalypse/Projectiles/BulletProjectile.h"
 #include "CowboyDuck.h"
 
 ACowboyDuckController::ACowboyDuckController()

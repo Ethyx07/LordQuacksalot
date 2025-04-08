@@ -3,7 +3,7 @@
 
 #include "FleeToLocation.h"
 
-#include "CowboyDuckController.h"
+#include "Quackpocalypse/Enemy/CowboyDuckController.h"
 
 UFleeToLocation::UFleeToLocation()
 {

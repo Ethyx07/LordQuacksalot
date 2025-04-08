@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 #include "AIController.h"
 #include "NavigationSystem.h"
-#include "BulletProjectile.h"
+#include "Quackpocalypse/Projectiles/BulletProjectile.h"
 #include "CowboyDuck.h"
 #include "PaperFlipbookComponent.h"
 #include "BehaviorTree/BehaviorTree.h"

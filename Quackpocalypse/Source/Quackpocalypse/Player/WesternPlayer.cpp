@@ -3,10 +3,10 @@
 
 #include "WesternPlayer.h"
 
-#include "CrosshairWidget.h"
+#include "Quackpocalypse/Widgets/CrosshairWidget.h"
 #include "EnhancedInputComponent.h"
-#include "WestLogicManager.h"
-#include "WorldInstance.h"
+#include "Quackpocalypse/LogicManager/WestLogicManager.h"
+#include "Quackpocalypse/LogicManager/WorldInstance.h"
 #include "Blueprint/UserWidget.h"
 #include "Animation/WidgetAnimation.h"
 #include "Engine/TriggerBox.h"

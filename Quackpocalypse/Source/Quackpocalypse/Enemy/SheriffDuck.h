@@ -3,10 +3,8 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "BossBarWidget.h"
+#include "Quackpocalypse/Widgets/BossBarWidget.h"
 #include "CowboyDuck.h"
-#include "Interactable.h"
-#include "Trophy.h"
 #include "SheriffDuck.generated.h"
 
 /**

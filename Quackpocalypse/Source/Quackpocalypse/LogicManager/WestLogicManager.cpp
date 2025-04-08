@@ -3,9 +3,9 @@
 
 #include "WestLogicManager.h"
 
-#include "CowboyDuckController.h"
-#include "PaperPlayer.h"
-#include "SheriffDuck.h"
+#include "Quackpocalypse/Enemy/CowboyDuckController.h"
+#include "Quackpocalypse/Player/PaperPlayer.h"
+#include "Quackpocalypse/Enemy/SheriffDuck.h"
 #include "GameFramework/PlayerStart.h"
 #include "Kismet/GameplayStatics.h"
 

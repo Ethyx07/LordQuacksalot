@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Interactable.h"
+#include "Quackpocalypse/Interfaces/Interactable.h"
 #include "GameFramework/Actor.h"
 #include "Portal.generated.h"
 

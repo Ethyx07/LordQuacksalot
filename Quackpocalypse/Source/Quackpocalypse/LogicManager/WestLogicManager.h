@@ -3,10 +3,10 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "CowboyDuck.h"
+#include "Quackpocalypse/Enemy/CowboyDuck.h"
 #include "NavigationSystem.h"
-#include "Spawner.h"
-#include "WesternPlayer.h"
+#include "Quackpocalypse/Enemy/Spawner.h"
+#include "Quackpocalypse/Player/WesternPlayer.h"
 #include "WorldLogicManager.h"
 #include "Engine/TriggerBox.h"
 #include "Camera/CameraActor.h"

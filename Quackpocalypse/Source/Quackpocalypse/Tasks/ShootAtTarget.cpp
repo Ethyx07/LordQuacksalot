@@ -3,7 +3,7 @@
 
 #include "ShootAtTarget.h"
 
-#include "CowboyDuckController.h"
+#include "Quackpocalypse/Enemy/CowboyDuckController.h"
 
 EBTNodeResult::Type UShootAtTarget::ExecuteTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory)
 {

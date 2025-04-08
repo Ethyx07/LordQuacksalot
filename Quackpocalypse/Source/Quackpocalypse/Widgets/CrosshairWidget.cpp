@@ -3,7 +3,7 @@
 
 #include "CrosshairWidget.h"
 
-#include "WesternPlayer.h"
+#include "Quackpocalypse/Player/WesternPlayer.h"
 #include "Kismet/GameplayStatics.h"
 
 void UCrosshairWidget::PlayReloadAnimation()

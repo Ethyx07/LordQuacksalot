@@ -3,13 +3,13 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Damageable.h"
 #include "NavigationSystem.h"
 #include "PaperFlipbookComponent.h"
 #include "Spawner.h"
-#include "BossBarWidget.h"
-#include "Trophy.h"
+#include "Quackpocalypse/Widgets/BossBarWidget.h"
+#include "Quackpocalypse/Interactables/Trophy.h"
 #include "GameFramework/Character.h"
+#include "Quackpocalypse/Interfaces/Damageable.h"
 #include "CowboyDuck.generated.h"
 
 UCLASS()

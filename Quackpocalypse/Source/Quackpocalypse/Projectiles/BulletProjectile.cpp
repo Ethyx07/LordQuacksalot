@@ -3,9 +3,9 @@
 
 #include "BulletProjectile.h"
 
-#include "Damageable.h"
-#include "PaperPlayer.h"
-#include "WesternPlayer.h"
+#include "Quackpocalypse/Interfaces/Damageable.h"
+#include "Quackpocalypse/Player/PaperPlayer.h"
+#include "Quackpocalypse/Player/WesternPlayer.h"
 
 // Sets default values
 ABulletProjectile::ABulletProjectile()

@@ -4,7 +4,7 @@
 #include "Trophy.h"
 
 #include "Kismet/GameplayStatics.h"
-#include "WorldInstance.h"
+#include "Quackpocalypse/LogicManager/WorldInstance.h"
 
 // Sets default values
 ATrophy::ATrophy()

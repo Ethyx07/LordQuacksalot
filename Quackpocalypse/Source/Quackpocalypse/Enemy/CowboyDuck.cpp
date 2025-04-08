@@ -3,12 +3,11 @@
 
 #include "CowboyDuck.h"
 
-#include "BossBarWidget.h"
+#include "Quackpocalypse/Widgets/BossBarWidget.h"
 #include "CowboyDuckController.h"
-#include "SheriffDuck.h"
-#include "WesternPlayer.h"
-#include "WestLogicManager.h"
-#include "WorldInstance.h"
+#include "Quackpocalypse/Player/WesternPlayer.h"
+#include "Quackpocalypse/LogicManager/WestLogicManager.h"
+#include "Quackpocalypse/LogicManager/WorldInstance.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 

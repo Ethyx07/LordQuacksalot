@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "DialogueWidget.h"
+#include "Quackpocalypse/Widgets/DialogueWidget.h"
 #include "GameFramework/Character.h"
 #include "InputMappingContext.h"
 #include "PaperFlipbookComponent.h"

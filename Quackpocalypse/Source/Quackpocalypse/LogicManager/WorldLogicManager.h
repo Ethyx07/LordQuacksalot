@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "PaperPlayer.h"
+#include "Quackpocalypse/Player/PaperPlayer.h"
 #include "GameFramework/PlayerStart.h"
 #include "WorldLogicManager.generated.h"
 

@@ -3,14 +3,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "BulletProjectile.h"
-#include "CrosshairWidget.h"
-#include "Damageable.h"
+#include "Quackpocalypse/Projectiles/BulletProjectile.h"
+#include "Quackpocalypse/Widgets/CrosshairWidget.h"
+#include "Quackpocalypse/Interfaces/Damageable.h"
 #include "PaperPlayer.h"
 #include "Engine/TriggerBox.h"
 #include "Blueprint/UserWidget.h"
 #include "Animation/WidgetAnimation.h"
-#include "PlayerDataWidget.h"
+#include "Quackpocalypse/Widgets/PlayerDataWidget.h"
 #include "WesternPlayer.generated.h"
 
 /**

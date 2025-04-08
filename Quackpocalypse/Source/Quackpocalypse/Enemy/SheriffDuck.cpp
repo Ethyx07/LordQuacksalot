@@ -4,9 +4,7 @@
 #include "SheriffDuck.h"
 
 #include "CowboyDuckController.h"
-#include "WesternPlayer.h"
-#include "WestLogicManager.h"
-#include "WorldInstance.h"
+#include "Quackpocalypse/Player/WesternPlayer.h"
 #include "Kismet/GameplayStatics.h"
 
 ASheriffDuck::ASheriffDuck() : Super()

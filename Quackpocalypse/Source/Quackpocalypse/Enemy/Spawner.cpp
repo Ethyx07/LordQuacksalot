@@ -15,7 +15,8 @@ ASpawner::ASpawner()
 void ASpawner::BeginPlay()
 {
 	Super::BeginPlay();
-	
+	FVector SpawnLocation = GetActorLocation();
+	SpawnFloor = FireRayDown(SpawnLocation, SpawnLocation - FVector(0,0,1000.0f));
 }
 
 // Called every frame
@@ -49,7 +50,6 @@ AActor* ASpawner::SpawnEnemy()
 	{
 		FVector SpawnLocation = GetActorLocation();
 		FRotator SpawnRotation = GetActorRotation();
-		SpawnFloor = FireRayDown(SpawnLocation, SpawnLocation - FVector(0,0,1000.0f));
 		UE_LOG(LogTemp, Warning, TEXT("%f"), SpawnFloor.Z)
 		SpawnLocation.Z = SpawnFloor.Z;
 		SpawnedEnemy = GetWorld()->SpawnActor(EnemyClass, &SpawnLocation, &SpawnRotation);

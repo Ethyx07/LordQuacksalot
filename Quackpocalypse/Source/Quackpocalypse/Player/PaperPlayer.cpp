@@ -5,8 +5,8 @@
 
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
-#include "Interactable.h"
-#include "WorldInstance.h"
+#include "Quackpocalypse/Interfaces/Interactable.h"
+#include "Quackpocalypse/LogicManager/WorldInstance.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
