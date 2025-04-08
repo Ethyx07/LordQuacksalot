@@ -25,13 +25,33 @@ void ASpawner::Tick(float DeltaTime)
 
 }
 
+
+FVector ASpawner::FireRayDown(FVector StartLocation, FVector EndLocation)
+{
+	FHitResult HitResult;
+	FCollisionQueryParams QueryParams;
+	QueryParams.AddIgnoredActor(this);
+
+	bool bHit = GetWorld()->LineTraceSingleByChannel(
+	  HitResult,
+	  StartLocation,
+	  EndLocation,
+	  ECC_Visibility, // Use visibility channel for hits
+	  QueryParams
+  );
+	DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Red, false, -1.0, 0, 2.0);
+	return HitResult.ImpactPoint;
+}
+
 AActor* ASpawner::SpawnEnemy()
 {
 	if(SpawnedEnemy == nullptr)
 	{
 		FVector SpawnLocation = GetActorLocation();
 		FRotator SpawnRotation = GetActorRotation();
-		//SpawnLocation.Z = SpawnFloor.Z;
+		SpawnFloor = FireRayDown(SpawnLocation, SpawnLocation - FVector(0,0,1000.0f));
+		UE_LOG(LogTemp, Warning, TEXT("%f"), SpawnFloor.Z)
+		SpawnLocation.Z = SpawnFloor.Z;
 		SpawnedEnemy = GetWorld()->SpawnActor(EnemyClass, &SpawnLocation, &SpawnRotation);
 		return SpawnedEnemy;
 	}

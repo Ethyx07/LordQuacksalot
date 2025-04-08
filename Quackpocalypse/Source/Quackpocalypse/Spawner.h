@@ -25,6 +25,8 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FVector SpawnFloor;
+
+	FVector FireRayDown(FVector StartLocation, FVector EndLocation);
 	
 	AActor* SpawnEnemy();
 	void ResetSpawner();
