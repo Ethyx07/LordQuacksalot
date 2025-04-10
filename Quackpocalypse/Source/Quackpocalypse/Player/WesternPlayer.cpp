@@ -144,7 +144,11 @@ void AWesternPlayer::SpawnBullet(FVector HitLocation)
 	TargetDirection.Normalize();
 	ABulletProjectile* TempBullet = Cast<ABulletProjectile>(GetWorld()->SpawnActor(BulletClass, &SpawnLocation, &SpawnRotation));
 	TempBullet->MovementDirection = TargetDirection;
-	TempBullet->OwningActor = this;
+	if(IsValid(this) && !IsPendingKillPending())
+	{
+		TempBullet->OwningActor = this;	
+	}
+	
 	
 }
 

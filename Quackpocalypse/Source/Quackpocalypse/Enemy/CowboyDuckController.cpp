@@ -35,8 +35,10 @@ void ACowboyDuckController::BeginPlay()
 void ACowboyDuckController::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
-	if(TargetPlayer)
+	UpdateTargetLocation += DeltaSeconds;
+	if(TargetPlayer && UpdateTargetLocation >= 1.5)
 	{
+		UpdateTargetLocation = 0;
 		BlackboardComponent->SetValueAsVector("PlayerPosition", TargetPlayer->GetActorLocation());
 	}
 }
@@ -72,7 +74,10 @@ void ACowboyDuckController::Flee()
 
 void ACowboyDuckController::ResetAnimation()
 {
-	Controlled->EnemyFlipbook->SetFlipbook(IdleFlipbook);
+	if(!BlackboardComponent->GetValueAsBool("bDying") || !BlackboardComponent->GetValueAsBool("bFleeing"))
+	{
+		Controlled->EnemyFlipbook->SetFlipbook(IdleFlipbook);
+	}
 }
 
 

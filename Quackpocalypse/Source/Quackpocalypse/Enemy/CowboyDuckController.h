@@ -69,5 +69,8 @@ public:
 
 	ACowboyDuck* Controlled;
 
+	//Not added to UML
+	float UpdateTargetLocation = 0;
+
 	
 };
