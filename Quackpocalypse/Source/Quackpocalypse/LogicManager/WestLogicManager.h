@@ -106,12 +106,8 @@ public:
 	ATriggerBox* CurrentExitBox;
 	int CurrentGoal;
 	ACameraActor* CurrentCamera;
-
-	
 	
 	AWesternPlayer* LevelPlayer;
-	
-	
 	
 	APlayerController* PlayerController;
 

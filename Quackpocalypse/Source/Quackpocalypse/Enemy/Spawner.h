@@ -23,14 +23,13 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FVector SpawnFloor;
-
-	FVector FireRayDown(FVector StartLocation, FVector EndLocation);
-	
 	AActor* SpawnEnemy();
 	void ResetSpawner();
+	FVector FireRayDown(FVector StartLocation, FVector EndLocation);
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FVector SpawnFloor;
+	
 	AActor* SpawnedEnemy;
 	
 	UPROPERTY(EditAnywhere)

@@ -3,11 +3,13 @@
 
 #include "Spawner.h"
 
+#include "NavigationSystem.h"
+
 // Sets default values
 ASpawner::ASpawner()
 {
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
-	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bCanEverTick = false;
 
 }
 
@@ -29,19 +31,13 @@ void ASpawner::Tick(float DeltaTime)
 
 FVector ASpawner::FireRayDown(FVector StartLocation, FVector EndLocation)
 {
-	FHitResult HitResult;
-	FCollisionQueryParams QueryParams;
-	QueryParams.AddIgnoredActor(this);
-
-	bool bHit = GetWorld()->LineTraceSingleByChannel(
-	  HitResult,
-	  StartLocation,
-	  EndLocation,
-	  ECC_Visibility, // Use visibility channel for hits
-	  QueryParams
-  );
-	DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Red, false, -1.0, 0, 2.0);
-	return HitResult.ImpactPoint;
+	UNavigationSystemV1* NavSys = UNavigationSystemV1::GetCurrent(GetWorld());
+	FNavLocation ProjectedLocation;
+	if (NavSys && NavSys->ProjectPointToNavigation(StartLocation, ProjectedLocation, FVector(500, 500, 500)))
+	{
+		return ProjectedLocation.Location;
+	}
+	return FVector(0,0,0);
 }
 
 AActor* ASpawner::SpawnEnemy()
@@ -50,8 +46,16 @@ AActor* ASpawner::SpawnEnemy()
 	{
 		FVector SpawnLocation = GetActorLocation();
 		FRotator SpawnRotation = GetActorRotation();
-		UE_LOG(LogTemp, Warning, TEXT("%f"), SpawnFloor.Z)
-		SpawnLocation.Z = SpawnFloor.Z;
+		/*UE_LOG(LogTemp, Warning, TEXT("%f"), SpawnFloor.Z)
+		if(!SpawnFloor.IsNearlyZero())
+		{
+			SpawnedEnemy = GetWorld()->SpawnActor(EnemyClass, &SpawnFloor, &SpawnRotation);
+		}
+		else
+		{
+			SpawnedEnemy = GetWorld()->SpawnActor(EnemyClass, &SpawnLocation, &SpawnRotation);
+
+		}*/
 		SpawnedEnemy = GetWorld()->SpawnActor(EnemyClass, &SpawnLocation, &SpawnRotation);
 		return SpawnedEnemy;
 	}
