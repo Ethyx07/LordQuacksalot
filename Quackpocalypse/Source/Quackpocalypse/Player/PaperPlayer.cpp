@@ -190,22 +190,28 @@ void APaperPlayer::Interact()
 
 void APaperPlayer::Dashing()
 {
-	CurrentMovementState = CharacterMovementState::Dash;
+	
 	if(DashFlipbook)
 	{
 		FlipbookComponent->SetFlipbook(DashFlipbook);
 	}
+	if(CurrentMovementState != CharacterMovementState::Dash)
+	{
+		CurrentMovementState = CharacterMovementState::Dash;
+		GetCharacterMovement()->BrakingFriction = 0;
+		FVector ForwardDirection = GetVelocity();
+		ForwardDirection.Z = 0;
+		ForwardDirection.Normalize();
+		LaunchCharacter(ForwardDirection * DashDistance, true, false);
+		GetWorld()->GetTimerManager().SetTimer(PlayerTimer, this, &APaperPlayer::ResetMovementState, FlipbookComponent->GetFlipbookLength(), false);
+	}
 	
-	FVector ForwardDirection = GetVelocity();
-	ForwardDirection.Z = 0;
-	ForwardDirection.Normalize();
-	LaunchCharacter(ForwardDirection * DashDistance, true, false);
-	GetWorld()->GetTimerManager().SetTimer(PlayerTimer, this, &APaperPlayer::ResetMovementState, FlipbookComponent->GetFlipbookLength(), false);
 }
 
 void APaperPlayer::ResetMovementState()
 {
 	CurrentMovementState = CharacterMovementState::Neutral;
+	GetCharacterMovement()->BrakingFriction = 2;
 }
 
 
