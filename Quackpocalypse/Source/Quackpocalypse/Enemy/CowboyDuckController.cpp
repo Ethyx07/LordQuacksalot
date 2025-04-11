@@ -45,21 +45,52 @@ void ACowboyDuckController::Tick(float DeltaSeconds)
 
 void ACowboyDuckController::ShootAtTarget()
 {
-	Controlled->EnemyFlipbook->SetFlipbook(ShootFlipbook);
-	GetWorld()->GetTimerManager().SetTimer(AnimationTimer, this, &ACowboyDuckController::ResetAnimation, Controlled->EnemyFlipbook->GetFlipbookLength(), false);
-	FVector TargetDirection = TargetPlayer->GetActorLocation() -  GetPawn()->GetActorLocation();
-	FVector SpawnLocation = GetPawn()->GetActorLocation();
-	FRotator SpawnRotation = FRotator(0,0,0);
-	TargetDirection.Normalize();
-	ABulletProjectile* TempBullet = Cast<ABulletProjectile>(GetWorld()->SpawnActor(BulletClass, &SpawnLocation, &SpawnRotation));
-	TempBullet->MovementDirection = TargetDirection;
-	TempBullet->OwningActor = this;
+	if(CheckIfTargetInLineOfSight())
+	{
+		Controlled->EnemyFlipbook->SetFlipbook(ShootFlipbook);
+		GetWorld()->GetTimerManager().SetTimer(AnimationTimer, this, &ACowboyDuckController::ResetAnimation, Controlled->EnemyFlipbook->GetFlipbookLength(), false);
+		FVector TargetDirection = TargetPlayer->GetActorLocation() -  GetPawn()->GetActorLocation();
+		FVector SpawnLocation = GetPawn()->GetActorLocation();
+		FRotator SpawnRotation = FRotator(0,0,0);
+		TargetDirection.Normalize();
+		ABulletProjectile* TempBullet = Cast<ABulletProjectile>(GetWorld()->SpawnActor(BulletClass, &SpawnLocation, &SpawnRotation));
+		TempBullet->MovementDirection = TargetDirection;
+		TempBullet->OwningActor = this;
+	}
+	
 }
 
 void ACowboyDuckController::Dying()
 {
 	BlackboardComponent->SetValueAsBool("bDying", true);
 	BlackboardComponent->ClearValue("bCanShoot");
+}
+
+bool ACowboyDuckController::CheckIfTargetInLineOfSight()
+{
+	FHitResult HitResult;
+	FCollisionQueryParams QueryParams;
+	QueryParams.AddIgnoredActor(this);
+	QueryParams.AddIgnoredActor(Controlled);
+
+	bool bHit = GetWorld()->LineTraceSingleByChannel(
+	  HitResult,
+	  Controlled->GetActorLocation(),
+	  TargetPlayer->GetActorLocation(),
+	  ECC_Pawn, // Use visibility channel for hits
+	  QueryParams
+  );
+	
+	//DrawDebugLine(GetWorld(), Controlled->GetActorLocation(), TargetPlayer->GetActorLocation(), FColor::Red, false, 2.0, 0, 2.0);
+	if(bHit)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("%s"), *HitResult.GetActor()->GetName()) 
+		if(HitResult.GetActor() == TargetPlayer)
+		{
+			return true;	
+		}
+	}
+	return false;
 }
 
 void ACowboyDuckController::Flee()

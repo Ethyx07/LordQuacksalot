@@ -24,6 +24,7 @@ AWesternPlayer::AWesternPlayer() : Super()
 void AWesternPlayer::BeginPlay()
 {
 	Super::BeginPlay();
+	CurrentBulletCount = MaxBulletCount;
 	MainPlayerController->bShowMouseCursor = true;
 	MainPlayerController->CurrentMouseCursor = EMouseCursor::None; //Setting mouse cursor widget, needs to be custom widget for animations
 	if(CrosshairClass)
@@ -84,19 +85,27 @@ void AWesternPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 	{
 		EnhancedInputComponent->BindAction(ShootAction, ETriggerEvent::Completed, this, &AWesternPlayer::Shoot);
 	}
+	if(ReloadAction)
+	{
+		EnhancedInputComponent->BindAction(ReloadAction, ETriggerEvent::Completed, this, &AWesternPlayer::Reload);
+	}
 }
 
 void AWesternPlayer::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor)
 {
-	PlayerHealth -= 1;
-	PlayerDataWidget->UpdateHealth(PlayerHealth);
-	if(PlayerHealth <= 0)
+	if(CurrentMovementState != CharacterMovementState::Dash)
 	{
-		UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
-		AWestLogicManager* WestLogic = Cast<AWestLogicManager>(WorldInstance->GetCurrentLogic());
-		WestLogic->OnLevelEnd();
-		WorldInstance->SetCurrentWorldLogic("Lobby", true);
+		PlayerHealth -= 1;
+		PlayerDataWidget->UpdateHealth(PlayerHealth);
+		if(PlayerHealth <= 0)
+		{
+			UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
+			AWestLogicManager* WestLogic = Cast<AWestLogicManager>(WorldInstance->GetCurrentLogic());
+			WestLogic->OnLevelEnd();
+			WorldInstance->SetCurrentWorldLogic("Lobby", true);
+		}
 	}
+	
 }
 
 
@@ -106,33 +115,44 @@ void AWesternPlayer::Shoot()
 {
 	if(bCanFire)
 	{
-		PlayShootAudio();
-		GunFlipbook->SetFlipbook(ReloadFlipbook);
-		bCanFire = false;
-		APlayerController* PlayerController = Cast<APlayerController>(GetController());
-		float MouseX, MouseY;
-		PlayerController->GetMousePosition(MouseX, MouseY);
+		if(CurrentBulletCount > 0)
+		{
+			PlayerDataWidget->UpdateAmmo(MaxBulletCount - CurrentBulletCount);
+			CurrentBulletCount -= 1;
+			PlayShootAudio();
+			
+			bCanFire = false;
+			APlayerController* PlayerController = Cast<APlayerController>(GetController());
+			float MouseX, MouseY;
+			PlayerController->GetMousePosition(MouseX, MouseY);
 
-		FVector WorldLocation, WorldDirection;
-		PlayerController->DeprojectScreenPositionToWorld(MouseX, MouseY, WorldLocation, WorldDirection);
+			FVector WorldLocation, WorldDirection;
+			PlayerController->DeprojectScreenPositionToWorld(MouseX, MouseY, WorldLocation, WorldDirection);
 	
-		UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
-		AWestLogicManager* LogicManager = Cast<AWestLogicManager>(WorldInstance->GetCurrentLogic());
+			UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
+			AWestLogicManager* LogicManager = Cast<AWestLogicManager>(WorldInstance->GetCurrentLogic());
 
-		FVector CameraLocation = LogicManager->GetCurrentCameraPos();
+			FVector CameraLocation = LogicManager->GetCurrentCameraPos();
 
-		FVector StartLocation = WorldLocation;
-		StartLocation.X = CameraLocation.X;
-		FVector HitLocation = HitTarget(StartLocation, StartLocation + (WorldDirection * 10000.0f));
-		if(!HitLocation.IsZero())
-		{
-			SpawnBullet(HitLocation);
+			FVector StartLocation = WorldLocation;
+			StartLocation.X = CameraLocation.X;
+			FVector HitLocation = HitTarget(StartLocation, StartLocation + (WorldDirection * 10000.0f));
+			if(!HitLocation.IsZero())
+			{
+				SpawnBullet(HitLocation);
+			}
+			if(CrosshairWidget)
+			{
+				Cast<UCrosshairWidget>(CrosshairWidget)->PlayReloadAnimation();
+			}
 		}
-		if(CrosshairWidget)
+		else
 		{
-			Cast<UCrosshairWidget>(CrosshairWidget)->PlayReloadAnimation();
+			Reload();
 		}
+		
 	}
+	
 	
 }
 
@@ -170,4 +190,23 @@ FVector AWesternPlayer::HitTarget(FVector StartLocation, FVector EndLocation)
 	//DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Red, false, 2.0, 0, 2.0);
 	//UE_LOG(LogTemp, Warning, TEXT("%s"), *HitResult.GetActor()->GetName())
 	return HitResult.ImpactPoint;
+}
+
+void AWesternPlayer::Reload()
+{
+	if(CurrentBulletCount != MaxBulletCount)
+	{
+		GunFlipbook->SetFlipbook(ReloadFlipbook);
+		CurrentBulletCount = 0;
+		bCanFire = false;
+		GetWorld()->GetTimerManager().SetTimer(PlayerTimer, this,  &AWesternPlayer::FinishReload, GunFlipbook->GetFlipbookLength(), false);
+	}
+}
+
+void AWesternPlayer::FinishReload()
+{
+	bCanFire = true;
+	CurrentBulletCount = MaxBulletCount;
+	GunFlipbook->SetFlipbook(DefaultGunFlipbook);
+	PlayerDataWidget->ReloadAmmo();
 }

@@ -3,7 +3,9 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "FMODBlueprintStatics.h"
 #include "Quackpocalypse/Enemy/CowboyDuck.h"
+#include "FMODEvent.h"
 #include "NavigationSystem.h"
 #include "Quackpocalypse/Enemy/Spawner.h"
 #include "Quackpocalypse/Player/WesternPlayer.h"
@@ -98,6 +100,8 @@ public:
 	
 	int CurrentAreaIndex = 0;
 	bool bInFinalArea = false;
+	
+	UPROPERTY(EditAnywhere)
 	bool bEnemyCanSpawn = true;
 
     TArray<ASpawner*> EnemySpawnLocations;
@@ -112,6 +116,8 @@ public:
 	APlayerController* PlayerController;
 
 	FTimerHandle SpawnTimer;
+
+	//Not in UML
 	
 	
 };

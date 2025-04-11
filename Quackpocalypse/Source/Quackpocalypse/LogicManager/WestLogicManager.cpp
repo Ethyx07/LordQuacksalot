@@ -6,6 +6,8 @@
 #include "Quackpocalypse/Enemy/CowboyDuckController.h"
 #include "Quackpocalypse/Player/PaperPlayer.h"
 #include "Quackpocalypse/Enemy/SheriffDuck.h"
+#include "FMODEvent.h"
+#include "fmod_studio.hpp"
 #include "GameFramework/PlayerStart.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -17,7 +19,6 @@ void AWestLogicManager::OnLevelStart()
 	APaperPlayer* TempPlayer = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
 	TempPlayer->bFollowCamera = false;
 	CurrentAreaIndex = 0;
-
 	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
@@ -183,5 +184,7 @@ FVector AWestLogicManager::GetCurrentCameraPos()
 	return FVector(0,0,0);
 	
 }
+
+
 
 

@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
+#include "Components/Image.h"
 #include "Components/TextBlock.h"
 #include "PlayerDataWidget.generated.h"
 
@@ -25,5 +26,13 @@ public:
 	void SetHealth(int MaxHealth);
 	
 	void UpdateHealth(int CurrentHealth);
+
+	//UML
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TArray<UImage*> AmmoCount;
+
+	void UpdateAmmo(int Index);
+
+	void ReloadAmmo();
 	
 };

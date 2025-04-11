@@ -71,6 +71,18 @@ public:
 	int CurrentKills = 0;
 	bool bCanFire = true;
 
+	//Not in UML
+	UPROPERTY(EditAnywhere)
+	int MaxBulletCount;
+
+	int CurrentBulletCount = MaxBulletCount;
+
+	void Reload();
+	void FinishReload();
+
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UInputAction* ReloadAction;
+
 	
 };
 
