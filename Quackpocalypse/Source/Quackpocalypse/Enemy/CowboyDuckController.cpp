@@ -41,6 +41,18 @@ void ACowboyDuckController::Tick(float DeltaSeconds)
 		UpdateTargetLocation = 0;
 		BlackboardComponent->SetValueAsVector("PlayerPosition", TargetPlayer->GetActorLocation());
 	}
+	if(!BlackboardComponent->GetValueAsBool("bDying"))
+	{
+		if(Controlled->GetVelocity().X != 0 || Controlled->GetVelocity().Y != 0)
+		{
+			if(!BlackboardComponent->GetValueAsBool("bCanShoot"))
+			{
+				Controlled->EnemyFlipbook->SetFlipbook(WalkFlipbook);
+			}
+		}
+			
+	}
+	
 }
 
 void ACowboyDuckController::ShootAtTarget()

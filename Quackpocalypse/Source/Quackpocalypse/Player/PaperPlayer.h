@@ -11,6 +11,7 @@
 #include "PaperSpriteComponent.h"
 #include "InputActionValue.h"
 #include "Components/BoxComponent.h"
+#include "Quackpocalypse/Widgets/PaperPlayerWidget.h"
 #include "PaperPlayer.generated.h"
 
 UENUM(BlueprintType)
@@ -125,6 +126,16 @@ public:
 	FTimerHandle PlayerTimer;
 
 	APlayerController* MainPlayerController;
+
+	//Not in UML
+	bool bCanInteract = true;
+	void ResetInteract();
+	virtual void CheckInteractOverlap();
+	
+	
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<UPaperPlayerWidget> PaperPlayerClass;
+	UPaperPlayerWidget* PaperPlayerWidget;
 
 protected:
 	// Called when the game starts or when spawned

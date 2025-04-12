@@ -83,6 +83,8 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UInputAction* ReloadAction;
 
+	void CheckInteractOverlap() override;
+
 	
 };
 

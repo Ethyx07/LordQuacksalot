@@ -10,6 +10,7 @@
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Quackpocalypse/Widgets/PaperPlayerWidget.h"
 #include "Kismet/GameplayStatics.h"
 #include "PaperSpriteComponent.h"
 
@@ -37,6 +38,7 @@ APaperPlayer::APaperPlayer()
 	GetCharacterMovement()->bOrientRotationToMovement = false;
 
 }
+
 
 // Called when the game starts or when spawned
 void APaperPlayer::BeginPlay()
@@ -79,6 +81,15 @@ void APaperPlayer::BeginPlay()
 				DialogueWidget->AddToViewport();
 			}
 		
+		}
+		if(PaperPlayerClass)
+		{
+			PaperPlayerWidget = CreateWidget<UPaperPlayerWidget>(MainPlayerController, PaperPlayerClass);
+			if(PaperPlayerWidget)
+			{
+				PaperPlayerWidget->AddToViewport();
+				CheckInteractOverlap();
+			}
 		}
 		UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(MainPlayerController->GetLocalPlayer());
 		if(Subsystem && InputMap)
@@ -164,28 +175,56 @@ void APaperPlayer::StopJumping()
 
 void APaperPlayer::Interact()
 {
-	TArray<AActor*> OverlappingActors;
-	InteractBox->GetOverlappingActors(OverlappingActors);
-	
-	AActor* Interactable = nullptr;
-	float ClosestDist = FLT_MAX;
-	
-	for(AActor* InteractActor : OverlappingActors)
+	if(bCanInteract)
 	{
-		if(InteractActor->Implements<UInteractable>())
+		TArray<AActor*> OverlappingActors;
+		InteractBox->GetOverlappingActors(OverlappingActors);
+	
+		AActor* Interactable = nullptr;
+		float ClosestDist = FLT_MAX;
+	
+		for(AActor* InteractActor : OverlappingActors)
 		{
-			float Distance = FVector::Dist(InteractActor->GetActorLocation(), GetActorLocation());
-			if (Distance < ClosestDist)
+			if(InteractActor->Implements<UInteractable>())
 			{
-				ClosestDist = Distance;
-				Interactable = InteractActor;
+				float Distance = FVector::Dist(InteractActor->GetActorLocation(), GetActorLocation());
+				if (Distance < ClosestDist)
+				{
+					ClosestDist = Distance;
+					Interactable = InteractActor;
+				}
 			}
 		}
+		if(Interactable)
+		{
+			IInteractable::Execute_Interact(Interactable, this);
+			bCanInteract = false;
+			GetWorld()->GetTimerManager().SetTimer(PlayerTimer, this, &APaperPlayer::ResetInteract, 0.5, false);
+		}
 	}
-	if(Interactable)
+	
+}
+
+
+void APaperPlayer::ResetInteract()
+{
+	bCanInteract = true;
+}
+
+void APaperPlayer::CheckInteractOverlap()
+{
+	TArray<AActor*> OverlappingActors;
+	InteractBox->GetOverlappingActors(OverlappingActors);
+	for(AActor* HitActor : OverlappingActors)
 	{
-		IInteractable::Execute_Interact(Interactable, this);
+		if(HitActor->Implements<UInteractable>())
+		{
+			PaperPlayerWidget->DisplayInteract();
+			break;
+		}
+		PaperPlayerWidget->HideInteract();
 	}
+	GetWorld()->GetTimerManager().SetTimer(PlayerTimer, this, &APaperPlayer::CheckInteractOverlap, 0.2, false);
 }
 
 void APaperPlayer::Dashing()

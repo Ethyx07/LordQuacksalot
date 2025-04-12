@@ -44,7 +44,7 @@ void AWesternPlayer::BeginPlay()
 		PlayerDataWidget->AddToViewport();
 		PlayerDataWidget->SetHealth(PlayerHealth);
 	}
-	
+	CheckInteractOverlap();
 }
 
 void AWesternPlayer::Tick(float DeltaSeconds)
@@ -209,4 +209,20 @@ void AWesternPlayer::FinishReload()
 	CurrentBulletCount = MaxBulletCount;
 	GunFlipbook->SetFlipbook(DefaultGunFlipbook);
 	PlayerDataWidget->ReloadAmmo();
+}
+
+void AWesternPlayer::CheckInteractOverlap()
+{
+	TArray<AActor*> OverlappingActors;
+	InteractBox->GetOverlappingActors(OverlappingActors);
+	for(AActor* HitActor : OverlappingActors)
+	{
+		if(HitActor->Implements<UInteractable>())
+		{
+			PlayerDataWidget->DisplayInteract();
+			break;
+		}
+		PlayerDataWidget->HideInteract();
+	}
+	GetWorld()->GetTimerManager().SetTimer(PlayerTimer, this, &AWesternPlayer::CheckInteractOverlap, 0.2, false);
 }

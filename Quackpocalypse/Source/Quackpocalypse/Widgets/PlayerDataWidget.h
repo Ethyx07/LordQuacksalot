@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "PaperPlayerWidget.h"
 #include "Blueprint/UserWidget.h"
 #include "Components/Image.h"
 #include "Components/TextBlock.h"
@@ -12,7 +13,7 @@
  * 
  */
 UCLASS()
-class QUACKPOCALYPSE_API UPlayerDataWidget : public UUserWidget
+class QUACKPOCALYPSE_API UPlayerDataWidget : public UPaperPlayerWidget
 {
 	GENERATED_BODY()
 
@@ -34,5 +35,6 @@ public:
 	void UpdateAmmo(int Index);
 
 	void ReloadAmmo();
+	
 	
 };
