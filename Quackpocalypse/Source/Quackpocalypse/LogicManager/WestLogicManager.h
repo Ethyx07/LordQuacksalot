@@ -61,6 +61,8 @@ class QUACKPOCALYPSE_API AWestLogicManager : public AWorldLogicManager
 
 	GENERATED_BODY()
 public:
+	
+	
 	virtual void OnLevelStart() override;
 	virtual void CheckWinCondition() override;
 	virtual void OnLevelEnd() override;
@@ -118,6 +120,12 @@ public:
 	FTimerHandle SpawnTimer;
 
 	//Not in UML
-	
-	
+
+	UPROPERTY(EditAnywhere)
+	UFMODEvent* QuackEvent;
+	UFMODAudioComponent* AudioComponent;
+	void PlayAudio(UFMODEvent* Sound);
+	void StopAudio();
+
+	AWestLogicManager();
 };

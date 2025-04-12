@@ -36,7 +36,7 @@ void ACowboyDuck::BeginPlay()
 	if(BossWidgetClass)
 	{
 		BossUI = CreateWidget<UBossBarWidget>(GetWorld()->GetFirstPlayerController(), BossWidgetClass);
-		if(BossUI)
+		if(BossUI) //Boss uses same class but has extra stuff added to it
 		{
 			BossUI->AddToViewport();
 			BossUI->SetupUI(BossName, EnemyHealth);

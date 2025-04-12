@@ -11,28 +11,40 @@
 #include "GameFramework/PlayerStart.h"
 #include "Kismet/GameplayStatics.h"
 
-void AWestLogicManager::OnLevelStart()
+AWestLogicManager::AWestLogicManager()
 {
+	AudioComponent = CreateDefaultSubobject<UFMODAudioComponent>(TEXT("Audio Component"));
+	AudioComponent->SetupAttachment(RootComponent);
+}
+
+void AWestLogicManager::OnLevelStart() //Gets the current player and removes them. Sets all the values using the struct
+{
+	
 	Super::OnLevelStart();
-	PlayQuack();
+	PlayAudio(QuackEvent);
 	UE_LOG(LogTemp, Warning, TEXT("Cowboy moments"))
 	APaperPlayer* TempPlayer = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
 	TempPlayer->bFollowCamera = false;
+	
 	CurrentAreaIndex = 0;
 	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
 	CurrentExitBox = AreaData[CurrentAreaIndex].ExitBox;
+	
 	FVector AreaLight = CurrentExitBox->GetActorLocation() + FVector(0,0,210);
 	NextAreaLight->SetActorLocation(AreaLight);
+	
 	EnemySpawnLocations = EnemySpawnArea[CurrentAreaIndex].SpawnLocations;
 	EnemyNavAreas = EnemySpawnArea[CurrentAreaIndex].NavArea;
+	
 	PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
 	LevelPlayer = GetWorld()->SpawnActor<AWesternPlayer>(PlayerClass);
+	
 	LevelPlayer->SetActorLocation(AreaData[CurrentAreaIndex].SpawnLocation->GetActorLocation());
 	UE_LOG(LogTemp, Warning, TEXT("%hhd"), CurrentBounds->GetActorEnableCollision())
 	TempPlayer->GetController()->Possess(LevelPlayer);
-	TempPlayer->Destroy();
+	TempPlayer->Destroy(); //Need to spawn the new player, destroy the old after possession has occurred
 	
 	PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
 
@@ -48,26 +60,26 @@ void AWestLogicManager::CheckWinCondition()
 	Super::CheckWinCondition();
 	if(LevelPlayer->CurrentKills >= CurrentGoal)
 	{
-		EndQuack();
+		StopAudio();
 		bEnemyCanSpawn = false;
 		TArray<AActor*> SpawnedEnemies;
 		UGameplayStatics::GetAllActorsOfClass(GetWorld(), ACowboyDuck::StaticClass(), SpawnedEnemies);
-		for (auto SpawnedEnemy : SpawnedEnemies)
+		for (auto SpawnedEnemy : SpawnedEnemies) //If reached goal all other enemies currently spawned flee
 		{
 			ACowboyDuck* TempEnemy = Cast<ACowboyDuck>(SpawnedEnemy);
 			TempEnemy->Flee();
 		}
 		LevelPlayer->CurrentKills = CurrentGoal;
-		if(bInFinalArea)
+		if(bInFinalArea) //bInFinalArea gets set to true after entering the final area. Boss spawns after reaching the goal for the final area
 		{
 			StartBossFight();
 		}
 		
-		NextAreaLight->SetBrightness(100);
+		NextAreaLight->SetBrightness(100); //Sets the brightness for the exit area 
 	}
 }
 
-void AWestLogicManager::OnLevelEnd()
+void AWestLogicManager::OnLevelEnd() //On completing the level all enemies and projectiles are destroyed
 {
 	bEnemyCanSpawn = false;
 	TArray<AActor*> Enemies;
@@ -87,7 +99,7 @@ void AWestLogicManager::OnLevelEnd()
 
 void AWestLogicManager::LoadNextSection()
 {
-	PlayQuack();
+	PlayAudio(QuackEvent);
 	CurrentExitBox->OnActorBeginOverlap.RemoveDynamic(this, &AWestLogicManager::OnExitBoxEntered); //Updating area data
 	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
@@ -161,7 +173,7 @@ void AWestLogicManager::StartAreaSpawning()
 			}
 		}
 	}
-	GetWorld()->GetTimerManager().SetTimer(SpawnTimer, this, &AWestLogicManager::StartAreaSpawning, 0.5f, false);
+	GetWorld()->GetTimerManager().SetTimer(SpawnTimer, this, &AWestLogicManager::StartAreaSpawning, 0.5f, false); //New enemy spawns every 0.5s
 }
 
 void AWestLogicManager::StartBossFight()
@@ -183,6 +195,18 @@ FVector AWestLogicManager::GetCurrentCameraPos()
 	}
 	return FVector(0,0,0);
 	
+}
+
+
+void AWestLogicManager::PlayAudio(UFMODEvent* Sound)
+{
+	AudioComponent->Event = Sound;
+	AudioComponent->Play();
+}
+
+void AWestLogicManager::StopAudio()
+{
+	AudioComponent->Stop();
 }
 
 

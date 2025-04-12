@@ -29,7 +29,7 @@ void ASpawner::Tick(float DeltaTime)
 }
 
 
-FVector ASpawner::FireRayDown(FVector StartLocation, FVector EndLocation)
+FVector ASpawner::FireRayDown(FVector StartLocation, FVector EndLocation) //Checks if the projected spot is on the nav mesh
 {
 	UNavigationSystemV1* NavSys = UNavigationSystemV1::GetCurrent(GetWorld());
 	FNavLocation ProjectedLocation;
@@ -46,16 +46,6 @@ AActor* ASpawner::SpawnEnemy()
 	{
 		FVector SpawnLocation = GetActorLocation();
 		FRotator SpawnRotation = GetActorRotation();
-		/*UE_LOG(LogTemp, Warning, TEXT("%f"), SpawnFloor.Z)
-		if(!SpawnFloor.IsNearlyZero())
-		{
-			SpawnedEnemy = GetWorld()->SpawnActor(EnemyClass, &SpawnFloor, &SpawnRotation);
-		}
-		else
-		{
-			SpawnedEnemy = GetWorld()->SpawnActor(EnemyClass, &SpawnLocation, &SpawnRotation);
-
-		}*/
 		SpawnedEnemy = GetWorld()->SpawnActor(EnemyClass, &SpawnLocation, &SpawnRotation);
 		return SpawnedEnemy;
 	}

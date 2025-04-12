@@ -34,6 +34,6 @@ void APortal::Interact_Implementation(AActor* Interactor)
 {
 	IInteractable::Interact_Implementation(Interactor);
 	UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
-	WorldInstance->SetCurrentWorldLogic(LevelKey, bReturningToLobby);
+	WorldInstance->SetCurrentWorldLogic(LevelKey, bReturningToLobby); 
 }
 

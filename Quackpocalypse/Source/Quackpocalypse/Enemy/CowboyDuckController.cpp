@@ -57,7 +57,7 @@ void ACowboyDuckController::Tick(float DeltaSeconds)
 
 void ACowboyDuckController::ShootAtTarget()
 {
-	if(CheckIfTargetInLineOfSight())
+	if(CheckIfTargetInLineOfSight()) //Calls a function that checks if the player is in direct LOS
 	{
 		Controlled->EnemyFlipbook->SetFlipbook(ShootFlipbook);
 		GetWorld()->GetTimerManager().SetTimer(AnimationTimer, this, &ACowboyDuckController::ResetAnimation, Controlled->EnemyFlipbook->GetFlipbookLength(), false);
