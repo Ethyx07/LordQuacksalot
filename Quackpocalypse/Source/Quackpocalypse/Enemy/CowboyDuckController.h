@@ -72,6 +72,7 @@ public:
 	//Not added to UML
 	float UpdateTargetLocation = 0;
 	bool CheckIfTargetInLineOfSight();
+	void TripleShotAtTarget();
 
 	
 };

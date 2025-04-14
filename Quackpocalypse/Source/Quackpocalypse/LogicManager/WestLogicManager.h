@@ -74,11 +74,11 @@ public:
 	UFUNCTION(BlueprintImplementableEvent)
 	void EnterFinalArea();
 
-	UFUNCTION(BlueprintImplementableEvent)
-	void PlayQuack();
+	//UFUNCTION(BlueprintImplementableEvent)
+	//void PlayQuack();
 
-	UFUNCTION(BlueprintImplementableEvent)
-	void EndQuack();
+	//UFUNCTION(BlueprintImplementableEvent)
+	//void EndQuack();
 
 	void StartAreaSpawning();
 	void StartBossFight();

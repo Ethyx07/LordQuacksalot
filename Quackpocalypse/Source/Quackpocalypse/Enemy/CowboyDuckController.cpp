@@ -36,6 +36,14 @@ void ACowboyDuckController::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	UpdateTargetLocation += DeltaSeconds;
+	if(FVector::Dist(TargetPlayer->GetActorLocation(), Controlled->GetActorLocation()) >= 700.0f)
+	{
+		BlackboardComponent->SetValueAsBool("bTripleShot", true);
+	}
+	else
+	{
+		BlackboardComponent->ClearValue("bTripleShot");
+	}
 	if(TargetPlayer && UpdateTargetLocation >= 1.5)
 	{
 		UpdateTargetLocation = 0;
@@ -103,6 +111,30 @@ bool ACowboyDuckController::CheckIfTargetInLineOfSight()
 		}
 	}
 	return false;
+}
+
+void ACowboyDuckController::TripleShotAtTarget()
+{
+	if(CheckIfTargetInLineOfSight())
+	{
+		Controlled->EnemyFlipbook->SetFlipbook(ShootFlipbook);
+		GetWorld()->GetTimerManager().SetTimer(AnimationTimer, this, &ACowboyDuckController::ResetAnimation, Controlled->EnemyFlipbook->GetFlipbookLength(), false);
+		for(int i = 0; i < 3; i++)
+		{
+			FVector TargetDirection = TargetPlayer->GetActorLocation() -  GetPawn()->GetActorLocation();
+			FVector SpawnLocation = GetPawn()->GetActorLocation();
+			FRotator SpawnRotation = FRotator(0,0,0);
+			TargetDirection.Normalize();
+			int RotationAngle = -15 + (15 * i);
+			FRotator BulletRotation = FRotator(0,RotationAngle,0);
+			TargetDirection = BulletRotation.RotateVector(TargetDirection);
+			ABulletProjectile* TempBullet = Cast<ABulletProjectile>(GetWorld()->SpawnActor(BulletClass, &SpawnLocation, &SpawnRotation));
+			TempBullet->MovementDirection = TargetDirection;
+			TempBullet->OwningActor = this;
+		}
+		
+	}
+	
 }
 
 void ACowboyDuckController::Flee()
