@@ -4,6 +4,7 @@
 #include "StealthPlayer.h"
 
 #include "EnhancedInputComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Quackpocalypse/Enemy/GhostEnemy.h"
 
@@ -15,11 +16,13 @@ void AStealthPlayer::BeginPlay()
 	{
 		PossessionWidget = CreateWidget<UPossessionWidget>(MainPlayerController, PossessionWidgetClass);
 	}
+	MovementSpeed =  GetCharacterMovement()->MaxWalkSpeed;
 }
 
 void AStealthPlayer::RevealPressed()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Visible"))
+	GetCharacterMovement()->MaxWalkSpeed = MovementSpeed/5;
 	TArray<AActor*> GhostEnemies;
 	UGameplayStatics::GetAllActorsOfClass(GetWorld(), AGhostEnemy::StaticClass(), GhostEnemies);
 	for(AActor* Enemy : GhostEnemies)
@@ -35,6 +38,7 @@ void AStealthPlayer::RevealPressed()
 void AStealthPlayer::RevealReleased()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Invisible"))
+	GetCharacterMovement()->MaxWalkSpeed = MovementSpeed;
 	TArray<AActor*> GhostEnemies;
 	UGameplayStatics::GetAllActorsOfClass(GetWorld(), AGhostEnemy::StaticClass(), GhostEnemies);
 	for(AActor* Enemy : GhostEnemies)
@@ -77,6 +81,11 @@ void AStealthPlayer::ShakeRight()
 		bRightPressed = true;
 		bLeftPressed = false;
 		CurrentPossessionValue -= 1;
+		if(CurrentPossessionValue <= 0)
+		{
+			CurrentPossessionValue = 0;
+			EndPossession();
+		}
 		PossessionWidget->UpdateProgress(CurrentPossessionValue/MaxPossessionValue);
 	}
 }
@@ -89,6 +98,11 @@ void AStealthPlayer::ShakeLeft()
 		bLeftPressed = true;
 		bRightPressed = false;
 		CurrentPossessionValue -= 1;
+		if(CurrentPossessionValue <= 0)
+		{
+			CurrentPossessionValue = 0;
+			EndPossession();
+		}
 		PossessionWidget->UpdateProgress(CurrentPossessionValue/MaxPossessionValue);
 	}
 }
@@ -126,6 +140,7 @@ void AStealthPlayer::Tick(float DeltaSeconds)
 		CurrentPossessionValue += 1 * DeltaSeconds;
 		PossessionWidget->UpdateProgress(CurrentPossessionValue/MaxPossessionValue);
 	}
+	UE_LOG(LogTemp,Warning, TEXT("%f"), GetVelocity().X);
 }
 
 

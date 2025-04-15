@@ -35,6 +35,7 @@ public:
 	float MaxPossessionValue = 100.0f;
 
 	float CurrentPossessionValue = 0;
+	float MovementSpeed;
 
 	void RevealPressed();
 	void RevealReleased();
