@@ -8,6 +8,15 @@
 #include "Quackpocalypse/Enemy/GhostEnemy.h"
 
 
+void AStealthPlayer::BeginPlay()
+{
+	Super::BeginPlay();
+	if(PossessionWidgetClass)
+	{
+		PossessionWidget = CreateWidget<UPossessionWidget>(MainPlayerController, PossessionWidgetClass);
+	}
+}
+
 void AStealthPlayer::RevealPressed()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Visible"))
@@ -38,6 +47,54 @@ void AStealthPlayer::RevealReleased()
 	}
 }
 
+void AStealthPlayer::BeginPossession()
+{
+	if(PossessionWidget)
+	{
+		PossessionWidget->AddToViewport();
+		CurrentPossessionValue = 25;
+		PossessionWidget->UpdateProgress(CurrentPossessionValue/MaxPossessionValue);
+		bIsPossessed = true;
+	}
+}
+
+void AStealthPlayer::EndPossession()
+{
+	if(PossessionWidget)
+	{
+		PossessionWidget->RemoveFromParent();
+		bIsPossessed = false;
+		bLeftPressed = false;
+		bRightPressed = false;
+	}
+}
+
+void AStealthPlayer::ShakeRight()
+{
+	if(!bRightPressed)
+	{
+		UE_LOG(LogTemp,Warning, TEXT("Shake Right"))
+		bRightPressed = true;
+		bLeftPressed = false;
+		CurrentPossessionValue -= 1;
+		PossessionWidget->UpdateProgress(CurrentPossessionValue/MaxPossessionValue);
+	}
+}
+
+void AStealthPlayer::ShakeLeft()
+{
+	if(!bLeftPressed)
+	{
+		UE_LOG(LogTemp,Warning, TEXT("Shake Left"))
+		bLeftPressed = true;
+		bRightPressed = false;
+		CurrentPossessionValue -= 1;
+		PossessionWidget->UpdateProgress(CurrentPossessionValue/MaxPossessionValue);
+	}
+}
+
+
+
 void AStealthPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
@@ -47,5 +104,28 @@ void AStealthPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 		EnhancedInputComponent->BindAction(RevealAction, ETriggerEvent::Started, this, &AStealthPlayer::RevealPressed);
 		EnhancedInputComponent->BindAction(RevealAction, ETriggerEvent::Completed, this, &AStealthPlayer::RevealReleased);
 	}
+	if(RightShakeAction)
+	{
+		EnhancedInputComponent->BindAction(RightShakeAction, ETriggerEvent::Completed, this, &AStealthPlayer::ShakeRight);
+	}
+	if(LeftShakeAction)
+	{
+		EnhancedInputComponent->BindAction(LeftShakeAction, ETriggerEvent::Completed, this, &AStealthPlayer::ShakeLeft);
+	}
+	if(PossessAction)
+	{
+		EnhancedInputComponent->BindAction(PossessAction, ETriggerEvent::Completed, this, &AStealthPlayer::BeginPossession);
+	}
 }
+
+void AStealthPlayer::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	if(bIsPossessed)
+	{
+		CurrentPossessionValue += 1 * DeltaSeconds;
+		PossessionWidget->UpdateProgress(CurrentPossessionValue/MaxPossessionValue);
+	}
+}
+
 

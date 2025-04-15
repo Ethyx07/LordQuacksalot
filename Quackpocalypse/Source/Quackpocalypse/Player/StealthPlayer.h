@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "PaperPlayer.h"
+#include "Quackpocalypse/Widgets/PossessionWidget.h"
 #include "StealthPlayer.generated.h"
 
 /**
@@ -14,11 +15,39 @@ class QUACKPOCALYPSE_API AStealthPlayer : public APaperPlayer
 {
 	GENERATED_BODY()
 
-public:
+public:	
 	UPROPERTY(EditAnywhere)
 	UInputAction* RevealAction;
 
+	UPROPERTY(EditAnywhere)
+	UInputAction* RightShakeAction;
+	UPROPERTY(EditAnywhere)
+	UInputAction* LeftShakeAction;
+	UPROPERTY(EditAnywhere)
+	UInputAction* PossessAction;
+
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<UPossessionWidget> PossessionWidgetClass;
+
+	UPossessionWidget* PossessionWidget;
+
+	UPROPERTY(EditAnywhere)
+	float MaxPossessionValue = 100.0f;
+
+	float CurrentPossessionValue = 0;
+
 	void RevealPressed();
 	void RevealReleased();
+	void BeginPossession();
+	void EndPossession();
+	void ShakeRight();
+	void ShakeLeft();
+	virtual void BeginPlay() override;
+
+	bool bLeftPressed = false;
+	bool bRightPressed = false;
+
+	bool bIsPossessed = false;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+	virtual void Tick(float DeltaSeconds) override;
 };
