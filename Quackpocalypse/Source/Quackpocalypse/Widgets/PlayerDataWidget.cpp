@@ -3,15 +3,28 @@
 
 #include "PlayerDataWidget.h"
 
-void UPlayerDataWidget::SetHealth(int MaxHealth)
+#include "Components/ProgressBar.h"
+
+void UPlayerDataWidget::SetHealth(float MaxHealth)
 {
-	PlayerMaxHealth->SetText(FText::AsNumber(MaxHealth));
-	PlayerHealth->SetText(FText::AsNumber(MaxHealth));
+	PlayerMaxHealth = MaxHealth;
+	PlayerHealth->SetPercent(1);
 }
 
-void UPlayerDataWidget::UpdateHealth(int CurrentHealth)
+void UPlayerDataWidget::UpdateHealth(float CurrentHealth)
 {
-	PlayerHealth->SetText(FText::AsNumber(CurrentHealth));
+	PlayerHealth->SetPercent(CurrentHealth/PlayerMaxHealth);
+	if(CurrentHealth/PlayerMaxHealth <= 0.5)
+	{
+		if(CurrentHealth/PlayerMaxHealth <= 0.3)
+		{
+			PlayerHealth->SetFillColorAndOpacity(FLinearColor::Red);
+		}
+		else
+		{
+			PlayerHealth->SetFillColorAndOpacity(FLinearColor::Yellow);
+		}
+	}
 }
 
 void UPlayerDataWidget::UpdateAmmo(int Index)

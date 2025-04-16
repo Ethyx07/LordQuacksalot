@@ -6,7 +6,7 @@
 #include "PaperPlayerWidget.h"
 #include "Blueprint/UserWidget.h"
 #include "Components/Image.h"
-#include "Components/TextBlock.h"
+#include "Components/ProgressBar.h"
 #include "PlayerDataWidget.generated.h"
 
 /**
@@ -19,14 +19,13 @@ class QUACKPOCALYPSE_API UPlayerDataWidget : public UPaperPlayerWidget
 
 public:
 	UPROPERTY(meta = (BindWidget))
-	UTextBlock* PlayerHealth;
+	UProgressBar* PlayerHealth;
 	
-	UPROPERTY(meta = (BindWidget))
-	UTextBlock* PlayerMaxHealth;
+	float PlayerMaxHealth;
 
-	void SetHealth(int MaxHealth);
+	void SetHealth(float MaxHealth);
 	
-	void UpdateHealth(int CurrentHealth);
+	void UpdateHealth(float CurrentHealth);
 
 	//UML
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
