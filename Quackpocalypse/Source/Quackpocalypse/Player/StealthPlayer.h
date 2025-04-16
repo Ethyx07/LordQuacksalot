@@ -10,6 +10,14 @@
 /**
  * 
  */
+UENUM(BlueprintType)
+enum class PossessionState : uint8
+{
+	Neutral,
+	Possessed,
+	Protected
+};
+
 UCLASS()
 class QUACKPOCALYPSE_API AStealthPlayer : public APaperPlayer
 {
@@ -36,6 +44,8 @@ public:
 
 	float CurrentPossessionValue = 0;
 	float MovementSpeed;
+
+	PossessionState PlayerPossessionState = PossessionState::Neutral;
 
 	void RevealPressed();
 	void RevealReleased();

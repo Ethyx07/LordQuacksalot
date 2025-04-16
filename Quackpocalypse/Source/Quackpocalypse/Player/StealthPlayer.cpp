@@ -12,9 +12,16 @@
 void AStealthPlayer::BeginPlay()
 {
 	Super::BeginPlay();
+	
 	if(PossessionWidgetClass)
 	{
 		PossessionWidget = CreateWidget<UPossessionWidget>(MainPlayerController, PossessionWidgetClass);
+		if(PossessionWidget)
+		{
+			PossessionWidget->AddToViewport();
+			PossessionWidget->HidePossession();
+		}
+		
 	}
 	MovementSpeed =  GetCharacterMovement()->MaxWalkSpeed;
 }
@@ -55,10 +62,10 @@ void AStealthPlayer::BeginPossession()
 {
 	if(PossessionWidget)
 	{
-		PossessionWidget->AddToViewport();
+		PossessionWidget->ShowPossession();
 		CurrentPossessionValue = 25;
 		PossessionWidget->UpdateProgress(CurrentPossessionValue/MaxPossessionValue);
-		bIsPossessed = true;
+		PlayerPossessionState = PossessionState::Possessed;
 	}
 }
 
@@ -66,8 +73,8 @@ void AStealthPlayer::EndPossession()
 {
 	if(PossessionWidget)
 	{
-		PossessionWidget->RemoveFromParent();
-		bIsPossessed = false;
+		PossessionWidget->HidePossession();
+		PlayerPossessionState = PossessionState::Protected;
 		bLeftPressed = false;
 		bRightPressed = false;
 	}
@@ -75,7 +82,7 @@ void AStealthPlayer::EndPossession()
 
 void AStealthPlayer::ShakeRight()
 {
-	if(!bRightPressed)
+	if(!bRightPressed && PlayerPossessionState == PossessionState::Possessed)
 	{
 		UE_LOG(LogTemp,Warning, TEXT("Shake Right"))
 		bRightPressed = true;
@@ -87,12 +94,15 @@ void AStealthPlayer::ShakeRight()
 			EndPossession();
 		}
 		PossessionWidget->UpdateProgress(CurrentPossessionValue/MaxPossessionValue);
+		PossessionWidget->UpdateWiggleText(bLeftPressed);
 	}
 }
 
+
+
 void AStealthPlayer::ShakeLeft()
 {
-	if(!bLeftPressed)
+	if(!bLeftPressed && PlayerPossessionState == PossessionState::Possessed)
 	{
 		UE_LOG(LogTemp,Warning, TEXT("Shake Left"))
 		bLeftPressed = true;
@@ -104,6 +114,7 @@ void AStealthPlayer::ShakeLeft()
 			EndPossession();
 		}
 		PossessionWidget->UpdateProgress(CurrentPossessionValue/MaxPossessionValue);
+		PossessionWidget->UpdateWiggleText(bLeftPressed);
 	}
 }
 
@@ -135,12 +146,12 @@ void AStealthPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 void AStealthPlayer::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
-	if(bIsPossessed)
+	if(PlayerPossessionState == PossessionState::Possessed)
 	{
 		CurrentPossessionValue += 1 * DeltaSeconds;
 		PossessionWidget->UpdateProgress(CurrentPossessionValue/MaxPossessionValue);
 	}
-	UE_LOG(LogTemp,Warning, TEXT("%f"), GetVelocity().X);
+	
 }
 
 

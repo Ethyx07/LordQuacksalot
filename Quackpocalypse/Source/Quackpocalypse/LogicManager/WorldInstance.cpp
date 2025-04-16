@@ -21,6 +21,7 @@ void UWorldInstance::SetCurrentWorldLogic(FString LevelKey, bool bReturningToLob
 		if(Player)
 		{
 			Player->ClearViewport();
+			Player->bFollowCamera = false;
 		}
 	}
 	

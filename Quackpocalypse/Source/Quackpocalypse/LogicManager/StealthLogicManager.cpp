@@ -17,8 +17,9 @@ void AStealthLogicManager::OnLevelStart()
 
 	TempPlayer->GetController()->Possess(LevelPlayer);
 	TempPlayer->Destroy();
-	
-	PlayerController->SetViewTargetWithBlend(MainCamera, 0.5);
+
+	LevelPlayer->FollowCamera = MainCamera;
+	PlayerController->SetViewTargetWithBlend(LevelPlayer->FollowCamera, 0.5);
 }
 
 void AStealthLogicManager::CheckWinCondition()
