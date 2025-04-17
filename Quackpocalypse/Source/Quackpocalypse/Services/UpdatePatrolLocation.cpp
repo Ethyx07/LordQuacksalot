@@ -3,6 +3,7 @@
 
 #include "UpdatePatrolLocation.h"
 
+#include "BehaviorTree/BlackboardComponent.h"
 #include "Quackpocalypse/Enemy/GhostEnemyController.h"
 
 UUpdatePatrolLocation::UUpdatePatrolLocation()
@@ -15,4 +16,16 @@ void UUpdatePatrolLocation::TickNode(UBehaviorTreeComponent& OwnerComp, uint8* N
 {
 	Super::TickNode(OwnerComp, NodeMemory, DeltaSeconds);
 	AGhostEnemyController* GhostController = Cast<AGhostEnemyController>(OwnerComp.GetAIOwner());
+	if(GhostController && GhostController->Controlled->PatrolPath.Num() > 0)
+	{
+		UBlackboardComponent* BlackboardComponent = OwnerComp.GetBlackboardComponent();
+		FVector CurrentLocation = GhostController->GetPawn()->GetActorLocation();
+		FVector TargetLocation = BlackboardComponent->GetValueAsVector("PatrolPoint");
+
+		float Distance = FVector::Dist(CurrentLocation, TargetLocation);
+		if(Distance <= 50.0f)
+		{
+			GhostController->SetNextPatrolPoint();
+		}
+	}
 }

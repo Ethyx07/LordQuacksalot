@@ -41,4 +41,7 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Body")
 	UPaperFlipbookComponent* PaperFlipbookComponent;
 
+	UPROPERTY(EditAnywhere, Category = "Patrol Path")
+	TArray<FVector> PatrolPath;
+
 };

@@ -3,6 +3,8 @@
 
 #include "GhostEnemy.h"
 
+#include "GhostEnemyController.h"
+
 // Sets default values
 AGhostEnemy::AGhostEnemy()
 {
@@ -19,6 +21,7 @@ void AGhostEnemy::BeginPlay()
 {
 	Super::BeginPlay();
 	SpriteColour = PaperFlipbookComponent->GetSpriteColor();
+	Cast<AGhostEnemyController>(GetController())->Controlled = this;
 	
 }
 
