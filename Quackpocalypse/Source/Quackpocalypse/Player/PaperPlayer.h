@@ -123,7 +123,7 @@ public:
 	ACameraActor* FollowCamera;
     FRotator CameraDefaultRotation;
     FRotator PlayerDefaultRotation;
-	FTimerHandle PlayerTimer;
+	FTimerHandle InteractTimer;
 
 	APlayerController* MainPlayerController;
 
@@ -160,5 +160,8 @@ public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	UFUNCTION(BlueprintImplementableEvent)
 	void ClearViewport();
+
+	//Not in UML
+	FTimerHandle DashTimer;
     
 };

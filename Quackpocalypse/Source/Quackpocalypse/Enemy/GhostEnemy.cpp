@@ -33,7 +33,7 @@ void AGhostEnemy::Tick(float DeltaTime) //If currently lerping checks if it is m
 	{
 		if(bIsVisible)
 		{
-			float NewOpacity = PaperFlipbookComponent->GetSpriteColor().A + (DeltaTime/OpacityTime); //Divides delta time by opacity time. Delta time is 1/fps so it reaches 1 in 1s. Opacity time increases this time
+			float NewOpacity = PaperFlipbookComponent->GetSpriteColor().A + (DeltaTime/AppearTimer); //Divides delta time by opacity time. Delta time is 1/fps so it reaches 1 in 1s. Opacity time increases this time
 			if(NewOpacity < 1)
 			{
 				PaperFlipbookComponent->SetSpriteColor(FLinearColor(SpriteColour.R, SpriteColour.G, SpriteColour.B, NewOpacity));
@@ -46,7 +46,7 @@ void AGhostEnemy::Tick(float DeltaTime) //If currently lerping checks if it is m
 		}
 		else
 		{
-			float NewOpacity = PaperFlipbookComponent->GetSpriteColor().A - (DeltaTime/OpacityTime);
+			float NewOpacity = PaperFlipbookComponent->GetSpriteColor().A - (DeltaTime/DisappearTimer);
 			if(NewOpacity > 0)
 			{
 				PaperFlipbookComponent->SetSpriteColor(FLinearColor(SpriteColour.R, SpriteColour.G, SpriteColour.B, NewOpacity));

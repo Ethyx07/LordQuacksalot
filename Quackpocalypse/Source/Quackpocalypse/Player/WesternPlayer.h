@@ -80,6 +80,8 @@ public:
 	void Reload();
 	void FinishReload();
 
+	FTimerHandle ReloadTimer;
+	
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UInputAction* ReloadAction;
 

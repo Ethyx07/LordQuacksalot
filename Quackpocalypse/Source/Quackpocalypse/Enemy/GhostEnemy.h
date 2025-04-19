@@ -34,7 +34,10 @@ public:
 	bool bOpacityLerpComplete = true;
 
 	UPROPERTY(EditAnywhere)
-	float OpacityTime = 2.5f;
+	float DisappearTimer = 2.5f;
+
+	UPROPERTY(EditAnywhere)
+	float AppearTimer = 2.5f;
 
 	FLinearColor SpriteColour;
 

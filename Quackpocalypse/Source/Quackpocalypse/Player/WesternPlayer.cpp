@@ -199,7 +199,7 @@ void AWesternPlayer::Reload()
 		GunFlipbook->SetFlipbook(ReloadFlipbook);
 		CurrentBulletCount = 0;
 		bCanFire = false;
-		GetWorld()->GetTimerManager().SetTimer(PlayerTimer, this,  &AWesternPlayer::FinishReload, GunFlipbook->GetFlipbookLength(), false);
+		GetWorld()->GetTimerManager().SetTimer(ReloadTimer, this,  &AWesternPlayer::FinishReload, GunFlipbook->GetFlipbookLength(), false);
 	}
 }
 
@@ -224,5 +224,5 @@ void AWesternPlayer::CheckInteractOverlap()
 		}
 		PlayerDataWidget->HideInteract();
 	}
-	GetWorld()->GetTimerManager().SetTimer(PlayerTimer, this, &AWesternPlayer::CheckInteractOverlap, 0.2, false);
+	GetWorld()->GetTimerManager().SetTimer(InteractTimer, this, &AWesternPlayer::CheckInteractOverlap, 0.2, false);
 }

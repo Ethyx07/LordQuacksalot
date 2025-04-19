@@ -101,7 +101,7 @@ void AWestLogicManager::LoadNextSection()
 {
 	PlayAudio(QuackEvent);
 	CurrentExitBox->OnActorBeginOverlap.RemoveDynamic(this, &AWestLogicManager::OnExitBoxEntered); //Updating area data
-	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
+	CurrentCamera->SetActorLocationAndRotation(AreaData[CurrentAreaIndex].AreaCamera->GetActorLocation(), AreaData[CurrentAreaIndex].AreaCamera->GetActorRotation());
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
 	CurrentExitBox = AreaData[CurrentAreaIndex].ExitBox;
@@ -113,7 +113,7 @@ void AWestLogicManager::LoadNextSection()
 	NextAreaLight->SetBrightness(0);
 	FVector AreaLight = CurrentExitBox->GetActorLocation() + FVector(0,0,210);
 	NextAreaLight->SetActorLocation(AreaLight);
-	PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
+	//PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
 	
 
 	CurrentExitBox->OnActorBeginOverlap.AddDynamic(this, &AWestLogicManager::OnExitBoxEntered);
@@ -124,7 +124,7 @@ void AWestLogicManager::LoadFinalSection()
 	bInFinalArea = true;
 	EnterFinalArea();
 	CurrentAreaIndex = AreaData.Num() - 1;
-	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
+	CurrentCamera->SetActorLocationAndRotation(AreaData[CurrentAreaIndex].AreaCamera->GetActorLocation(), AreaData[CurrentAreaIndex].AreaCamera->GetActorRotation());
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
 	
@@ -133,7 +133,7 @@ void AWestLogicManager::LoadFinalSection()
 	bEnemyCanSpawn = true;
 	
 	LevelPlayer->SetActorLocation(AreaData[CurrentAreaIndex].SpawnLocation->GetActorLocation());
-	PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
+	//PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
 }
 
 void AWestLogicManager::OnExitBoxEntered(AActor* BoxActor, AActor* OverlappedActor)

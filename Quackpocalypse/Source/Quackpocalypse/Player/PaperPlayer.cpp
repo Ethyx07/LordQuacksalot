@@ -199,7 +199,7 @@ void APaperPlayer::Interact()
 		{
 			IInteractable::Execute_Interact(Interactable, this);
 			bCanInteract = false;
-			GetWorld()->GetTimerManager().SetTimer(PlayerTimer, this, &APaperPlayer::ResetInteract, 0.5, false);
+			GetWorld()->GetTimerManager().SetTimer(InteractTimer, this, &APaperPlayer::ResetInteract, 0.5, false);
 		}
 	}
 	
@@ -224,7 +224,7 @@ void APaperPlayer::CheckInteractOverlap()
 		}
 		PaperPlayerWidget->HideInteract();
 	}
-	GetWorld()->GetTimerManager().SetTimer(PlayerTimer, this, &APaperPlayer::CheckInteractOverlap, 0.2, false);
+	GetWorld()->GetTimerManager().SetTimer(InteractTimer, this, &APaperPlayer::CheckInteractOverlap, 0.2, false);
 }
 
 void APaperPlayer::Dashing()
@@ -242,7 +242,7 @@ void APaperPlayer::Dashing()
 		ForwardDirection.Z = 0;
 		ForwardDirection.Normalize();
 		LaunchCharacter(ForwardDirection * DashDistance, true, false);
-		GetWorld()->GetTimerManager().SetTimer(PlayerTimer, this, &APaperPlayer::ResetMovementState, FlipbookComponent->GetFlipbookLength(), false);
+		GetWorld()->GetTimerManager().SetTimer(DashTimer, this, &APaperPlayer::ResetMovementState, FlipbookComponent->GetFlipbookLength(), false);
 	}
 	
 }
