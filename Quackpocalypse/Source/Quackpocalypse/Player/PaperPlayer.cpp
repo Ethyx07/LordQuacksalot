@@ -8,6 +8,8 @@
 #include "Quackpocalypse/Interfaces/Interactable.h"
 #include "Quackpocalypse/LogicManager/WorldInstance.h"
 #include "Camera/CameraActor.h"
+#include "FMODEvent.h"
+#include "fmod_studio.hpp"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Quackpocalypse/Widgets/PaperPlayerWidget.h"
@@ -113,6 +115,7 @@ void APaperPlayer::MoveDepth(const FInputActionValue& Value)
 
 		if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral) //Walk anim only used when not jumping
 		{
+		
 			FlipbookComponent->SetFlipbook(WalkFlipbook);
 		}
 	}
@@ -141,6 +144,7 @@ void APaperPlayer::MoveVert(const FInputActionValue& Value)
 	}
 	if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral)
 	{
+		PlayAudio(WalkAudio);
 		FlipbookComponent->SetFlipbook(WalkFlipbook);
 	}
 }
@@ -159,6 +163,7 @@ void APaperPlayer::Look(const FInputActionValue& Value)
 void APaperPlayer::Jump()
 {
 	Super::Jump();
+	PlayAudio(JumpAudio);
 	if(JumpFlipbook)
 	{
 		FlipbookComponent->SetFlipbook(JumpFlipbook);
@@ -229,7 +234,7 @@ void APaperPlayer::CheckInteractOverlap()
 
 void APaperPlayer::Dashing()
 {
-	
+	PlayAudio(DashAudio);
 	if(DashFlipbook)
 	{
 		FlipbookComponent->SetFlipbook(DashFlipbook);
@@ -297,13 +302,18 @@ void APaperPlayer::Tick(float DeltaTime)
 	}
 	else if(GetVelocity().Z == 0 && CurrentMovementState == CharacterMovementState::Jump) //Only plays if player has jumped or had been falling and landed
 	{
-		
+		if(!bPlayerLanded)
+		{
+			PlayAudio(LandAudio);
+			bPlayerLanded = true;
+		}
 		FlipbookComponent->SetFlipbook(LandFlipbook);
 		landDelay += DeltaTime; //Using 0.3 because the land is 3 frames at 10fps and 1 of the frames is 2 frames long (0.4 total)
 		if(landDelay >= 0.3)
 		{
 			CurrentMovementState = CharacterMovementState::Neutral;
 			landDelay = 0;
+			bPlayerLanded = false;
 		}
 	}
 

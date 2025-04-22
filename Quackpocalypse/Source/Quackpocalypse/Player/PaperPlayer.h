@@ -10,6 +10,8 @@
 #include "Camera/CameraComponent.h"
 #include "PaperSpriteComponent.h"
 #include "InputActionValue.h"
+#include "FMODEvent.h"
+#include "FMODBlueprintStatics.h"
 #include "Components/BoxComponent.h"
 #include "Quackpocalypse/Widgets/PaperPlayerWidget.h"
 #include "PaperPlayer.generated.h"
@@ -163,5 +165,21 @@ public:
 
 	//Not in UML
 	FTimerHandle DashTimer;
+	
+	UFUNCTION(BlueprintImplementableEvent)
+	void PlayAudio(UFMODEvent* Event);
+
+	UPROPERTY(EditAnywhere, Category = "SFX")
+	UFMODEvent* JumpAudio;
+	UPROPERTY(EditAnywhere, Category = "SFX")
+	UFMODEvent* FallAudio;
+	UPROPERTY(EditAnywhere, Category = "SFX")
+	UFMODEvent* LandAudio;
+	UPROPERTY(EditAnywhere, Category = "SFX")
+	UFMODEvent* WalkAudio;
+	UPROPERTY(EditAnywhere, Category = "SFX")
+	UFMODEvent* DashAudio;
+
+	bool bPlayerLanded = false;
     
 };

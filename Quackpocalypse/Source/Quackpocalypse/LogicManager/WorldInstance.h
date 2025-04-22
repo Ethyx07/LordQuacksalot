@@ -35,6 +35,7 @@ public:
 	UPROPERTY(EditAnywhere)
 	TMap<FString, bool> CompletedLevels;
 
+	UFUNCTION(BlueprintCallable)
 	AWorldLogicManager* GetCurrentLogic();
 	
 

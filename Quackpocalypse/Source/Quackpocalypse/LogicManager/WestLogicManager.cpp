@@ -209,6 +209,11 @@ void AWestLogicManager::StopAudio()
 	AudioComponent->Stop();
 }
 
+ACameraActor* AWestLogicManager::GetCamera()
+{
+	return CurrentCamera;
+}
+
 
 
 

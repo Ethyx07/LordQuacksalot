@@ -5,6 +5,25 @@
 
 #include "BehaviorTree/BlackboardComponent.h"
 
+AGhostEnemyController::AGhostEnemyController()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	SightConfiguration = CreateDefaultSubobject<UAISenseConfig_Sight>(TEXT("Sight Config"));
+	SetPerceptionComponent(*CreateDefaultSubobject<UAIPerceptionComponent>(TEXT("Perception Component")));
+
+	SightConfiguration->SightRadius = SightRadius;
+	SightConfiguration->LoseSightRadius = LoseSightRadius;
+	SightConfiguration->PeripheralVisionAngleDegrees = FieldOfView;
+	SightConfiguration->SetMaxAge(SightAge);
+
+	SightConfiguration->DetectionByAffiliation.bDetectEnemies = true;
+	SightConfiguration->DetectionByAffiliation.bDetectFriendlies = true;
+	SightConfiguration->DetectionByAffiliation.bDetectNeutrals = true;
+
+	GetPerceptionComponent()->SetDominantSense(*SightConfiguration->GetSenseImplementation());
+	GetPerceptionComponent()->ConfigureSense(*SightConfiguration);
+}
+
 void AGhostEnemyController::OnPossess(APawn* InPawn)
 {
 	Super::OnPossess(InPawn);
@@ -25,12 +44,18 @@ void AGhostEnemyController::OnPossess(APawn* InPawn)
 void AGhostEnemyController::BeginPlay()
 {
 	Super::BeginPlay();
+
+	GetPerceptionComponent()->OnTargetPerceptionUpdated.AddDynamic(this, &AGhostEnemyController::OnSensesUpdated);
 	
 }
 
 void AGhostEnemyController::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if(TargetPlayer)
+	{
+		BlackboardComponent->SetValueAsVector("PlayerPosition", TargetPlayer->GetActorLocation());
+	}
 }
 
 void AGhostEnemyController::SetNextPatrolPoint()
@@ -42,4 +67,33 @@ void AGhostEnemyController::SetNextPatrolPoint()
 	}
 	FVector PatrolPoint = Controlled->PatrolPath[PatrolIndex];
 	BlackboardComponent->SetValueAsVector("PatrolPoint", PatrolPoint);
+}
+
+void AGhostEnemyController::OnSensesUpdated(AActor* UpdatedActor, FAIStimulus Stimulus)
+{
+	AStealthPlayer* SensedPlayer = Cast<AStealthPlayer>(UpdatedActor);
+	if(SensedPlayer)
+	{
+		if(SensedPlayer->IsPlayerControlled())
+		{
+			if(Stimulus.WasSuccessfullySensed())
+			{
+				TargetPlayer = SensedPlayer;
+				if(TargetPlayer->PlayerPossessionState == PossessionState::Neutral)
+				{
+					BlackboardComponent->SetValueAsBool("ChasePlayer", true);
+					BlackboardComponent->SetValueAsVector("PlayerPosition", TargetPlayer->GetActorLocation());
+				}
+				else
+				{
+					BlackboardComponent->ClearValue("ChasePlayer");
+				}
+			}
+			else
+			{
+				TargetPlayer = nullptr;
+				BlackboardComponent->ClearValue("ChasePlayer");
+			}
+		}
+	}
 }

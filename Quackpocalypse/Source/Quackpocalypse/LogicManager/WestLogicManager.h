@@ -127,5 +127,8 @@ public:
 	void PlayAudio(UFMODEvent* Sound);
 	void StopAudio();
 
+	UFUNCTION(BlueprintCallable)
+	ACameraActor* GetCamera();
+
 	AWestLogicManager();
 };
