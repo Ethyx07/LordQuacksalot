@@ -87,6 +87,9 @@ public:
 
 	void CheckInteractOverlap() override;
 
+	UPROPERTY(EditAnywhere, Category = "SFX")
+	UFMODEvent* ReloadAudio;
+
 	
 };
 

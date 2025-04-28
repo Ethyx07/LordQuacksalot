@@ -196,6 +196,7 @@ void AWesternPlayer::Reload()
 {
 	if(CurrentBulletCount != MaxBulletCount)
 	{
+		PlayAudio(ReloadAudio);
 		GunFlipbook->SetFlipbook(ReloadFlipbook);
 		CurrentBulletCount = 0;
 		bCanFire = false;
