@@ -4,6 +4,8 @@
 #include "GhostEnemy.h"
 
 #include "GhostEnemyController.h"
+#include "BehaviorTree/BlackboardComponent.h"
+#include "Components/CapsuleComponent.h"
 
 // Sets default values
 AGhostEnemy::AGhostEnemy()
@@ -13,6 +15,7 @@ AGhostEnemy::AGhostEnemy()
 
 	PaperFlipbookComponent = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Flipbook Component"));
 	PaperFlipbookComponent->SetupAttachment(RootComponent);
+	GetCapsuleComponent()->OnComponentBeginOverlap.AddDynamic(this, &AGhostEnemy::OnGhostOverlap);
 
 }
 
@@ -78,5 +81,29 @@ void AGhostEnemy::BecomeInvisible()
 {
 	bOpacityLerpComplete = false;
 	bIsVisible = false;
+}
+
+void AGhostEnemy::EndPossession()
+{
+	Cast<AGhostEnemyController>(GetController())->BlackboardComponent->ClearValue("ChasePlayer");
+	BecomeInvisible();
+}
+
+void AGhostEnemy::OnGhostOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+                                 UPrimitiveComponent* OtherComponent, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	if(OtherActor != this)
+	{
+		AStealthPlayer* Player = Cast<AStealthPlayer>(OtherActor);
+		if(Player)
+		{
+			if(Player->PlayerPossessionState == PossessionState::Neutral)
+			{
+				BecomeVisible();
+				Player->BeginPossession(this);	
+			}
+			
+		}
+	}
 }
 

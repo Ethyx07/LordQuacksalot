@@ -58,12 +58,18 @@ void AStealthPlayer::RevealReleased()
 	}
 }
 
-void AStealthPlayer::BeginPossession()
+void AStealthPlayer::BeginPossession(AGhostEnemy* Enemy)
 {
+	PossessionEnemy = Enemy;
+	PossessionCounter += 1;
+	GetCharacterMovement()->DisableMovement();
+	/*FVector Location = GetActorLocation();
+	Location.Z += 50;
+	SetActorLocation(Location);*/ //For floating effect?
 	if(PossessionWidget)
 	{
 		PossessionWidget->ShowPossession();
-		CurrentPossessionValue = 25;
+		CurrentPossessionValue = 5 * PossessionCounter;
 		PossessionWidget->UpdateProgress(CurrentPossessionValue/MaxPossessionValue);
 		PlayerPossessionState = PossessionState::Possessed;
 	}
@@ -71,13 +77,16 @@ void AStealthPlayer::BeginPossession()
 
 void AStealthPlayer::EndPossession()
 {
+	PlayerPossessionState = PossessionState::Protected;
+	PossessionEnemy->EndPossession();
+	GetCharacterMovement()->MovementMode = MOVE_Walking;
 	if(PossessionWidget)
 	{
 		PossessionWidget->HidePossession();
-		PlayerPossessionState = PossessionState::Protected;
 		bLeftPressed = false;
 		bRightPressed = false;
 	}
+	GetWorld()->GetTimerManager().SetTimer(ProtectionTimer, this, &AStealthPlayer::ResetProtection, 5, false);
 }
 
 void AStealthPlayer::ShakeRight()
@@ -118,6 +127,10 @@ void AStealthPlayer::ShakeLeft()
 	}
 }
 
+void AStealthPlayer::ResetProtection()
+{
+	PlayerPossessionState = PossessionState::Neutral;
+}
 
 
 void AStealthPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -137,10 +150,10 @@ void AStealthPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 	{
 		EnhancedInputComponent->BindAction(LeftShakeAction, ETriggerEvent::Completed, this, &AStealthPlayer::ShakeLeft);
 	}
-	if(PossessAction)
+	/*if(PossessAction)
 	{
 		EnhancedInputComponent->BindAction(PossessAction, ETriggerEvent::Completed, this, &AStealthPlayer::BeginPossession);
-	}
+	}*/
 }
 
 void AStealthPlayer::Tick(float DeltaSeconds)

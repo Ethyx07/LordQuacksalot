@@ -47,6 +47,8 @@ void AGhostEnemyController::BeginPlay()
 
 	GetPerceptionComponent()->OnTargetPerceptionUpdated.AddDynamic(this, &AGhostEnemyController::OnSensesUpdated);
 	
+
+	
 }
 
 void AGhostEnemyController::Tick(float DeltaSeconds)
@@ -54,7 +56,23 @@ void AGhostEnemyController::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	if(TargetPlayer)
 	{
-		BlackboardComponent->SetValueAsVector("PlayerPosition", TargetPlayer->GetActorLocation());
+		Controlled->PaperFlipbookComponent->SetRelativeRotation(TargetPlayer->FlipbookComponent->GetComponentRotation());
+		UE_LOG(LogTemp,Warning,TEXT("%f"), FVector::Dist(Controlled->GetActorLocation(), TargetPlayer->GetActorLocation()))
+		if(FVector::Dist(Controlled->GetActorLocation(), TargetPlayer->GetActorLocation()) <= 1000 && TargetPlayer->PlayerPossessionState == PossessionState::Neutral)
+		{
+			BlackboardComponent->SetValueAsVector("PlayerPosition", TargetPlayer->GetActorLocation());
+			BlackboardComponent->SetValueAsBool("ChasePlayer", true);
+		}
+		else
+		{
+			BlackboardComponent->ClearValue("ChasePlayer");
+		}
+		
+	}
+	else
+	{
+		TargetPlayer = Cast<AStealthPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
+		BlackboardComponent->ClearValue("ChasePlayer");
 	}
 }
 
@@ -72,6 +90,7 @@ void AGhostEnemyController::SetNextPatrolPoint()
 void AGhostEnemyController::OnSensesUpdated(AActor* UpdatedActor, FAIStimulus Stimulus)
 {
 	AStealthPlayer* SensedPlayer = Cast<AStealthPlayer>(UpdatedActor);
+	UE_LOG(LogTemp, Warning, TEXT("Spotted actor"))
 	if(SensedPlayer)
 	{
 		if(SensedPlayer->IsPlayerControlled())

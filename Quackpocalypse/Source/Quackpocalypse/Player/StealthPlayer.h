@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "PaperPlayer.h"
+#include "Quackpocalypse/Enemy/GhostEnemy.h"
 #include "Quackpocalypse/Widgets/PossessionWidget.h"
 #include "StealthPlayer.generated.h"
 
@@ -49,16 +50,20 @@ public:
 
 	void RevealPressed();
 	void RevealReleased();
-	void BeginPossession();
+	void BeginPossession(AGhostEnemy* Enemy);
 	void EndPossession();
 	void ShakeRight();
 	void ShakeLeft();
+	void ResetProtection();
 	virtual void BeginPlay() override;
-
+	AGhostEnemy* PossessionEnemy;
 	bool bLeftPressed = false;
 	bool bRightPressed = false;
+	int PossessionCounter = 0;
 
 	bool bIsPossessed = false;
+
+	FTimerHandle ProtectionTimer;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	virtual void Tick(float DeltaSeconds) override;
 };

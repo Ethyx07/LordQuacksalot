@@ -47,4 +47,11 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Patrol Path")
 	TArray<FVector> PatrolPath;
 
+	void EndPossession();
+	
+	
+	UFUNCTION()
+	void OnGhostOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComponent, int32 OtherBodyIndex, bool
+	bFromSweep, const FHitResult& SweepResult);
+
 };
