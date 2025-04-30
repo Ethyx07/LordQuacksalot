@@ -41,13 +41,20 @@ public:
 
 	FLinearColor SpriteColour;
 
+	FTimerHandle SightUpdateTimer;
+
 	UPROPERTY(EditAnywhere, Category = "Body")
 	UPaperFlipbookComponent* PaperFlipbookComponent;
 
 	UPROPERTY(EditAnywhere, Category = "Patrol Path")
 	TArray<FVector> PatrolPath;
 
+	UPROPERTY(EditAnywhere, Category = "Sight")
+	float SightFOV = 90;
+	
 	void EndPossession();
+	void PlayerSight();
+	void FireRays(FVector MoveDirection, float Angle);
 	
 	
 	UFUNCTION()

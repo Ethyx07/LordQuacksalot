@@ -25,6 +25,7 @@ void AGhostEnemy::BeginPlay()
 	Super::BeginPlay();
 	SpriteColour = PaperFlipbookComponent->GetSpriteColor();
 	Cast<AGhostEnemyController>(GetController())->Controlled = this;
+	PlayerSight();
 	
 }
 
@@ -87,6 +88,49 @@ void AGhostEnemy::EndPossession()
 {
 	Cast<AGhostEnemyController>(GetController())->BlackboardComponent->ClearValue("ChasePlayer");
 	BecomeInvisible();
+}
+
+void AGhostEnemy::PlayerSight()
+{
+	float ClockwiseAngle = (SightFOV/2);
+	float AnticlockwiseAngle = -1 * ClockwiseAngle;
+	FVector MoveDirection = GetVelocity().GetSafeNormal();
+	//UE_LOG(LogTemp, Warning, TEXT("%f %f"), AnticlockwiseAngle, ClockwiseAngle);
+	for(float Angle = AnticlockwiseAngle; Angle <= ClockwiseAngle; Angle += 5)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("%f"), Angle);
+		FireRays(MoveDirection, Angle);
+	}
+	
+	GetWorld()->GetTimerManager().SetTimer(SightUpdateTimer, this, &AGhostEnemy::PlayerSight, 0.5f, false);
+}
+
+void AGhostEnemy::FireRays(FVector MoveDirection, float Angle)
+{
+	FRotator Rotation = FRotator(0, Angle, 0);
+	MoveDirection = Rotation.RotateVector(MoveDirection);
+	FVector Start = GetActorLocation();
+	FVector End = Start + (MoveDirection * 500.0f);
+	FHitResult HitResult;
+	FCollisionQueryParams QueryParams;
+	QueryParams.AddIgnoredActor(this);
+
+	bool bHit = GetWorld()->LineTraceSingleByChannel(
+	  HitResult,
+	  Start,
+	  End,
+	  ECC_Pawn, // Use visibility channel for hits
+	  QueryParams
+  );
+	if(bHit)
+	{
+		AStealthPlayer* TargetPlayer = Cast<AStealthPlayer>(HitResult.GetActor());
+		if(TargetPlayer)
+		{
+			Cast<AGhostEnemyController>(GetController())->BlackboardComponent->SetValueAsBool("ChasePlayer", true);
+		}
+	}
+	DrawDebugLine(GetWorld(), Start, End, FColor::Red, false, 2.0, 0, 2.0);
 }
 
 void AGhostEnemy::OnGhostOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,

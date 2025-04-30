@@ -46,7 +46,6 @@ void AGhostEnemyController::BeginPlay()
 	Super::BeginPlay();
 
 	GetPerceptionComponent()->OnTargetPerceptionUpdated.AddDynamic(this, &AGhostEnemyController::OnSensesUpdated);
-	
 
 	
 }
@@ -57,17 +56,10 @@ void AGhostEnemyController::Tick(float DeltaSeconds)
 	if(TargetPlayer)
 	{
 		Controlled->PaperFlipbookComponent->SetRelativeRotation(TargetPlayer->FlipbookComponent->GetComponentRotation());
-		UE_LOG(LogTemp,Warning,TEXT("%f"), FVector::Dist(Controlled->GetActorLocation(), TargetPlayer->GetActorLocation()))
-		if(FVector::Dist(Controlled->GetActorLocation(), TargetPlayer->GetActorLocation()) <= 1000 && TargetPlayer->PlayerPossessionState == PossessionState::Neutral)
+		if(BlackboardComponent->GetValueAsBool("ChasePlayer"))
 		{
 			BlackboardComponent->SetValueAsVector("PlayerPosition", TargetPlayer->GetActorLocation());
-			BlackboardComponent->SetValueAsBool("ChasePlayer", true);
 		}
-		else
-		{
-			BlackboardComponent->ClearValue("ChasePlayer");
-		}
-		
 	}
 	else
 	{
