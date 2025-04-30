@@ -52,12 +52,18 @@ void AWestLogicManager::OnLevelStart() //Gets the current player and removes the
 	{
 		CurrentExitBox->OnActorBeginOverlap.AddDynamic(this, &AWestLogicManager::OnExitBoxEntered);
 	}
+	bInitialEncounter = true;
 	StartAreaSpawning();
 }
 
 void AWestLogicManager::CheckWinCondition()
 {
 	Super::CheckWinCondition();
+	if(bInitialEncounter){
+		bInitialEncounter = false;
+		LevelPlayer->CurrentKills = 0;
+		bEnemyCanSpawn = true;
+	}
 	if(LevelPlayer->CurrentKills >= CurrentGoal)
 	{
 		StopAudio();
@@ -172,6 +178,10 @@ void AWestLogicManager::StartAreaSpawning()
 				//SpawnedDuck->SetNavigationRegion(EnemyNavAreas[CurrentAreaIndex]);
 			}
 		}
+	}
+	if(bInitialEncounter)
+	{
+		bEnemyCanSpawn = false;
 	}
 	GetWorld()->GetTimerManager().SetTimer(SpawnTimer, this, &AWestLogicManager::StartAreaSpawning, 0.5f, false); //New enemy spawns every 0.5s
 }

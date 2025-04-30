@@ -100,6 +100,7 @@ public:
 	UPROPERTY(EditAnywhere)
 	AActor* TrophySpawnLocation;
 	
+	bool bInitialEncounter = true;
 	int CurrentAreaIndex = 0;
 	bool bInFinalArea = false;
 	
