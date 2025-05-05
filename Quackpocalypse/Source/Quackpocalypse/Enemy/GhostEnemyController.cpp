@@ -55,11 +55,24 @@ void AGhostEnemyController::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	if(TargetPlayer)
 	{
-		Controlled->PaperFlipbookComponent->SetRelativeRotation(TargetPlayer->FlipbookComponent->GetComponentRotation());
-		if(BlackboardComponent->GetValueAsBool("ChasePlayer"))
+		if(TargetPlayer->PlayerPossessionState == PossessionState::Neutral) //Only chase unprotected player
 		{
-			BlackboardComponent->SetValueAsVector("PlayerPosition", TargetPlayer->GetActorLocation());
+			Controlled->PaperFlipbookComponent->SetRelativeRotation(TargetPlayer->FlipbookComponent->GetComponentRotation());
+			if(BlackboardComponent->GetValueAsBool("ChasePlayer"))
+			{
+				BlackboardComponent->SetValueAsVector("PlayerPosition", TargetPlayer->GetActorLocation());
+			}	
 		}
+		else
+		{
+			if(!Controlled->bIsPossessing) //If player is being possessed check if the enemy is possessing the player. If they arent then they return to patrol
+			{
+				BlackboardComponent->ClearValue("ChasePlayer");
+				BlackboardComponent->ClearValue("PlayerPosition");
+			}
+			
+		}
+		
 	}
 	else
 	{
