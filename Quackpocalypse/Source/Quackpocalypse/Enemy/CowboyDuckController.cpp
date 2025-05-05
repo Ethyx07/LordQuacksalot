@@ -53,10 +53,7 @@ void ACowboyDuckController::Tick(float DeltaSeconds)
 	{
 		if(Controlled->GetVelocity().X != 0 || Controlled->GetVelocity().Y != 0)
 		{
-			if(!BlackboardComponent->GetValueAsBool("bCanShoot"))
-			{
-				Controlled->EnemyFlipbook->SetFlipbook(WalkFlipbook);
-			}
+			Controlled->EnemyFlipbook->SetFlipbook(WalkFlipbook);
 		}
 			
 	}
