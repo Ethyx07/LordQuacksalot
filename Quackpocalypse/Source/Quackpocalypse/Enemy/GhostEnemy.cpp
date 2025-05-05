@@ -88,6 +88,7 @@ void AGhostEnemy::EndPossession()
 {
 	Cast<AGhostEnemyController>(GetController())->BlackboardComponent->ClearValue("ChasePlayer");
 	BecomeInvisible();
+	bIsPossessing = false;
 }
 
 void AGhostEnemy::PlayerSight()
@@ -144,7 +145,8 @@ void AGhostEnemy::OnGhostOverlap(UPrimitiveComponent* OverlappedComponent, AActo
 			if(Player->PlayerPossessionState == PossessionState::Neutral)
 			{
 				BecomeVisible();
-				Player->BeginPossession(this);	
+				Player->BeginPossession(this);
+				bIsPossessing = true;
 			}
 			
 		}
