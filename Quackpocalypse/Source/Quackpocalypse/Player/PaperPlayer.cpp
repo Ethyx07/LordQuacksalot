@@ -75,7 +75,7 @@ void APaperPlayer::BeginPlay()
 	{
 		MainPlayerController->SetViewTargetWithBlend(FollowCamera, 0.1f);
 		MainPlayerController->SetShowMouseCursor(false);
-		if(DialogueClass && !bInMainMenu)
+		if(DialogueClass)
 		{
 			DialogueWidget = CreateWidget<UDialogueWidget>(MainPlayerController, DialogueClass);
 			if(DialogueWidget)
@@ -163,6 +163,7 @@ void APaperPlayer::Look(const FInputActionValue& Value)
 void APaperPlayer::Jump()
 {
 	Super::Jump();
+	DialogueWidget->UpdateText("Hi My name is Tester McTestington and we are testing this stuff");
 	PlayAudio(JumpAudio);
 	if(JumpFlipbook)
 	{

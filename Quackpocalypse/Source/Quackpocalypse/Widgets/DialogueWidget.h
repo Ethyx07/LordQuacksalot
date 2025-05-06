@@ -17,14 +17,21 @@ class QUACKPOCALYPSE_API UDialogueWidget : public UUserWidget
 
 public:
 
-	void UpdateText(FText Dialogue);
+	void UpdateText(FString Dialogue);
 	void HideText();
+	void NextChar();
 
+	FString CurrentDialogue;
+	int CharIndex = 0;
+
+	FTimerHandle NextTextIndexTimer;
 	FTimerHandle HideTextTimer;
 	
 
 	UPROPERTY(meta = (BindWidget))
 	UTextBlock* DialogueText;
-	
+
+	UPROPERTY(EditAnywhere)
+	float TextSpeed = 0.01f;
 	
 };
