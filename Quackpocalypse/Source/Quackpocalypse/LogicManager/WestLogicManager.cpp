@@ -128,6 +128,7 @@ void AWestLogicManager::LoadNextSection()
 void AWestLogicManager::LoadFinalSection()
 {
 	bInFinalArea = true;
+	LevelPlayer->bInFinalArea = true;
 	EnterFinalArea();
 	CurrentAreaIndex = AreaData.Num() - 1;
 	CurrentCamera->SetActorLocationAndRotation(AreaData[CurrentAreaIndex].AreaCamera->GetActorLocation(), AreaData[CurrentAreaIndex].AreaCamera->GetActorRotation());
@@ -137,7 +138,8 @@ void AWestLogicManager::LoadFinalSection()
 	EnemySpawnLocations = EnemySpawnArea[CurrentAreaIndex].SpawnLocations;
 	EnemyNavAreas = EnemySpawnArea[CurrentAreaIndex].NavArea;
 	bEnemyCanSpawn = true;
-	
+	LevelPlayer->FlipbookComponent->SetRelativeRotation(FRotator(0,0,0));
+	LevelPlayer->PlayerDefaultRotation = FRotator(0,0,0);
 	LevelPlayer->SetActorLocation(AreaData[CurrentAreaIndex].SpawnLocation->GetActorLocation());
 	//PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
 }

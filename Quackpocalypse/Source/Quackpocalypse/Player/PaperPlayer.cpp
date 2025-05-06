@@ -144,7 +144,6 @@ void APaperPlayer::MoveVert(const FInputActionValue& Value)
 	}
 	if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral)
 	{
-		PlayAudio(WalkAudio);
 		FlipbookComponent->SetFlipbook(WalkFlipbook);
 	}
 }

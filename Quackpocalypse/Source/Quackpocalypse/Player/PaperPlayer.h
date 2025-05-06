@@ -143,8 +143,8 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 	
-	void MoveDepth(const FInputActionValue& Value);
-    void MoveVert(const FInputActionValue& Value);
+	virtual void MoveDepth(const FInputActionValue& Value);
+    virtual void MoveVert(const FInputActionValue& Value);
     void Look(const FInputActionValue& Value);
 	void Jump() override;
 	void StopJumping() override;

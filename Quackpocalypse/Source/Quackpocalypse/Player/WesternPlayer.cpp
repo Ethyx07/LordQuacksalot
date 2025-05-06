@@ -108,7 +108,67 @@ void AWesternPlayer::DealDamage_Implementation(AActor* HitActor, AActor* FiredAc
 	
 }
 
+void AWesternPlayer::MoveDepth(const FInputActionValue& Value)
+{
+	if(bInFinalArea)
+	{
+		FVector2D MovementVector = Value.Get<FVector2D>();
 
+		if(!MovementVector.IsNearlyZero())
+		{
+			
+			FVector MoveDirection = (MovementVector.X * GetActorRightVector() + MovementVector.Y * GetActorForwardVector());
+
+			MoveDirection.Z = 0.0f;
+			AddMovementInput(MoveDirection);
+		}
+		if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral)
+		{
+			FlipbookComponent->SetFlipbook(WalkFlipbook);
+		}
+	}
+	else
+	{
+		Super::MoveDepth(Value);	
+	}
+	
+}
+
+void AWesternPlayer::MoveVert(const FInputActionValue& Value)
+{
+	if(bInFinalArea)
+	{
+		FVector2D MovementVector = Value.Get<FVector2D>();
+
+		if(!MovementVector.IsNearlyZero())
+		{
+			if (MovementVector.X > 0 && !bIsFlipped)
+			{
+				bIsFlipped = true;
+				FlipbookComponent->SetRelativeRotation(PlayerDefaultRotation + FRotator(0,180,0));
+			}
+			else if(MovementVector.X < 0 && bIsFlipped)
+			{
+				bIsFlipped = false;
+				FlipbookComponent->SetRelativeRotation(PlayerDefaultRotation);
+			}
+			FVector MoveDirection = (MovementVector.Y * GetActorRightVector() + MovementVector.X * GetActorForwardVector());
+
+			MoveDirection.Z = 0.0f;
+			AddMovementInput(-1 * MoveDirection);
+
+			if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral) //Walk anim only used when not jumping
+				{
+		
+				FlipbookComponent->SetFlipbook(WalkFlipbook);
+				}
+		}
+	}
+	else
+	{
+		Super::MoveVert(Value);
+	}
+}
 
 
 void AWesternPlayer::Shoot()

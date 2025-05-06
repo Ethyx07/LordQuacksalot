@@ -5,6 +5,10 @@
 
 #include "Quackpocalypse/Projectiles/BulletProjectile.h"
 #include "CowboyDuck.h"
+#include "Kismet/GameplayStatics.h"
+#include "Quackpocalypse/LogicManager/WestLogicManager.h"
+#include "Quackpocalypse/LogicManager/WorldInstance.h"
+#include "Quackpocalypse/Player/WesternPlayer.h"
 
 ACowboyDuckController::ACowboyDuckController()
 {

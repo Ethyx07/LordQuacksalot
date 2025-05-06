@@ -55,9 +55,9 @@ void AGhostEnemyController::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	if(TargetPlayer)
 	{
+		Controlled->PaperFlipbookComponent->SetRelativeRotation(TargetPlayer->FlipbookComponent->GetComponentRotation());
 		if(TargetPlayer->PlayerPossessionState == PossessionState::Neutral) //Only chase unprotected player
 		{
-			Controlled->PaperFlipbookComponent->SetRelativeRotation(TargetPlayer->FlipbookComponent->GetComponentRotation());
 			if(BlackboardComponent->GetValueAsBool("ChasePlayer"))
 			{
 				BlackboardComponent->SetValueAsVector("PlayerPosition", TargetPlayer->GetActorLocation());

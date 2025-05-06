@@ -59,6 +59,7 @@ public:
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 	virtual void DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) override;
+
 	
 	
 	void Shoot();
@@ -90,6 +91,11 @@ public:
 	UPROPERTY(EditAnywhere, Category = "SFX")
 	UFMODEvent* ReloadAudio;
 
+		
+	void MoveDepth(const FInputActionValue& Value) override;
+	void MoveVert(const FInputActionValue& Value) override;
+
+	bool bInFinalArea = false;
 	
 };
 
