@@ -177,6 +177,7 @@ void AWestLogicManager::StartAreaSpawning()
 				SpawnedDuck->Spawner = EnemySpawnLocations[spawnIndex];
 				ACowboyDuckController* DuckController = Cast<ACowboyDuckController>(SpawnedDuck->GetController());
 				DuckController->FleeLocation =  EnemySpawnLocations[spawnIndex]->FleeDirection;
+				SpawnedDuck->EnemyFlipbook->SetRelativeRotation(LevelPlayer->FlipbookComponent->GetRelativeRotation());
 				//SpawnedDuck->SetNavigationRegion(EnemyNavAreas[CurrentAreaIndex]);
 			}
 		}
@@ -195,6 +196,7 @@ void AWestLogicManager::StartBossFight()
 	{
 		SheriffBoss->Spawner = BossSpawner;
 		SheriffBoss->TrophySpawnLocation = TrophySpawnLocation->GetActorLocation();
+		SheriffBoss->EnemyFlipbook->SetRelativeRotation(LevelPlayer->FlipbookComponent->GetRelativeRotation());
 		UE_LOG(LogTemp, Warning, TEXT("Boss Encounter"));
 	}
 }

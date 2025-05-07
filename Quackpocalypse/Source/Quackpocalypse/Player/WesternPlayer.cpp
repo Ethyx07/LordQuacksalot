@@ -226,7 +226,8 @@ void AWesternPlayer::SpawnBullet(FVector HitLocation)
 	TempBullet->MovementDirection = TargetDirection;
 	if(IsValid(this) && !IsPendingKillPending())
 	{
-		TempBullet->OwningActor = this;	
+		TempBullet->OwningActor = this;
+		TempBullet->FlipbookComponent->SetRelativeRotation(FlipbookComponent->GetRelativeRotation());
 	}
 	
 	

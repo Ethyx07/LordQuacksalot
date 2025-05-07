@@ -75,7 +75,7 @@ void ACowboyDuck::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor
 		if(BossUI)
 		{
 			BossUI->DeleteUI();
-			FRotator SpawnRotation = FRotator(0,90, 0);
+			FRotator SpawnRotation = FRotator(0,0, 0);
 			GetWorld()->SpawnActor(TrophyClass, &TrophySpawnLocation, &SpawnRotation);
 		}
 		if(!BossUI)

@@ -77,6 +77,7 @@ void ACowboyDuckController::ShootAtTarget()
 		ABulletProjectile* TempBullet = Cast<ABulletProjectile>(GetWorld()->SpawnActor(BulletClass, &SpawnLocation, &SpawnRotation));
 		TempBullet->MovementDirection = TargetDirection;
 		TempBullet->OwningActor = this;
+		TempBullet->FlipbookComponent->SetRelativeRotation(Controlled->EnemyFlipbook->GetRelativeRotation());
 	}
 	
 }

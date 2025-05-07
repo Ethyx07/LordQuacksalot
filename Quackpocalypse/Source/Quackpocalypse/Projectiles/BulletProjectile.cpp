@@ -40,7 +40,7 @@ void ABulletProjectile::Tick(float DeltaTime)
 	AddActorWorldOffset(MovementDirection * MovementSpeed * DeltaTime, true);
 	if(MovementDirection.Y < 0 && !bIsFlipped)
 	{
-		FlipbookComponent->SetWorldRotation(FlipbookComponent->GetComponentRotation() + FRotator(0,180,0));
+		FlipbookComponent->SetRelativeRotation(FlipbookComponent->GetRelativeRotation() + FRotator(0,180,0));
 		bIsFlipped = true;
 	}
 	if(OwningActor && bRotates)
