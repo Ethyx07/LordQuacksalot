@@ -15,6 +15,7 @@
 #include "Quackpocalypse/Widgets/PaperPlayerWidget.h"
 #include "Kismet/GameplayStatics.h"
 #include "PaperSpriteComponent.h"
+#include "Quackpocalypse/NPCs/NPC.h"
 
 // Sets default values
 APaperPlayer::APaperPlayer()
@@ -225,6 +226,11 @@ void APaperPlayer::CheckInteractOverlap()
 		if(HitActor->Implements<UInteractable>())
 		{
 			PaperPlayerWidget->DisplayInteract();
+			ANPC* NpcActor = Cast<ANPC>(HitActor);
+			if(NpcActor)
+			{
+				NpcActor->ShowSpeechBubble();
+			}
 			break;
 		}
 		PaperPlayerWidget->HideInteract();

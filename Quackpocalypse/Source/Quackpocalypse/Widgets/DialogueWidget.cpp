@@ -25,5 +25,9 @@ void UDialogueWidget::NextChar()
 	{
 		GetWorld()->GetTimerManager().SetTimer(NextTextIndexTimer, this, &UDialogueWidget::NextChar, TextSpeed, false);
 	}
+	else
+	{
+		CharIndex = 0;
+	}
 	
 }

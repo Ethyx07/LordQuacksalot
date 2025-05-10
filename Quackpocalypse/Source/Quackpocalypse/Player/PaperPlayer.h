@@ -181,5 +181,6 @@ public:
 	UFMODEvent* DashAudio;
 
 	bool bPlayerLanded = false;
+	bool bInDialogue = false;
     
 };
