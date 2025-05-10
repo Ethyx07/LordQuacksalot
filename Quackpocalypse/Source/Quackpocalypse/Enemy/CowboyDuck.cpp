@@ -25,6 +25,7 @@ ACowboyDuck::ACowboyDuck()
 void ACowboyDuck::Flee()
 {
 	Cast<ACowboyDuckController>(GetController())->Flee();
+	StopAudio();
 	GetCharacterMovement()->GravityScale = 0;
 }
 
@@ -85,6 +86,7 @@ void ACowboyDuck::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor
 		}
 		EnemyFlipbook->SetFlipbook(DieFlipbook);
 		Cast<ACowboyDuckController>(GetController())->Dying();
+		StopAudio();
 		GetWorld()->GetTimerManager().SetTimer(ActionTimer, this, &ACowboyDuck::EnemyDespawn, EnemyFlipbook->GetFlipbookLength() - 0.15, false);
 	}
 	

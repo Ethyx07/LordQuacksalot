@@ -21,7 +21,7 @@ void AWestLogicManager::OnLevelStart() //Gets the current player and removes the
 {
 	
 	Super::OnLevelStart();
-	PlayAudio(QuackEvent);
+	
 	UE_LOG(LogTemp, Warning, TEXT("Cowboy moments"))
 	APaperPlayer* TempPlayer = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
 	TempPlayer->bFollowCamera = false;
@@ -66,7 +66,7 @@ void AWestLogicManager::CheckWinCondition()
 	}
 	if(LevelPlayer->CurrentKills >= CurrentGoal)
 	{
-		StopAudio();
+		
 		bEnemyCanSpawn = false;
 		TArray<AActor*> SpawnedEnemies;
 		UGameplayStatics::GetAllActorsOfClass(GetWorld(), ACowboyDuck::StaticClass(), SpawnedEnemies);
@@ -105,7 +105,7 @@ void AWestLogicManager::OnLevelEnd() //On completing the level all enemies and p
 
 void AWestLogicManager::LoadNextSection()
 {
-	PlayAudio(QuackEvent);
+	
 	CurrentExitBox->OnActorBeginOverlap.RemoveDynamic(this, &AWestLogicManager::OnExitBoxEntered); //Updating area data
 	CurrentCamera->SetActorLocationAndRotation(AreaData[CurrentAreaIndex].AreaCamera->GetActorLocation(), AreaData[CurrentAreaIndex].AreaCamera->GetActorRotation());
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
@@ -209,18 +209,6 @@ FVector AWestLogicManager::GetCurrentCameraPos()
 	}
 	return FVector(0,0,0);
 	
-}
-
-
-void AWestLogicManager::PlayAudio(UFMODEvent* Sound)
-{
-	AudioComponent->Event = Sound;
-	AudioComponent->Play();
-}
-
-void AWestLogicManager::StopAudio()
-{
-	AudioComponent->Stop();
 }
 
 ACameraActor* AWestLogicManager::GetCamera()

@@ -121,12 +121,8 @@ public:
 	FTimerHandle SpawnTimer;
 
 	//Not in UML
-
-	UPROPERTY(EditAnywhere)
-	UFMODEvent* QuackEvent;
 	UFMODAudioComponent* AudioComponent;
-	void PlayAudio(UFMODEvent* Sound);
-	void StopAudio();
+	
 
 	UFUNCTION(BlueprintCallable)
 	ACameraActor* GetCamera();

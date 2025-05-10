@@ -6,6 +6,7 @@
 #include "NavigationSystem.h"
 #include "PaperFlipbookComponent.h"
 #include "Spawner.h"
+#include "FMODEvent.h"
 #include "Quackpocalypse/Widgets/BossBarWidget.h"
 #include "Quackpocalypse/Interactables/Trophy.h"
 #include "GameFramework/Character.h"
@@ -63,5 +64,16 @@ public:
 	virtual void EnemyDespawn();
 	void SetNavigationRegion(UNavigationSystemV1* NavigationSystem);
 	void UpdateFlipbook(UPaperFlipbook* Flipbook);
+	
+	//Not in UML
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TArray<UFMODEvent*> QuackArray;
 
+	UPROPERTY(EditAnywhere)
+	UFMODEvent* QuackEvent;
+	
+	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable)
+	void PlayAudio(UFMODEvent* Event);
+	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable)
+	void StopAudio();
 };
