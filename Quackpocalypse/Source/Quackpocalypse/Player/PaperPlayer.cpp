@@ -181,6 +181,14 @@ void APaperPlayer::StopJumping()
 
 void APaperPlayer::Interact()
 {
+	if(bInDialogue)
+	{
+		if(DialogueWidget)
+		{
+			DialogueWidget->NextState();
+			return;
+		}
+	}
 	if(bCanInteract)
 	{
 		TArray<AActor*> OverlappingActors;
@@ -235,7 +243,7 @@ void APaperPlayer::CheckInteractOverlap()
 		}
 		PaperPlayerWidget->HideInteract();
 	}
-	GetWorld()->GetTimerManager().SetTimer(InteractTimer, this, &APaperPlayer::CheckInteractOverlap, 0.2, false);
+	GetWorld()->GetTimerManager().SetTimer(InteractOverlapTimer, this, &APaperPlayer::CheckInteractOverlap, 0.2, false);
 }
 
 void APaperPlayer::Dashing()
@@ -351,7 +359,7 @@ void APaperPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	}
 	if(InteractAction)
 	{
-		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Completed, this, &APaperPlayer::Interact);
+		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Started, this, &APaperPlayer::Interact);
 	}
 	if(DashInteraction)
 	{

@@ -165,6 +165,7 @@ public:
 
 	//Not in UML
 	FTimerHandle DashTimer;
+	FTimerHandle InteractOverlapTimer;
 	
 	UFUNCTION(BlueprintImplementableEvent)
 	void PlayAudio(UFMODEvent* Event);

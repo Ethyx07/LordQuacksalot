@@ -35,6 +35,9 @@ void ANPC::Tick(float DeltaTime)
 
 void ANPC::Interact_Implementation(AActor* Interactor)
 {
+	SelectDialogue();
+	bTalking = true;
+	PlayerActor = Interactor;
 	if(NPCDialogueTable)
 	{
 		TArray<FDialogueRow*> Rows;
@@ -45,12 +48,10 @@ void ANPC::Interact_Implementation(AActor* Interactor)
 			{
 				DialogueList = Row->Dialogue;
 				APaperPlayer* Player = Cast<APaperPlayer>(Interactor);
+				Player->DialogueWidget->CurrentNPC = this;
 				Player->DialogueWidget->UpdateText(DialogueList[InstanceIndex]);
-				InstanceIndex += 1;
-				if(InstanceIndex > DialogueList.Num() - 1)
-				{
-					InstanceIndex = 0;
-				}
+				Player->bInDialogue = true;
+				
 				return;
 			}
 		}
@@ -59,12 +60,58 @@ void ANPC::Interact_Implementation(AActor* Interactor)
 
 void ANPC::ShowSpeechBubble()
 {
-	DialogueFlipbook->SetVisibility(true);
-	GetWorld()->GetTimerManager().SetTimer(NPCDialogueTimer, this, &ANPC::HideSpeechBubble, 0.5, false);
+	if(!bTalking) //Only stops showing when bTalking is false
+	{
+		DialogueFlipbook->SetVisibility(true);
+		GetWorld()->GetTimerManager().SetTimer(NPCDialogueTimer, this, &ANPC::HideSpeechBubble, 0.2, false);
+	}
+
 }
 
-void ANPC::HideSpeechBubble()
+void ANPC::HideSpeechBubble() //This being set at the same time means it stays showing but will only change if they are talking or not facing it anymore
 {
-	DialogueFlipbook->SetVisibility(false);
+	if(bTalking)
+	{
+		DialogueFlipbook->SetVisibility(false);
+	}
+}
+	
+
+void ANPC::EndDialogue()
+{
+	DialogueIndex += 1;
+	InstanceIndex = 0;
+	bTalking = false;
+	APaperPlayer* Player = Cast<APaperPlayer>(PlayerActor);
+	if(Player)
+	{
+		Player->bInDialogue = false;
+	}
+}
+
+void ANPC::SelectDialogue() //Finds all rows with the npc name. Gets total number of these rows. Randomly sets index to between 1 and this number of rows - 1 (0 will always be the introductory dialogue)
+{
+	int DialogueQuantity = 0;
+	if(DialogueIndex != 0)
+	{
+		TArray<FDialogueRow*> Rows;
+		NPCDialogueTable->GetAllRows("Dialogue Selection", Rows);
+		for(FDialogueRow* Row : Rows)
+		{
+			if(Row->Name == NPCName)
+			{
+				DialogueQuantity += 1;
+			}
+		}
+		if(DialogueQuantity > 2)
+		{
+			DialogueIndex = FMath::RandRange(1, DialogueQuantity - 1);
+		}
+		else
+		{
+			DialogueIndex = 1; //All NPCs must have 2 dialogues. An introductory one and a secondary one afterwards
+		}
+		
+	}
 }
 

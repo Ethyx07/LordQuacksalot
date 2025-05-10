@@ -46,6 +46,8 @@ public:
 
 	void ShowSpeechBubble();
 	void HideSpeechBubble();
+	void EndDialogue();
+	void SelectDialogue();
 	
 	UPROPERTY(EditAnywhere, Category = "Flipbooks")
 	UPaperFlipbookComponent* CharacterFlipbook;
@@ -63,7 +65,10 @@ public:
 	int DialogueIndex = 0;
 
 	int InstanceIndex = 0;
+	bool bTalking = false;
 
 	FTimerHandle NPCDialogueTimer;
+
+	AActor* PlayerActor;
 
 };

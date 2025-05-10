@@ -5,7 +5,7 @@
 
 void UDialogueWidget::UpdateText(FString Dialogue)
 {
-	DialogueText->SetOpacity(1);
+	CanvasPanel->SetRenderOpacity(1);
 	CurrentDialogue = Dialogue;
 	NextChar();
 	//GetWorld()->GetTimerManager().SetTimer(HideTextTimer, 5, false);
@@ -13,7 +13,7 @@ void UDialogueWidget::UpdateText(FString Dialogue)
 
 void UDialogueWidget::HideText()
 {
-	DialogueText->SetOpacity(0);
+	CanvasPanel->SetRenderOpacity(0);
 }
 
 void UDialogueWidget::NextChar()
@@ -27,7 +27,38 @@ void UDialogueWidget::NextChar()
 	}
 	else
 	{
+		bLineFinished = true;
 		CharIndex = 0;
 	}
 	
+}
+
+void UDialogueWidget::NextState()
+{
+	if(bLineFinished)
+	{
+		CurrentNPC->InstanceIndex += 1;
+		CurrentNPC->bTalking = true;
+		if(CurrentNPC->InstanceIndex > CurrentNPC->DialogueList.Num() - 1)
+		{
+			HideText();
+			CurrentNPC->EndDialogue();
+			bLineFinished = false;
+			CharIndex = 0;
+			
+		}
+		else
+		{
+			CurrentDialogue = CurrentNPC->DialogueList[CurrentNPC->InstanceIndex];
+			CharIndex = 0;
+			bLineFinished = false;
+			NextChar();
+		}
+	}
+	else
+	{
+		GetWorld()->GetTimerManager().ClearTimer(NextTextIndexTimer);
+		DialogueText->SetText(FText::FromString(CurrentDialogue));
+		bLineFinished = true;
+	}
 }

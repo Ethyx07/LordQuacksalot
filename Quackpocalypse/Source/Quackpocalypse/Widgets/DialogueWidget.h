@@ -4,7 +4,9 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
+#include "Components/CanvasPanel.h"
 #include "Components/TextBlock.h"
+#include "Quackpocalypse/NPCs/NPC.h"
 #include "DialogueWidget.generated.h"
 
 /**
@@ -20,6 +22,7 @@ public:
 	void UpdateText(FString Dialogue);
 	void HideText();
 	void NextChar();
+	void NextState();
 
 	FString CurrentDialogue;
 	int CharIndex = 0;
@@ -27,11 +30,17 @@ public:
 	FTimerHandle NextTextIndexTimer;
 	FTimerHandle HideTextTimer;
 	
-
+	UPROPERTY(meta = (BindWidget))
+	UCanvasPanel* CanvasPanel;
+	
 	UPROPERTY(meta = (BindWidget))
 	UTextBlock* DialogueText;
 
 	UPROPERTY(EditAnywhere)
 	float TextSpeed = 0.01f;
+
+	bool bLineFinished = false;
+
+	ANPC* CurrentNPC;
 	
 };
