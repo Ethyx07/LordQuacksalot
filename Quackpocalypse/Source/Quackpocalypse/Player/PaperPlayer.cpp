@@ -232,7 +232,10 @@ void APaperPlayer::CheckInteractOverlap()
 	{
 		if(HitActor->Implements<UInteractable>())
 		{
-			PaperPlayerWidget->DisplayInteract();
+			if(!bInDialogue)
+			{
+				PaperPlayerWidget->DisplayInteract();
+			}
 			ANPC* NpcActor = Cast<ANPC>(HitActor);
 			if(NpcActor)
 			{

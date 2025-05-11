@@ -6,6 +6,8 @@
 void UDialogueWidget::UpdateText(FString Dialogue)
 {
 	CanvasPanel->SetRenderOpacity(1);
+	FText TempText = FText::FromString(CurrentNPC->DisplayName + ":");
+	NameText->SetText(TempText);
 	CurrentDialogue = Dialogue;
 	NextChar();
 	//GetWorld()->GetTimerManager().SetTimer(HideTextTimer, 5, false);

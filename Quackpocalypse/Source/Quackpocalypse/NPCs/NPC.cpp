@@ -55,6 +55,7 @@ void ANPC::Interact_Implementation(AActor* Interactor)
 				DialogueList = Row->Dialogue;
 				APaperPlayer* Player = Cast<APaperPlayer>(Interactor);
 				Player->DialogueWidget->CurrentNPC = this;
+				Player->PaperPlayerWidget->HideInteract();
 				Player->DialogueWidget->UpdateText(DialogueList[InstanceIndex]);
 				Player->bInDialogue = true;
 				Player->GetCharacterMovement()->DisableMovement();

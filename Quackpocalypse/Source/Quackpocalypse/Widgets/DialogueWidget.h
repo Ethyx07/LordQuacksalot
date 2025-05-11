@@ -36,6 +36,9 @@ public:
 	UPROPERTY(meta = (BindWidget))
 	UTextBlock* DialogueText;
 
+	UPROPERTY(meta = (BindWidget))
+	UTextBlock* NameText;
+
 	UPROPERTY(EditAnywhere)
 	float TextSpeed = 0.01f;
 

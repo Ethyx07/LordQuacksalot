@@ -67,6 +67,9 @@ public:
 	int InstanceIndex = 0;
 	bool bTalking = false;
 
+	UPROPERTY(EditAnywhere)
+	FString DisplayName;
+	
 	FTimerHandle NPCDialogueTimer;
 
 	AActor* PlayerActor;
