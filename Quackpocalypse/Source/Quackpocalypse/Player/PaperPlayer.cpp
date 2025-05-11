@@ -163,7 +163,6 @@ void APaperPlayer::Look(const FInputActionValue& Value)
 void APaperPlayer::Jump()
 {
 	Super::Jump();
-	DialogueWidget->UpdateText("Hi My name is Tester McTestington and we are testing this stuff");
 	PlayAudio(JumpAudio);
 	if(JumpFlipbook)
 	{
