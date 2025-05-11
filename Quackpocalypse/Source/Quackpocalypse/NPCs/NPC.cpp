@@ -3,6 +3,7 @@
 
 #include "NPC.h"
 
+#include "GameFramework/CharacterMovementComponent.h"
 #include "Quackpocalypse/Player/PaperPlayer.h"
 
 // Sets default values
@@ -30,6 +31,11 @@ void ANPC::BeginPlay()
 void ANPC::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	APaperPlayer* Player = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
+	if(Player)
+	{
+		CharacterFlipbook->SetRelativeRotation(Player->GetActorRotation() + FRotator(0,90,0));
+	}
 
 }
 
@@ -51,7 +57,7 @@ void ANPC::Interact_Implementation(AActor* Interactor)
 				Player->DialogueWidget->CurrentNPC = this;
 				Player->DialogueWidget->UpdateText(DialogueList[InstanceIndex]);
 				Player->bInDialogue = true;
-				
+				Player->GetCharacterMovement()->DisableMovement();
 				return;
 			}
 		}
@@ -70,10 +76,7 @@ void ANPC::ShowSpeechBubble()
 
 void ANPC::HideSpeechBubble() //This being set at the same time means it stays showing but will only change if they are talking or not facing it anymore
 {
-	if(bTalking)
-	{
-		DialogueFlipbook->SetVisibility(false);
-	}
+	DialogueFlipbook->SetVisibility(false);
 }
 	
 
@@ -86,6 +89,7 @@ void ANPC::EndDialogue()
 	if(Player)
 	{
 		Player->bInDialogue = false;
+		Player->GetCharacterMovement()->MovementMode = MOVE_Walking;
 	}
 }
 
