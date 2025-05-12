@@ -24,7 +24,6 @@ ANPC::ANPC()
 void ANPC::BeginPlay()
 {
 	Super::BeginPlay();
-	
 }
 
 // Called every frame
@@ -54,6 +53,7 @@ void ANPC::Interact_Implementation(AActor* Interactor)
 			if(Row->Name == NPCName && Row->Index == DialogueIndex)
 			{
 				DialogueList = Row->Dialogue;
+				DialogueEffects = Row->TextEffectSet;
 				APaperPlayer* Player = Cast<APaperPlayer>(Interactor);
 				Player->DialogueWidget->CurrentNPC = this;
 				Player->PaperPlayerWidget->HideInteract();

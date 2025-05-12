@@ -5,10 +5,22 @@
 #include "CoreMinimal.h"
 #include "PaperFlipbookComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Engine/Font.h"
 #include "GameFramework/Actor.h"
+#include "Quackpocalypse/Widgets/TextEffectsEnum.h"
 #include "Quackpocalypse/Interfaces/Interactable.h"
 #include "NPC.generated.h"
 
+
+USTRUCT(BlueprintType)
+struct FTextEffectStruct
+{
+	GENERATED_BODY()
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TArray<TextEffects> TextEffects;
+	
+};
 
 USTRUCT(BlueprintType)
 struct FDialogueRow : public FTableRowBase
@@ -21,9 +33,10 @@ struct FDialogueRow : public FTableRowBase
 	int Index;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TArray<FString> Dialogue;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TArray<FTextEffectStruct> TextEffectSet;
 	
 };
-
 
 
 UCLASS()
@@ -61,8 +74,12 @@ public:
 	UDataTable* NPCDialogueTable;
 	UPROPERTY(EditAnywhere)
 	FString NPCName;
+
+	UPROPERTY(EditAnywhere)
+	UFont* CharacterFont;
 	
 	TArray<FString> DialogueList;
+	TArray<FTextEffectStruct> DialogueEffects;
 	int DialogueIndex = 0;
 
 	int InstanceIndex = 0;

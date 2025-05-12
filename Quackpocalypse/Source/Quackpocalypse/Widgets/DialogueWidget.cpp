@@ -9,8 +9,11 @@ void UDialogueWidget::UpdateText(FString Dialogue)
 	FText TempText = FText::FromString(CurrentNPC->DisplayName + ":");
 	NameText->SetText(TempText);
 	CurrentDialogue = Dialogue;
+	FSlateFontInfo Font = DialogueText->GetFont();
+	Font.FontObject = Cast<const UObject>(CurrentNPC->CharacterFont);
+	DialogueText->SetFont(Font);
 	NextChar();
-	//GetWorld()->GetTimerManager().SetTimer(HideTextTimer, 5, false);
+	SetTextStyle(CurrentNPC->DialogueEffects[CurrentNPC->InstanceIndex].TextEffects);
 }
 
 void UDialogueWidget::HideText()
@@ -42,7 +45,7 @@ void UDialogueWidget::NextState()
 		CurrentNPC->InstanceIndex += 1;
 		CurrentNPC->NextLineIndex();
 		CurrentNPC->bTalking = true;
-		if(CurrentNPC->InstanceIndex > CurrentNPC->DialogueList.Num() - 1)
+		if(CurrentNPC->InstanceIndex > CurrentNPC->DialogueList.Num() - 1) //If dialogue has finished
 		{
 			HideText();
 			CurrentNPC->EndDialogue();
@@ -52,7 +55,8 @@ void UDialogueWidget::NextState()
 		}
 		else
 		{
-			CurrentDialogue = CurrentNPC->DialogueList[CurrentNPC->InstanceIndex];
+			SetTextStyle(CurrentNPC->DialogueEffects[CurrentNPC->InstanceIndex].TextEffects);
+			CurrentDialogue = CurrentNPC->DialogueList[CurrentNPC->InstanceIndex]; //If line has finished and theres still more dialogue to go
 			CharIndex = 0;
 			bLineFinished = false;
 			NextChar();
@@ -60,8 +64,34 @@ void UDialogueWidget::NextState()
 	}
 	else
 	{
-		GetWorld()->GetTimerManager().ClearTimer(NextTextIndexTimer);
+		GetWorld()->GetTimerManager().ClearTimer(NextTextIndexTimer); //If line hasnt finished it instantly finishes it
 		DialogueText->SetText(FText::FromString(CurrentDialogue));
 		bLineFinished = true;
 	}
+}
+
+void UDialogueWidget::SetTextStyle(TArray<TextEffects> Effects)
+{
+	FSlateFontInfo FontInfo = DialogueText->GetFont();
+	StopShake();
+	for(TextEffects Effect : Effects)
+	{
+		switch(Effect)
+		{
+		case TextEffects::SHAKE:
+			PlayShake();
+			break;
+		case TextEffects::NORMAL:
+			FontInfo.Size = TextSize;
+			break;
+		case TextEffects::BIG:
+			FontInfo.Size = BigTextSize;
+			break;
+		case TextEffects::SMALL:
+			FontInfo.Size = SmallTextSize;
+			break;
+		default: break;
+		}
+	}
+	DialogueText->SetFont(FontInfo);
 }

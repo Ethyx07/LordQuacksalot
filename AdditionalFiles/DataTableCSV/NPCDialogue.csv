@@ -1,0 +1,4 @@
+---,Name,Index,Dialogue,TextEffectSet
+QuacksalotIntro,"QuacksalotIntro","0","(""Ah my favourite servant. Have you brought my soup?"",""I NEED MY SOUP!"",""Yes. Good Good. Time to drink"",""HAHHAHAHAHAHAHAH YOU FOOOOOOLLLL"",""NOW I HAVE THE POWER TO DESTROY THE WORLD AND NOONE CAN STOP ME"",""Adios Sucker"",""hehehe im so cool now"")","((TextEffects=(NORMAL)),(TextEffects=(BIG,SHAKE)),(TextEffects=(NORMAL)),(TextEffects=(BIG,SHAKE)),(TextEffects=(BIG)),(TextEffects=(NORMAL)),(TextEffects=(SMALL)))"
+Bob,"Bob","0","(""Bob"")","((TextEffects=(NORMAL)))"
+Bob_01,"Bob","1","(""BobBobBobBobBobBobBobBob"",""BobBobBobBobBobBobBobBobBobBobBobBobBobBob"")","((TextEffects=(BIG)),(TextEffects=(BIG,SHAKE)))"
