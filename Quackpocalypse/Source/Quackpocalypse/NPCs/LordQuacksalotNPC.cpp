@@ -3,6 +3,9 @@
 
 #include "LordQuacksalotNPC.h"
 
+#include "Kismet/GameplayStatics.h"
+#include "Quackpocalypse/Interactables/Portal.h"
+
 /*
 void ALordQuacksalotNPC::Interact_Implementation(AActor* Interactor)
 {
@@ -50,5 +53,11 @@ void ALordQuacksalotNPC::Transformation()
 
 void ALordQuacksalotNPC::Despawn()
 {
+	TArray<AActor*> Portals;
+	UGameplayStatics::GetAllActorsOfClass(GetWorld(), APortal::StaticClass(), Portals);
+	for(AActor* Portal : Portals)
+	{
+		Portal->SetActorLocation(Portal->GetActorLocation() + FVector(0,0, 260));
+	}
 	Destroy();
 }
