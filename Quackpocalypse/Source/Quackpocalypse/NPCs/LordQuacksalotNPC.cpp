@@ -40,6 +40,7 @@ void ALordQuacksalotNPC::NextLineIndex()
 void ALordQuacksalotNPC::EndDialogue()
 {
 	Super::EndDialogue();
+	SetActorEnableCollision(false);
 	CharacterFlipbook->SetFlipbook(FlipbookList["Vaporise"]);
 	GetWorld()->GetTimerManager().SetTimer(TransformTimer, this, &ALordQuacksalotNPC::Despawn, CharacterFlipbook->GetFlipbookLength() - 0.1, false);
 }
@@ -57,7 +58,7 @@ void ALordQuacksalotNPC::Despawn()
 	UGameplayStatics::GetAllActorsOfClass(GetWorld(), APortal::StaticClass(), Portals);
 	for(AActor* Portal : Portals)
 	{
-		Portal->SetActorLocation(Portal->GetActorLocation() + FVector(0,0, 260));
+		Cast<APortal>(Portal)->BecomeVisible();
 	}
 	Destroy();
 }

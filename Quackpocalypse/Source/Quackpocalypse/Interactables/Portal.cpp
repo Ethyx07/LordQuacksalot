@@ -20,6 +20,8 @@ APortal::APortal()
 void APortal::BeginPlay()
 {
 	Super::BeginPlay();
+	SetActorEnableCollision(false);
+	SetActorHiddenInGame(true);
 	
 }
 
@@ -38,5 +40,6 @@ void APortal::Interact_Implementation(AActor* Interactor)
 }
 
 void APortal::BecomeVisible(){
-    
+    SetActorEnableCollision(true);
+	SetActorHiddenInGame(false);
 }
