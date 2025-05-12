@@ -34,6 +34,7 @@ public:
 	virtual void Tick(float DeltaTime) override;
 	virtual void Interact_Implementation(AActor* Interactor) override;
 
-	
+	//Not in UML
+	void BecomeVisible();
 
 };

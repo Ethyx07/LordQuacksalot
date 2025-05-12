@@ -37,3 +37,6 @@ void APortal::Interact_Implementation(AActor* Interactor)
 	WorldInstance->SetCurrentWorldLogic(LevelKey, bReturningToLobby); 
 }
 
+void APortal::BecomeVisible(){
+    
+}
