@@ -43,10 +43,11 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 	virtual void Interact_Implementation(AActor* Interactor) override;
+	virtual void NextLineIndex();
 
 	void ShowSpeechBubble();
 	void HideSpeechBubble();
-	void EndDialogue();
+	virtual void EndDialogue();
 	void SelectDialogue();
 	
 	UPROPERTY(EditAnywhere, Category = "Flipbooks")
@@ -69,6 +70,9 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	FString DisplayName;
+
+	UPROPERTY(EditAnywhere)
+	TMap<FString, UPaperFlipbook*> FlipbookList;
 	
 	FTimerHandle NPCDialogueTimer;
 

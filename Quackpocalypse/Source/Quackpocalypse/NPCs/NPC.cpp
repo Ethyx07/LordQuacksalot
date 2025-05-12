@@ -42,6 +42,7 @@ void ANPC::Tick(float DeltaTime)
 void ANPC::Interact_Implementation(AActor* Interactor)
 {
 	SelectDialogue();
+	NextLineIndex();
 	bTalking = true;
 	PlayerActor = Interactor;
 	if(NPCDialogueTable)
@@ -65,6 +66,11 @@ void ANPC::Interact_Implementation(AActor* Interactor)
 	}
 }
 
+void ANPC::NextLineIndex()
+{
+	CharacterFlipbook->SetFlipbook(FlipbookList["Talk"]);
+}
+
 void ANPC::ShowSpeechBubble()
 {
 	if(!bTalking) //Only stops showing when bTalking is false
@@ -83,6 +89,7 @@ void ANPC::HideSpeechBubble() //This being set at the same time means it stays s
 
 void ANPC::EndDialogue()
 {
+	CharacterFlipbook->SetFlipbook(FlipbookList["Idle"]);
 	DialogueIndex += 1;
 	InstanceIndex = 0;
 	bTalking = false;

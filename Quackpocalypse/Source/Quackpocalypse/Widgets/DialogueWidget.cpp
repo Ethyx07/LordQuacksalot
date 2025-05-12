@@ -40,6 +40,7 @@ void UDialogueWidget::NextState()
 	if(bLineFinished)
 	{
 		CurrentNPC->InstanceIndex += 1;
+		CurrentNPC->NextLineIndex();
 		CurrentNPC->bTalking = true;
 		if(CurrentNPC->InstanceIndex > CurrentNPC->DialogueList.Num() - 1)
 		{
