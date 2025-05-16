@@ -93,7 +93,17 @@ void APaperPlayer::BeginPlay()
 				PaperPlayerWidget->AddToViewport();
 				CheckInteractOverlap();
 			}
+			if(PauseMenuClass)
+			{
+				PauseMenuWidget = CreateWidget<UPauseMenuWidget>(MainPlayerController, PauseMenuClass);
+				if(PauseMenuWidget)
+				{
+					PauseMenuWidget->AddToViewport();
+					SetPauseMenu();
+				}
+			}
 		}
+		SetPauseMenu();
 		UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(MainPlayerController->GetLocalPlayer());
 		if(Subsystem && InputMap)
 		{
@@ -101,6 +111,11 @@ void APaperPlayer::BeginPlay()
 		}
 	}
 	
+}
+
+void APaperPlayer::SetPauseMenu()
+{
+	PauseMenuWidget->SetControlsDisplay("Paper");
 }
 
 void APaperPlayer::MoveDepth(const FInputActionValue& Value)

@@ -167,4 +167,9 @@ void AStealthPlayer::Tick(float DeltaSeconds)
 	
 }
 
+void AStealthPlayer::SetPauseMenu()
+{
+	PauseMenuWidget->SetControlsDisplay("Stealth");
+}
+
 

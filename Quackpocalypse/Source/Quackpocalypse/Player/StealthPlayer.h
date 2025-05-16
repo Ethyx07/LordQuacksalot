@@ -66,4 +66,6 @@ public:
 	FTimerHandle ProtectionTimer;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	virtual void Tick(float DeltaSeconds) override;
+
+	void SetPauseMenu() override;
 };

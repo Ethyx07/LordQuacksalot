@@ -288,3 +288,8 @@ void AWesternPlayer::CheckInteractOverlap()
 	}
 	GetWorld()->GetTimerManager().SetTimer(InteractTimer, this, &AWesternPlayer::CheckInteractOverlap, 0.2, false);
 }
+
+void AWesternPlayer::SetPauseMenu()
+{
+		PauseMenuWidget->SetControlsDisplay("West");
+}

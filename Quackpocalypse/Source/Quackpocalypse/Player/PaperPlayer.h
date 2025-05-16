@@ -14,6 +14,7 @@
 #include "FMODBlueprintStatics.h"
 #include "Components/BoxComponent.h"
 #include "Quackpocalypse/Widgets/PaperPlayerWidget.h"
+#include "Quackpocalypse/Widgets/PauseMenuWidget.h"
 #include "PaperPlayer.generated.h"
 
 UENUM(BlueprintType)
@@ -169,6 +170,13 @@ public:
 	
 	UFUNCTION(BlueprintImplementableEvent)
 	void PlayAudio(UFMODEvent* Event);
+
+	virtual void SetPauseMenu();
+
+	UPROPERTY(EditAnywhere, Category = "UI")
+	TSubclassOf<UPauseMenuWidget> PauseMenuClass;
+
+	UPauseMenuWidget* PauseMenuWidget;
 
 	UPROPERTY(EditAnywhere, Category = "SFX")
 	UFMODEvent* JumpAudio;

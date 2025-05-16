@@ -87,6 +87,7 @@ public:
 	UInputAction* ReloadAction;
 
 	void CheckInteractOverlap() override;
+	void SetPauseMenu() override;
 
 	UPROPERTY(EditAnywhere, Category = "SFX")
 	UFMODEvent* ReloadAudio;
