@@ -103,7 +103,6 @@ void APaperPlayer::BeginPlay()
 				}
 			}
 		}
-		SetPauseMenu();
 		UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(MainPlayerController->GetLocalPlayer());
 		if(Subsystem && InputMap)
 		{
@@ -117,6 +116,8 @@ void APaperPlayer::SetPauseMenu()
 {
 	PauseMenuWidget->SetControlsDisplay("Paper");
 }
+
+
 
 void APaperPlayer::MoveDepth(const FInputActionValue& Value)
 {
@@ -350,6 +351,23 @@ void APaperPlayer::Tick(float DeltaTime)
 
 }
 
+void APaperPlayer::PauseGame()
+{
+	if(PauseMenuWidget && !PauseMenuWidget->bInPauseMenu)
+	{
+		PauseMenuWidget->DisplayMenu();
+		MainPlayerController->CurrentMouseCursor = EMouseCursor::Default;
+	}
+}
+
+void APaperPlayer::DisplayControls()
+{
+	if(PauseMenuWidget && !PauseMenuWidget->bInPauseMenu)
+	{
+		PauseMenuWidget->DisplayControls();
+	}
+}
+
 // Called to bind functionality to input
 void APaperPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
@@ -381,6 +399,14 @@ void APaperPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	if(DashInteraction)
 	{
 		EnhancedInputComponent->BindAction(DashInteraction, ETriggerEvent::Started, this, &APaperPlayer::Dashing);
+	}
+	if(PauseAction)
+	{
+		EnhancedInputComponent->BindAction(PauseAction, ETriggerEvent::Completed, this, &APaperPlayer::PauseGame);
+	}
+	if(ControlsAction)
+	{
+		EnhancedInputComponent->BindAction(ControlsAction, ETriggerEvent::Completed, this, &APaperPlayer::DisplayControls);
 	}
 
 

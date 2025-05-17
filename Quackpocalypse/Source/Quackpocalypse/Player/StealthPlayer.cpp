@@ -23,6 +23,7 @@ void AStealthPlayer::BeginPlay()
 		}
 		
 	}
+	SetPauseMenu();
 	MovementSpeed =  GetCharacterMovement()->MaxWalkSpeed;
 }
 
@@ -169,7 +170,16 @@ void AStealthPlayer::Tick(float DeltaSeconds)
 
 void AStealthPlayer::SetPauseMenu()
 {
-	PauseMenuWidget->SetControlsDisplay("Stealth");
+	if(PauseMenuWidget)
+	{
+		PauseMenuWidget->SetControlsDisplay("Stealth");
+	}
+	else
+	{
+		PauseMenuWidget = CreateWidget<UPauseMenuWidget>(MainPlayerController, PauseMenuClass);
+		PauseMenuWidget->AddToViewport();
+		SetPauseMenu();
+	}
 }
 
 

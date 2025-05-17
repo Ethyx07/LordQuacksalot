@@ -8,21 +8,46 @@
 void UPauseMenuWidget::DisplayMenu()
 {
 	UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 0);
+	GetWorld()->GetFirstPlayerController()->bShowMouseCursor = true;
+	SetMouseInput();
+	MenuBox->SetRenderOpacity(1);
+	ControlsMenu->SetVisibility(ESlateVisibility::HitTestInvisible);
+	PauseMenu->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+	PauseMenu->SetRenderOpacity(1);
+	bInPauseMenu = true;
 }
 
 void UPauseMenuWidget::HideMenu()
 {
 	UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 1);
+	MenuBox->SetRenderOpacity(0);
+	PauseMenu->SetRenderOpacity(0);
+	PauseMenu->SetVisibility(ESlateVisibility::HitTestInvisible);
+	bInPauseMenu = false;
+	GetWorld()->GetFirstPlayerController()->bShowMouseCursor = false;
 }
 
 void UPauseMenuWidget::DisplayControls()
 {
 	UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 0);
+	SetMouseInput();
+	MenuBox->SetRenderOpacity(1);
+	PauseMenu->SetRenderOpacity(0);
+	PauseMenu->SetVisibility(ESlateVisibility::HitTestInvisible);
+	ControlsMenu->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+	ControlsMenu->SetRenderOpacity(1);
+	GetWorld()->GetFirstPlayerController()->bShowMouseCursor = true;
+	bInPauseMenu = true;
 }
 
 void UPauseMenuWidget::HideControls()
 {
-	UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 1);
+	//UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 1);
+	ControlsMenu->SetRenderOpacity(0);
+	ControlsMenu->SetVisibility(ESlateVisibility::HitTestInvisible);
+	PauseMenu->SetRenderOpacity(1);
+	PauseMenu->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+	bInPauseMenu = false;
 }
 
 void UPauseMenuWidget::SetControlsDisplay(FString ControlID)

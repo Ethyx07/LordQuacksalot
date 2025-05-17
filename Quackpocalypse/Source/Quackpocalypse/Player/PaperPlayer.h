@@ -189,6 +189,15 @@ public:
 	UPROPERTY(EditAnywhere, Category = "SFX")
 	UFMODEvent* DashAudio;
 
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UInputAction* PauseAction;
+
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UInputAction* ControlsAction;
+
+	void PauseGame();
+	void DisplayControls();
+
 	bool bPlayerLanded = false;
 	bool bInDialogue = false;
     

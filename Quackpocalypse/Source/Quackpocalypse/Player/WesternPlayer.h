@@ -96,6 +96,8 @@ public:
 	void MoveDepth(const FInputActionValue& Value) override;
 	void MoveVert(const FInputActionValue& Value) override;
 
+	bool bCrosshairReturned = false;
+
 	bool bInFinalArea = false;
 	
 };

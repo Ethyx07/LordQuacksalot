@@ -44,11 +44,20 @@ void AWesternPlayer::BeginPlay()
 		PlayerDataWidget->AddToViewport();
 		PlayerDataWidget->SetHealth(PlayerHealth);
 	}
+	SetPauseMenu();
 	CheckInteractOverlap();
 }
 
 void AWesternPlayer::Tick(float DeltaSeconds)
 {
+	if(PauseMenuWidget)
+	{
+		if(!bCrosshairReturned && !PauseMenuWidget->bInPauseMenu)
+		{
+			bCrosshairReturned = true;
+			MainPlayerController->CurrentMouseCursor = EMouseCursor::None;
+		}
+	}
 	if(GetVelocity().X == 0 && GetVelocity().Y == 0 && CurrentMovementState != CharacterMovementState::Jump)
 	{
 		if(IdleFlipbook)
@@ -291,5 +300,15 @@ void AWesternPlayer::CheckInteractOverlap()
 
 void AWesternPlayer::SetPauseMenu()
 {
+	if(PauseMenuWidget)
+	{
 		PauseMenuWidget->SetControlsDisplay("West");
+	}
+	else
+	{
+		PauseMenuWidget = CreateWidget<UPauseMenuWidget>(MainPlayerController, PauseMenuClass);
+		PauseMenuWidget->AddToViewport();
+		SetPauseMenu();
+	}
+		
 }

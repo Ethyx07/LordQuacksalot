@@ -5,6 +5,8 @@
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
 #include "Components/CanvasPanel.h"
+#include "Components/HorizontalBox.h"
+#include "Components/Overlay.h"
 #include "Components/TextBlock.h"
 #include "PauseMenuWidget.generated.h"
 
@@ -35,15 +37,35 @@ class QUACKPOCALYPSE_API UPauseMenuWidget : public UUserWidget
 	UPROPERTY(EditAnywhere, meta = (BindWidget))
 	UCanvasPanel* CanvasPanel;
 
+	UPROPERTY(EditAnywhere, meta = (BindWidget))
+	UHorizontalBox* ControlsMenu;
+
+	UPROPERTY(EditAnywhere, meta = (BindWidget))
+	UHorizontalBox* PauseMenu;
+
+	UPROPERTY(EditAnywhere, meta = (BindWidget))
+	UHorizontalBox* MenuBox;
+
+	UPROPERTY(EditAnywhere, meta = (BindWidget))
+	UOverlay* ControlIcon;
+	
+
 	UPROPERTY(EditAnywhere)
 	UDataTable* ControlsDT;
 public:
 	
 	void DisplayMenu();
+
+	UFUNCTION(BlueprintCallable)
 	void HideMenu();
+	UFUNCTION(BlueprintCallable)
 	void DisplayControls();
+	UFUNCTION(BlueprintCallable)
 	void HideControls();
 
+	UFUNCTION(BlueprintImplementableEvent)
+	void SetMouseInput();
 	void SetControlsDisplay(FString ControlID);
-	
+
+	bool bInPauseMenu = false;
 };
