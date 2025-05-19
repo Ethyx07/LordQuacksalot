@@ -126,6 +126,7 @@ public:
 
 	UFUNCTION(BlueprintCallable)
 	ACameraActor* GetCamera();
-
 	AWestLogicManager();
+
+	bool bBestieKilled = false;
 };

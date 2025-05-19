@@ -9,7 +9,6 @@
 void ALobbyLogicManager::OnLevelStart()
 {
 	Super::OnLevelStart();
-	
 }
 
 void ALobbyLogicManager::CheckWinCondition()

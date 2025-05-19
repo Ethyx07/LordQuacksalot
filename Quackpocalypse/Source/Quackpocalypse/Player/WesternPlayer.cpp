@@ -38,14 +38,19 @@ void AWesternPlayer::BeginPlay()
 		
 	}
 	if(PlayerDataClass)
-		PlayerDataWidget = CreateWidget<UPlayerDataWidget>(MainPlayerController, PlayerDataClass);
-	if(PlayerDataWidget)
 	{
-		PlayerDataWidget->AddToViewport();
-		PlayerDataWidget->SetHealth(PlayerHealth);
+		PlayerDataWidget = CreateWidget<UPlayerDataWidget>(MainPlayerController, PlayerDataClass);
+		if(PlayerDataWidget)
+		{
+			PlayerDataWidget->AddToViewport();
+			PlayerDataWidget->SetHealth(PlayerHealth);
+			PaperPlayerWidget->RemoveFromViewport();
+			PaperPlayerWidget = PlayerDataWidget;
+		}
 	}
+	
+
 	SetPauseMenu();
-	CheckInteractOverlap();
 }
 
 void AWesternPlayer::Tick(float DeltaSeconds)
@@ -284,17 +289,32 @@ void AWesternPlayer::FinishReload()
 
 void AWesternPlayer::CheckInteractOverlap()
 {
-	TArray<AActor*> OverlappingActors;
-	InteractBox->GetOverlappingActors(OverlappingActors);
-	for(AActor* HitActor : OverlappingActors)
+	if(PlayerDataClass)
 	{
-		if(HitActor->Implements<UInteractable>())
+		if(PlayerDataWidget)
 		{
-			PlayerDataWidget->DisplayInteract();
-			break;
+			TArray<AActor*> OverlappingActors;
+			InteractBox->GetOverlappingActors(OverlappingActors);
+			for(AActor* HitActor : OverlappingActors)
+			{
+				if(HitActor->Implements<UInteractable>())
+				{
+					if(!bInDialogue)
+					{
+						PaperPlayerWidget->DisplayInteract();
+					}
+					ANPC* NpcActor = Cast<ANPC>(HitActor);
+					if(NpcActor)
+					{
+						NpcActor->ShowSpeechBubble();
+					}
+					break;
+				}
+				PlayerDataWidget->HideInteract();
+			}
 		}
-		PlayerDataWidget->HideInteract();
 	}
+	
 	GetWorld()->GetTimerManager().SetTimer(InteractTimer, this, &AWesternPlayer::CheckInteractOverlap, 0.2, false);
 }
 
@@ -312,3 +332,5 @@ void AWesternPlayer::SetPauseMenu()
 	}
 		
 }
+
+

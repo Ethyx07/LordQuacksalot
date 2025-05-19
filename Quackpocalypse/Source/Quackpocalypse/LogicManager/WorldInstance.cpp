@@ -20,7 +20,6 @@ void UWorldInstance::SetCurrentWorldLogic(FString LevelKey, bool bReturningToLob
 		APaperPlayer* Player = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
 		if(Player)
 		{
-			Player->ClearViewport();
 			Player->bFollowCamera = false;
 		}
 	}

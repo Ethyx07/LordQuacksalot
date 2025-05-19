@@ -71,6 +71,9 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	UFMODEvent* QuackEvent;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool bClearFootsteps = false;
 	
 	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable)
 	void PlayAudio(UFMODEvent* Event);

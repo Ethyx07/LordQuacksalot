@@ -21,7 +21,6 @@ void AWestLogicManager::OnLevelStart() //Gets the current player and removes the
 {
 	
 	Super::OnLevelStart();
-	
 	UE_LOG(LogTemp, Warning, TEXT("Cowboy moments"))
 	APaperPlayer* TempPlayer = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
 	TempPlayer->bFollowCamera = false;
@@ -53,7 +52,7 @@ void AWestLogicManager::OnLevelStart() //Gets the current player and removes the
 		CurrentExitBox->OnActorBeginOverlap.AddDynamic(this, &AWestLogicManager::OnExitBoxEntered);
 	}
 	bInitialEncounter = true;
-	StartAreaSpawning();
+	//StartAreaSpawning();
 }
 
 void AWestLogicManager::CheckWinCondition()
@@ -62,7 +61,7 @@ void AWestLogicManager::CheckWinCondition()
 	if(bInitialEncounter){
 		bInitialEncounter = false;
 		LevelPlayer->CurrentKills = 0;
-		bEnemyCanSpawn = true;
+		bBestieKilled = true;
 	}
 	if(LevelPlayer->CurrentKills >= CurrentGoal)
 	{
@@ -94,6 +93,8 @@ void AWestLogicManager::OnLevelEnd() //On completing the level all enemies and p
 	UGameplayStatics::GetAllActorsOfClass(GetWorld(), ABulletProjectile::StaticClass(), Projectiles);
 	for(AActor* Enemy : Enemies)
 	{
+		Cast<ACowboyDuck>(Enemy)->bClearFootsteps = true;
+		Cast<ACowboyDuck>(Enemy)->StopAudio();
 		Enemy->Destroy();
 	}
 	for(AActor* Proj : Projectiles)

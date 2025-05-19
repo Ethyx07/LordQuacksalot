@@ -57,6 +57,7 @@ void APaperPlayer::BeginPlay()
 			AttachmentList[LevelKey]->SetVisibility(bIsComplete);
 		}
 	}*/
+	ClearViewport();
 	TArray<AActor*> CameraActor;
 	UGameplayStatics::GetAllActorsOfClassWithTag(GetWorld(), ACameraActor::StaticClass(), "FollowCamera", CameraActor);
 	if(CameraActor.Num() > 0)

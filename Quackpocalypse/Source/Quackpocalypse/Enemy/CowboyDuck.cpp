@@ -86,6 +86,7 @@ void ACowboyDuck::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor
 		}
 		EnemyFlipbook->SetFlipbook(DieFlipbook);
 		Cast<ACowboyDuckController>(GetController())->Dying();
+		bClearFootsteps = true;
 		StopAudio();
 		GetWorld()->GetTimerManager().SetTimer(ActionTimer, this, &ACowboyDuck::EnemyDespawn, EnemyFlipbook->GetFlipbookLength() - 0.15, false);
 	}
