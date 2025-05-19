@@ -13,6 +13,7 @@ void ASheriffNPC::EndDialogue()
 	Super::EndDialogue();
 	WestLogicManager->StartAreaSpawning();
 	bMoveToLocation = true;
+	CharacterFlipbook->SetFlipbook(FlipbookList["Fly"]);
 	if(bEndCry)
 	{
 		WestLogicManager->bEnemyCanSpawn = true;

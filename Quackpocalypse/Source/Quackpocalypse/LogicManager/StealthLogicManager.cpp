@@ -2,7 +2,7 @@
 
 
 #include "StealthLogicManager.h"
-
+#include "GameFramework/CharacterMovementComponent.h"
 #include "Camera/CameraActor.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -31,3 +31,26 @@ void AStealthLogicManager::OnLevelEnd()
 {
 	Super::OnLevelEnd();
 }
+
+void AStealthLogicManager::BeginCinematic()
+{
+	LevelPlayer->GetCharacterMovement()->DisableMovement();
+	PlayerController->SetViewTargetWithBlend(CinematicCamera, 0.5);
+	GetWorld()->GetTimerManager().SetTimer(LightsTimer, this, &AStealthLogicManager::DropBag, 1, false);
+	LevelPlayer->PlayerPossessionState = PossessionState::Protected;
+	GetWorld()->GetTimerManager().SetTimer(CinematicTimer, this, &AStealthLogicManager::EndCinematic, 3, false);
+}
+
+void AStealthLogicManager::DropBag()
+{
+	Sandbags[CinematicIndex]->Drop();
+}
+
+void AStealthLogicManager::EndCinematic()
+{
+	PlayerController->SetViewTargetWithBlend(LevelPlayer->FollowCamera, 0.5);
+	LevelPlayer->GetCharacterMovement()->MovementMode = MOVE_Walking;
+	CinematicIndex += 1;
+}
+
+

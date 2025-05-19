@@ -4,6 +4,8 @@
 
 #include "CoreMinimal.h"
 #include "WorldLogicManager.h"
+#include "Engine/SpotLight.h"
+#include "Quackpocalypse/Interactables/SandbagActor.h"
 #include "Quackpocalypse/Player/StealthPlayer.h"
 #include "StealthLogicManager.generated.h"
 
@@ -19,10 +21,28 @@ public:
 	virtual void CheckWinCondition() override;
 	virtual void OnLevelEnd() override;
 
+	void BeginCinematic();
+	void DropBag();
+	void EndCinematic();
+	
+
+	int CinematicIndex = 0;
+
+	FTimerHandle CinematicTimer;
+	FTimerHandle LightsTimer;
 
 	AStealthPlayer* LevelPlayer;
 	APlayerController* PlayerController;
 
 	UPROPERTY(EditAnywhere)
 	ACameraActor* MainCamera;
+
+	UPROPERTY(EditAnywhere)
+	ACameraActor* CinematicCamera;
+
+	UPROPERTY(EditAnywhere)
+	TArray<ASpotLight*> Spotlights;
+
+	UPROPERTY(EditAnywhere)
+	TArray<ASandbagActor*> Sandbags;
 };
