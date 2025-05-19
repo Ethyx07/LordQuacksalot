@@ -84,6 +84,7 @@ public:
 
 	int InstanceIndex = 0;
 	bool bTalking = false;
+	bool bWaiting = false;
 
 	UPROPERTY(EditAnywhere)
 	FString DisplayName;

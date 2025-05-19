@@ -19,6 +19,7 @@ class QUACKPOCALYPSE_API ALordQuacksalotNPC : public ANPC
 	void EndDialogue() override;
 	
 	void Transformation();
+	void TransformComplete();
 
 	void Despawn();
 

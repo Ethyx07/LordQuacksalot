@@ -40,27 +40,33 @@ void UDialogueWidget::NextChar()
 
 void UDialogueWidget::NextState()
 {
+	
 	if(bLineFinished)
 	{
-		CurrentNPC->InstanceIndex += 1;
-		CurrentNPC->NextLineIndex();
-		CurrentNPC->bTalking = true;
-		if(CurrentNPC->InstanceIndex > CurrentNPC->DialogueList.Num() - 1) //If dialogue has finished
+		
+		if(!CurrentNPC->bWaiting)
 		{
-			HideText();
-			CurrentNPC->EndDialogue();
-			bLineFinished = false;
-			CharIndex = 0;
+			CurrentNPC->InstanceIndex += 1;
+			CurrentNPC->NextLineIndex();
+			CurrentNPC->bTalking = true;
+			if(CurrentNPC->InstanceIndex > CurrentNPC->DialogueList.Num() - 1) //If dialogue has finished
+				{
+				HideText();
+				CurrentNPC->EndDialogue();
+				bLineFinished = false;
+				CharIndex = 0;
 			
+				}
+			else
+			{
+				SetTextStyle(CurrentNPC->DialogueEffects[CurrentNPC->InstanceIndex].TextEffects);
+				CurrentDialogue = CurrentNPC->DialogueList[CurrentNPC->InstanceIndex]; //If line has finished and theres still more dialogue to go
+				CharIndex = 0;
+				bLineFinished = false;
+				NextChar();
+			}
 		}
-		else
-		{
-			SetTextStyle(CurrentNPC->DialogueEffects[CurrentNPC->InstanceIndex].TextEffects);
-			CurrentDialogue = CurrentNPC->DialogueList[CurrentNPC->InstanceIndex]; //If line has finished and theres still more dialogue to go
-			CharIndex = 0;
-			bLineFinished = false;
-			NextChar();
-		}
+		
 	}
 	else
 	{

@@ -17,7 +17,6 @@ void ALordQuacksalotNPC::NextLineIndex()
 {
 	if(bTransformed)
 	{
-		CharacterFlipbook->SetFlipbook(FlipbookList["TransformIdle"]);
 		return;
 	}
 	switch(InstanceIndex)
@@ -30,6 +29,7 @@ void ALordQuacksalotNPC::NextLineIndex()
 		break;
 	case 2:
 		CharacterFlipbook->SetFlipbook(FlipbookList["DrinkSoup"]);
+		bWaiting = true;
 		GetWorld()->GetTimerManager().SetTimer(TransformTimer, this, &ALordQuacksalotNPC::Transformation, CharacterFlipbook->GetFlipbookLength() - 0.1, false);
 		break;
 	default:
@@ -48,8 +48,14 @@ void ALordQuacksalotNPC::EndDialogue()
 void ALordQuacksalotNPC::Transformation()
 {
 	CharacterFlipbook->SetFlipbook(FlipbookList["Transform"]);
+	GetWorld()->GetTimerManager().SetTimer(TransformTimer, this, &ALordQuacksalotNPC::TransformComplete, CharacterFlipbook->GetFlipbookLength() - 0.1, false);
+}
+
+void ALordQuacksalotNPC::TransformComplete()
+{
+	CharacterFlipbook->SetFlipbook(FlipbookList["TransformIdle"]);
 	bTransformed = true;
-	GetWorld()->GetTimerManager().SetTimer(TransformTimer, this, &ALordQuacksalotNPC::NextLineIndex, CharacterFlipbook->GetFlipbookLength() - 0.1, false);
+	bWaiting = false;
 }
 
 void ALordQuacksalotNPC::Despawn()

@@ -40,30 +40,34 @@ void ANPC::Tick(float DeltaTime)
 
 void ANPC::Interact_Implementation(AActor* Interactor)
 {
-	SelectDialogue();
-	NextLineIndex();
-	bTalking = true;
-	PlayerActor = Interactor;
-	if(NPCDialogueTable)
+	if(!bWaiting)
 	{
-		TArray<FDialogueRow*> Rows;
-		NPCDialogueTable->GetAllRows(TEXT("Gathering Rows"), Rows);
-		for(FDialogueRow* Row : Rows)
+		SelectDialogue();
+		NextLineIndex();
+		bTalking = true;
+		PlayerActor = Interactor;
+		if(NPCDialogueTable)
 		{
-			if(Row->Name == NPCName && Row->Index == DialogueIndex)
+			TArray<FDialogueRow*> Rows;
+			NPCDialogueTable->GetAllRows(TEXT("Gathering Rows"), Rows);
+			for(FDialogueRow* Row : Rows)
 			{
-				DialogueList = Row->Dialogue;
-				DialogueEffects = Row->TextEffectSet;
-				APaperPlayer* Player = Cast<APaperPlayer>(Interactor);
-				Player->DialogueWidget->CurrentNPC = this;
-				Player->PaperPlayerWidget->HideInteract();
-				Player->DialogueWidget->UpdateText(DialogueList[InstanceIndex]);
-				Player->bInDialogue = true;
-				Player->GetCharacterMovement()->DisableMovement();
-				return;
+				if(Row->Name == NPCName && Row->Index == DialogueIndex)
+				{
+					DialogueList = Row->Dialogue;
+					DialogueEffects = Row->TextEffectSet;
+					APaperPlayer* Player = Cast<APaperPlayer>(Interactor);
+					Player->DialogueWidget->CurrentNPC = this;
+					Player->PaperPlayerWidget->HideInteract();
+					Player->DialogueWidget->UpdateText(DialogueList[InstanceIndex]);
+					Player->bInDialogue = true;
+					Player->GetCharacterMovement()->DisableMovement();
+					return;
+				}
 			}
 		}
 	}
+	
 }
 
 void ANPC::NextLineIndex()
