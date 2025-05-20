@@ -41,6 +41,9 @@ public:
 	ACameraActor* CinematicCamera;
 
 	UPROPERTY(EditAnywhere)
+	AStaticMeshActor* PentacleActor;
+
+	UPROPERTY(EditAnywhere)
 	TArray<ASpotLight*> Spotlights;
 
 	UPROPERTY(EditAnywhere)

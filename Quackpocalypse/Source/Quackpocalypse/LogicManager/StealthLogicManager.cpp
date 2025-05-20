@@ -38,12 +38,21 @@ void AStealthLogicManager::BeginCinematic()
 	PlayerController->SetViewTargetWithBlend(CinematicCamera, 0.5);
 	GetWorld()->GetTimerManager().SetTimer(LightsTimer, this, &AStealthLogicManager::DropBag, 1, false);
 	LevelPlayer->PlayerPossessionState = PossessionState::Protected;
-	GetWorld()->GetTimerManager().SetTimer(CinematicTimer, this, &AStealthLogicManager::EndCinematic, 3, false);
+	if(CinematicIndex != 4)
+	{
+		GetWorld()->GetTimerManager().SetTimer(CinematicTimer, this, &AStealthLogicManager::EndCinematic, 3, false);
+	}
+	else
+	{
+	}
+	
+	
 }
 
 void AStealthLogicManager::DropBag()
 {
 	Sandbags[CinematicIndex]->Drop();
+	
 }
 
 void AStealthLogicManager::EndCinematic()
