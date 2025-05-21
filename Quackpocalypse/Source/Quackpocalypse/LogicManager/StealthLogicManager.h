@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "WorldLogicManager.h"
 #include "Engine/SpotLight.h"
+#include "Quackpocalypse/Interactables/Pentacle.h"
 #include "Quackpocalypse/Interactables/SandbagActor.h"
 #include "Quackpocalypse/Player/StealthPlayer.h"
 #include "StealthLogicManager.generated.h"
@@ -24,6 +25,7 @@ public:
 	void BeginCinematic();
 	void DropBag();
 	void EndCinematic();
+	void FinalCinematic();
 	
 
 	int CinematicIndex = 0;
@@ -41,7 +43,7 @@ public:
 	ACameraActor* CinematicCamera;
 
 	UPROPERTY(EditAnywhere)
-	AStaticMeshActor* PentacleActor;
+	APentacle* PentacleActor;
 
 	UPROPERTY(EditAnywhere)
 	TArray<ASpotLight*> Spotlights;

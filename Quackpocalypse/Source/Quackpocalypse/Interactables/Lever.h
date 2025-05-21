@@ -37,4 +37,7 @@ public:
 	bool bActivated = false;
 	bool bAnimationFinished = false;
 
+	UPROPERTY(EditAnywhere)
+	float Speed;
+
 };

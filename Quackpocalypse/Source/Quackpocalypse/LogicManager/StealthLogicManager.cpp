@@ -42,9 +42,7 @@ void AStealthLogicManager::BeginCinematic()
 	{
 		GetWorld()->GetTimerManager().SetTimer(CinematicTimer, this, &AStealthLogicManager::EndCinematic, 3, false);
 	}
-	else
-	{
-	}
+	
 	
 	
 }
@@ -52,6 +50,10 @@ void AStealthLogicManager::BeginCinematic()
 void AStealthLogicManager::DropBag()
 {
 	Sandbags[CinematicIndex]->Drop();
+	if(CinematicIndex == 4)
+	{
+		GetWorld()->GetTimerManager().SetTimer(CinematicTimer, this, &AStealthLogicManager::FinalCinematic, 1.5, false);
+	}
 	
 }
 
@@ -60,6 +62,11 @@ void AStealthLogicManager::EndCinematic()
 	PlayerController->SetViewTargetWithBlend(LevelPlayer->FollowCamera, 0.5);
 	LevelPlayer->GetCharacterMovement()->MovementMode = MOVE_Walking;
 	CinematicIndex += 1;
+}
+
+void AStealthLogicManager::FinalCinematic()
+{
+	PentacleActor->StartAnimation();
 }
 
 

@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "PaperFlipbookComponent.h"
 #include "GameFramework/Actor.h"
 #include "Pentacle.generated.h"
 
@@ -23,4 +24,22 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UPaperFlipbookComponent* Flipbook;
+
+	UPROPERTY(EditAnywhere)
+	UPaperFlipbook* AnimationFlipbook;
+
+	UPROPERTY(EditAnywhere)
+	UPaperFlipbook* FinalFlipbook;
+
+	void StartAnimation();
+	void EndAnimation();
+
+	UPROPERTY(BlueprintReadWrite)
+	bool bGlowing = false;
+
+	FTimerHandle AnimationTimer;
+	
 };

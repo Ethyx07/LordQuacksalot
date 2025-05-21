@@ -1,13 +1,16 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "Interactables/Pentacle.h"
+#include "Pentacle.h"
 
 // Sets default values
 APentacle::APentacle()
 {
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
+
+	Flipbook = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Paper Flipbook"));
+	RootComponent = Flipbook;
 
 }
 
@@ -23,5 +26,17 @@ void APentacle::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
+}
+
+void APentacle::StartAnimation()
+{
+	Flipbook->SetFlipbook(AnimationFlipbook);
+	bGlowing = true;
+	GetWorld()->GetTimerManager().SetTimer(AnimationTimer, this, &APentacle::EndAnimation, Flipbook->GetFlipbookLength() - 0.1, false);
+}
+
+void APentacle::EndAnimation()
+{
+	Flipbook->SetFlipbook(FinalFlipbook);
 }
 

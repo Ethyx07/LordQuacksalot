@@ -28,7 +28,7 @@ void ALever::Tick(float DeltaTime)
 	if(bActivated && !bAnimationFinished)
 	{
 		FRotator Rotation = LeverHandle->GetRelativeRotation();
-		Rotation.Pitch += DeltaTime * 20;
+		Rotation.Pitch += DeltaTime * Speed;
 		if(Rotation.Pitch <= 20){
 			LeverHandle->SetRelativeRotation(Rotation);
 		}
@@ -37,6 +37,10 @@ void ALever::Tick(float DeltaTime)
 			Rotation.Pitch = 20;
 			LeverHandle->SetRelativeRotation(Rotation);
 			bAnimationFinished = true;
+			if(StealthManager)
+			{
+				StealthManager->BeginCinematic();
+			}
 		}
 	}
 
@@ -48,10 +52,7 @@ void ALever::Interact_Implementation(AActor* Interactor)
 	{
 		bActivated = true;
 		UE_LOG(LogTemp,Warning, TEXT ("Interact"))
-		if(StealthManager)
-		{
-			StealthManager->BeginCinematic();
-		}
+		
 	}
 	
 }
