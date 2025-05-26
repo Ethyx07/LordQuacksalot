@@ -7,6 +7,8 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Quackpocalypse/Enemy/GhostEnemy.h"
+#include "Quackpocalypse/LogicManager/StealthLogicManager.h"
+#include "Quackpocalypse/LogicManager/WorldInstance.h"
 
 
 void AStealthPlayer::BeginPlay()
@@ -162,8 +164,16 @@ void AStealthPlayer::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	if(PlayerPossessionState == PossessionState::Possessed)
 	{
-		CurrentPossessionValue += 1 * DeltaSeconds;
+		CurrentPossessionValue += 1 * DeltaSeconds * (PossessionCounter);
 		PossessionWidget->UpdateProgress(CurrentPossessionValue/MaxPossessionValue);
+		UE_LOG(LogTemp, Warning, TEXT("%f"), CurrentPossessionValue)
+	}
+	if(CurrentPossessionValue >= MaxPossessionValue)
+	{
+		UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
+		AStealthLogicManager* StealthLogic = Cast<AStealthLogicManager>(WorldInstance->GetCurrentLogic());
+		StealthLogic->OnLevelEnd();
+		WorldInstance->SetCurrentWorldLogic("Lobby", true);
 	}
 	
 }

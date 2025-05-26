@@ -62,6 +62,7 @@ void AStealthLogicManager::EndCinematic()
 {
 	PlayerController->SetViewTargetWithBlend(LevelPlayer->FollowCamera, 0.5);
 	LevelPlayer->GetCharacterMovement()->MovementMode = MOVE_Walking;
+	LevelPlayer->PlayerPossessionState = PossessionState::Neutral;
 	CinematicIndex += 1;
 }
 
