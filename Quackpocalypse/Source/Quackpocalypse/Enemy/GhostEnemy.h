@@ -42,6 +42,7 @@ public:
 
 	FLinearColor SpriteColour;
 
+	FTimerHandle StunnedTimer;
 	FTimerHandle SightUpdateTimer;
 
 	UPROPERTY(EditAnywhere, Category = "Body")
@@ -50,10 +51,14 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Patrol Path")
 	TArray<FVector> PatrolPath;
 
+	UPROPERTY(EditAnywhere)
+	TMap<FString, UPaperFlipbook*> FlipbookList;
+
 	UPROPERTY(EditAnywhere, Category = "Sight")
 	float SightFOV = 90;
 	
 	void EndPossession();
+	void ResetPossession();
 	void PlayerSight();
 	void FireRays(FVector MoveDirection, float Angle);
 	
