@@ -4,6 +4,7 @@
 #include "PauseMenuWidget.h"
 
 #include "Kismet/GameplayStatics.h"
+#include "Quackpocalypse/Player/PaperPlayer.h"
 
 void UPauseMenuWidget::DisplayMenu()
 {
@@ -37,6 +38,7 @@ void UPauseMenuWidget::DisplayControls()
 	ControlsMenu->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
 	ControlsMenu->SetRenderOpacity(1);
 	GetWorld()->GetFirstPlayerController()->bShowMouseCursor = true;
+	Guidebook->SetBrushFromTexture(OpenBook, true);
 	bInPauseMenu = true;
 }
 
@@ -47,6 +49,7 @@ void UPauseMenuWidget::HideControls()
 	ControlsMenu->SetVisibility(ESlateVisibility::HitTestInvisible);
 	PauseMenu->SetRenderOpacity(1);
 	PauseMenu->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+	Guidebook->SetBrushFromTexture(ClosedBook, true);
 	bInPauseMenu = false;
 }
 
@@ -72,3 +75,5 @@ void UPauseMenuWidget::SetControlsDisplay(FString ControlID)
 	}
 	ControlsText->SetText(FText::FromString(ControlText));
 }
+
+
