@@ -6,6 +6,7 @@
 #include "Blueprint/UserWidget.h"
 #include "Components/CanvasPanel.h"
 #include "Components/HorizontalBox.h"
+#include "Components/Image.h"
 #include "Components/Overlay.h"
 #include "Components/TextBlock.h"
 #include "PauseMenuWidget.generated.h"
@@ -47,11 +48,23 @@ class QUACKPOCALYPSE_API UPauseMenuWidget : public UUserWidget
 	UHorizontalBox* MenuBox;
 
 	UPROPERTY(EditAnywhere, meta = (BindWidget))
+	UImage* Guidebook;
+
+	UPROPERTY(EditAnywhere, meta = (BindWidget))
 	UOverlay* ControlIcon;
 	
-
+	
 	UPROPERTY(EditAnywhere)
 	UDataTable* ControlsDT;
+
+
+	UPROPERTY(EditAnywhere)
+	UTexture2D* OpenBook;
+
+	UPROPERTY(EditAnywhere)
+	UTexture2D* ClosedBook;
+	
+	
 public:
 	
 	void DisplayMenu();
@@ -68,4 +81,5 @@ public:
 	void SetControlsDisplay(FString ControlID);
 
 	bool bInPauseMenu = false;
+
 };
