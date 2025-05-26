@@ -4,7 +4,9 @@
 
 #include "CoreMinimal.h"
 #include "PaperFlipbookComponent.h"
+#include "Trophy.h"
 #include "GameFramework/Actor.h"
+#include "Quackpocalypse/Player/StealthPlayer.h"
 #include "Pentacle.generated.h"
 
 UCLASS()
@@ -34,8 +36,13 @@ public:
 	UPROPERTY(EditAnywhere)
 	UPaperFlipbook* FinalFlipbook;
 
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<ATrophy> TrophyClass;
+
 	void StartAnimation();
 	void EndAnimation();
+
+	AStealthPlayer* Player;
 
 	UPROPERTY(BlueprintReadWrite)
 	bool bGlowing = false;

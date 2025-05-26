@@ -72,7 +72,10 @@ void ANPC::Interact_Implementation(AActor* Interactor)
 
 void ANPC::NextLineIndex()
 {
-	CharacterFlipbook->SetFlipbook(FlipbookList["Talk"]);
+	if(FlipbookList.Contains("Talk"))
+	{
+		CharacterFlipbook->SetFlipbook(FlipbookList["Talk"]);
+	}
 }
 
 void ANPC::ShowSpeechBubble()
@@ -93,7 +96,10 @@ void ANPC::HideSpeechBubble() //This being set at the same time means it stays s
 
 void ANPC::EndDialogue()
 {
-	CharacterFlipbook->SetFlipbook(FlipbookList["Idle"]);
+	if(FlipbookList.Contains("Idle"))
+	{
+		CharacterFlipbook->SetFlipbook(FlipbookList["Idle"]);
+	}
 	DialogueIndex += 1;
 	InstanceIndex = 0;
 	bTalking = false;

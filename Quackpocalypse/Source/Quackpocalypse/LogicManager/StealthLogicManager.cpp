@@ -18,6 +18,7 @@ void AStealthLogicManager::OnLevelStart()
 	TempPlayer->GetController()->Possess(LevelPlayer);
 	TempPlayer->Destroy();
 
+    LevelPlayer->SetActorLocation(PlayerStart->GetActorLocation());
 	LevelPlayer->FollowCamera = MainCamera;
 	PlayerController->SetViewTargetWithBlend(LevelPlayer->FollowCamera, 0.5);
 }
@@ -67,6 +68,7 @@ void AStealthLogicManager::EndCinematic()
 void AStealthLogicManager::FinalCinematic()
 {
 	PentacleActor->StartAnimation();
+	GetWorld()->GetTimerManager().SetTimer(CinematicTimer, this, &AStealthLogicManager::EndCinematic, 5, false);
 }
 
 

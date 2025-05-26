@@ -131,7 +131,7 @@ void AGhostEnemy::FireRays(FVector MoveDirection, float Angle)
 			Cast<AGhostEnemyController>(GetController())->BlackboardComponent->SetValueAsBool("ChasePlayer", true);
 		}
 	}
-	DrawDebugLine(GetWorld(), Start, End, FColor::Red, false, 2.0, 0, 2.0);
+	//DrawDebugLine(GetWorld(), Start, End, FColor::Red, false, 2.0, 0, 2.0);
 }
 
 void AGhostEnemy::OnGhostOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,

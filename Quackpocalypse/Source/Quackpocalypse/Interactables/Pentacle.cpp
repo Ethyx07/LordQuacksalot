@@ -18,6 +18,7 @@ APentacle::APentacle()
 void APentacle::BeginPlay()
 {
 	Super::BeginPlay();
+	Player = Cast<AStealthPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
 	
 }
 
@@ -38,5 +39,12 @@ void APentacle::StartAnimation()
 void APentacle::EndAnimation()
 {
 	Flipbook->SetFlipbook(FinalFlipbook);
+	if(!Player)
+	{
+		Player = Cast<AStealthPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
+	}
+	FVector TrophySpawnLocation = GetActorLocation();
+	FRotator SpawnRotation = Player->FlipbookComponent->GetRelativeRotation();
+	GetWorld()->SpawnActor(TrophyClass, &TrophySpawnLocation, &SpawnRotation);
 }
 
