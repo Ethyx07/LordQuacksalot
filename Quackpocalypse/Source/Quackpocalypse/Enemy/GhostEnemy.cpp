@@ -33,6 +33,10 @@ void AGhostEnemy::BeginPlay()
 void AGhostEnemy::Tick(float DeltaTime) //If currently lerping checks if it is making it visible or hiding it
 {
 	Super::Tick(DeltaTime);
+	if(!GetVelocity().Equals(FVector::ZeroVector, 0.01f) && !bIsPossessing)
+	{
+			PaperFlipbookComponent->SetFlipbook(FlipbookList["Glide"]);
+	}
 	if(!bOpacityLerpComplete)
 	{
 		if(bIsVisible)
@@ -85,6 +89,12 @@ void AGhostEnemy::BecomeInvisible()
 }
 
 void AGhostEnemy::EndPossession()
+{
+	PaperFlipbookComponent->SetFlipbook(FlipbookList["Stun"]);
+	GetWorld()->GetTimerManager().SetTimer(StunnedTimer, this, &AGhostEnemy::ResetPossession, PaperFlipbookComponent->GetFlipbookLength() - 0.1, false);
+}
+
+void AGhostEnemy::ResetPossession()
 {
 	Cast<AGhostEnemyController>(GetController())->BlackboardComponent->ClearValue("ChasePlayer");
 	BecomeInvisible();
@@ -145,6 +155,7 @@ void AGhostEnemy::OnGhostOverlap(UPrimitiveComponent* OverlappedComponent, AActo
 			if(Player->PlayerPossessionState == PossessionState::Neutral)
 			{
 				BecomeVisible();
+				PaperFlipbookComponent->SetFlipbook(FlipbookList["Grab"]);
 				Player->BeginPossession(this);
 				bIsPossessing = true;
 			}
