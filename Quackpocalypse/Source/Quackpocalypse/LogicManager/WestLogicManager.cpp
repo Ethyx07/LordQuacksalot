@@ -169,6 +169,10 @@ void AWestLogicManager::StartAreaSpawning()
 	if(bEnemyCanSpawn && EnemySpawnLocations.Num() > 0)
 	{
 		int spawnIndex = FMath::RandRange(0,EnemySpawnLocations.Num()-1);
+		if(bInitialEncounter)
+		{
+			spawnIndex = 0;
+		}
 		AActor* TempActor = EnemySpawnLocations[spawnIndex]->SpawnEnemy();
 		if(TempActor)
 		{
