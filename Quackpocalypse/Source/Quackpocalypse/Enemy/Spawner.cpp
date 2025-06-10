@@ -40,13 +40,13 @@ FVector ASpawner::FireRayDown(FVector StartLocation, FVector EndLocation) //Chec
 	return FVector(0,0,0);
 }
 
-AActor* ASpawner::SpawnEnemy()
+AActor* ASpawner::SpawnEnemy(TSubclassOf<AActor> ActorClass)
 {
 	if(SpawnedEnemy == nullptr)
 	{
 		FVector SpawnLocation = GetActorLocation();
 		FRotator SpawnRotation = GetActorRotation();
-		SpawnedEnemy = GetWorld()->SpawnActor(EnemyClass, &SpawnLocation, &SpawnRotation);
+		SpawnedEnemy = GetWorld()->SpawnActor(ActorClass, &SpawnLocation, &SpawnRotation);
 		return SpawnedEnemy;
 	}
 	return nullptr;

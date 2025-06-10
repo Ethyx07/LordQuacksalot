@@ -23,7 +23,7 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
-	AActor* SpawnEnemy();
+	AActor* SpawnEnemy(TSubclassOf<AActor> ActorClass);
 	void ResetSpawner();
 	FVector FireRayDown(FVector StartLocation, FVector EndLocation);
 
@@ -31,9 +31,9 @@ public:
 	FVector SpawnFloor;
 	
 	AActor* SpawnedEnemy;
+
 	
-	UPROPERTY(EditAnywhere)
-	TSubclassOf<AActor> EnemyClass;
+	
 
 	UPROPERTY(EditAnywhere)
 	FVector FleeDirection;

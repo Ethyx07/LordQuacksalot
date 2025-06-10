@@ -80,6 +80,9 @@ public:
 
 	void Reload();
 	void FinishReload();
+	virtual void Interact() override;
+	virtual void DialogueFinished() override;
+	virtual void DialogueStarted() override;
 
 	FTimerHandle ReloadTimer;
 	

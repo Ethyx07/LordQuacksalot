@@ -5,6 +5,7 @@
 
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Quackpocalypse/Player/PaperPlayer.h"
+#include "Quackpocalypse/Player/WesternPlayer.h"
 
 // Sets default values
 ANPC::ANPC()
@@ -60,7 +61,7 @@ void ANPC::Interact_Implementation(AActor* Interactor)
 					Player->DialogueWidget->CurrentNPC = this;
 					Player->PaperPlayerWidget->HideInteract();
 					Player->DialogueWidget->UpdateText(DialogueList[InstanceIndex]);
-					Player->bInDialogue = true;
+					Player->DialogueStarted();
 					Player->GetCharacterMovement()->DisableMovement();
 					return;
 				}
@@ -106,8 +107,9 @@ void ANPC::EndDialogue()
 	APaperPlayer* Player = Cast<APaperPlayer>(PlayerActor);
 	if(Player)
 	{
-		Player->bInDialogue = false;
+		Player->DialogueFinished();
 		Player->GetCharacterMovement()->MovementMode = MOVE_Walking;
+		
 	}
 }
 

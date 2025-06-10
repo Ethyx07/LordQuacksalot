@@ -169,11 +169,17 @@ void AWestLogicManager::StartAreaSpawning()
 	if(bEnemyCanSpawn && EnemySpawnLocations.Num() > 0)
 	{
 		int spawnIndex = FMath::RandRange(0,EnemySpawnLocations.Num()-1);
+		AActor* TempActor;
 		if(bInitialEncounter)
 		{
 			spawnIndex = 0;
+			TempActor = EnemySpawnLocations[spawnIndex]->SpawnEnemy(BillyJrClass);
 		}
-		AActor* TempActor = EnemySpawnLocations[spawnIndex]->SpawnEnemy();
+		else
+		{
+			TempActor = EnemySpawnLocations[spawnIndex]->SpawnEnemy(MainEnemyClass);
+		}
+		
 		if(TempActor)
 		{
 			ACowboyDuck* SpawnedDuck = Cast<ACowboyDuck>(TempActor);
@@ -196,7 +202,7 @@ void AWestLogicManager::StartAreaSpawning()
 
 void AWestLogicManager::StartBossFight()
 {
-	ACowboyDuck* SheriffBoss = Cast<ACowboyDuck>(BossSpawner->SpawnEnemy());
+	ACowboyDuck* SheriffBoss = Cast<ACowboyDuck>(BossSpawner->SpawnEnemy(BossClass));
 	if(SheriffBoss)
 	{
 		SheriffBoss->Spawner = BossSpawner;

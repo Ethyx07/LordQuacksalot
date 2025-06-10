@@ -128,5 +128,14 @@ public:
 	ACameraActor* GetCamera();
 	AWestLogicManager();
 
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<AActor> MainEnemyClass;
+
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<AActor> BillyJrClass;
+
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<AActor> BossClass;
+
 	bool bBestieKilled = false;
 };

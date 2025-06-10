@@ -235,6 +235,16 @@ void APaperPlayer::Interact()
 	
 }
 
+void APaperPlayer::DialogueFinished()
+{
+	bInDialogue = false;
+}
+
+void APaperPlayer::DialogueStarted()
+{
+	bInDialogue = true;
+}
+
 
 void APaperPlayer::ResetInteract()
 {

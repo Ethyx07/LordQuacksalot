@@ -150,7 +150,7 @@ protected:
     void Look(const FInputActionValue& Value);
 	void Jump() override;
 	void StopJumping() override;
-	void Interact();
+	virtual void Interact();
 	void Dashing();
 	void ResetMovementState();
 	
@@ -198,7 +198,8 @@ public:
 
 	void PauseGame();
 	void DisplayControls();
-
+	virtual void DialogueFinished();
+	virtual void DialogueStarted();
 	bool bPlayerLanded = false;
 	bool bInDialogue = false;
     

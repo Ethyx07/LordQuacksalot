@@ -287,6 +287,25 @@ void AWesternPlayer::FinishReload()
 	PlayerDataWidget->ReloadAmmo();
 }
 
+void AWesternPlayer::Interact()
+{
+	PlayerDataWidget->RemoveFromParent();
+	Super::Interact();
+}
+
+void AWesternPlayer::DialogueFinished()
+{
+
+	Super::DialogueFinished();
+	PlayerDataWidget->AddToViewport();
+}
+
+void AWesternPlayer::DialogueStarted()
+{
+	Super::DialogueStarted();
+	PlayerDataWidget->RemoveFromParent();
+}
+
 void AWesternPlayer::CheckInteractOverlap()
 {
 	if(PlayerDataClass)
