@@ -62,6 +62,7 @@ public:
 	int PossessionCounter = 0;
 
 	bool bIsPossessed = false;
+	bool bInCinematic = false;
 
 	FTimerHandle ProtectionTimer;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;

@@ -307,17 +307,21 @@ void APaperPlayer::Tick(float DeltaTime)
 {
 	
 	Super::Tick(DeltaTime);
-	if(bFollowCamera && FollowCamera)
+	if(bFollowCamera && IsValid(FollowCamera))
 	{
 		FVector PlayerLocation = GetActorLocation();
 		FRotator PlayerRotation = GetActorRotation();
 		//FVector CameraLocation = FVector(PlayerLocation.X + CameraOffsetLocation.X, PlayerLocation.Y +CameraOffsetLocation.Y, CameraOffsetLocation.Z);
 		FVector CameraLocation = PlayerLocation + PlayerRotation.RotateVector(CameraOffsetLocation);
+		if(IsValid(FollowCamera))
+		{
+			MainPlayerController->SetViewTargetWithBlend(FollowCamera, 0.1f);
+			FollowCamera->SetActorLocation(CameraLocation);
+			FollowCamera->SetActorRotation(PlayerRotation);
+		}
 		
-		FollowCamera->SetActorLocation(CameraLocation);
-		FollowCamera->SetActorRotation(PlayerRotation);
 	}
-	else if(!FollowCamera)
+	else if(!IsValid(FollowCamera) || !FollowCamera)
 	{
 		TArray<AActor*> CameraActor;
 		UGameplayStatics::GetAllActorsOfClassWithTag(GetWorld(), ACameraActor::StaticClass(), "FollowCamera", CameraActor);

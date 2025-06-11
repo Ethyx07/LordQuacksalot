@@ -161,7 +161,11 @@ void AStealthPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 
 void AStealthPlayer::Tick(float DeltaSeconds)
 {
-	Super::Tick(DeltaSeconds);
+	if(!bInCinematic)
+	{
+		Super::Tick(DeltaSeconds);
+	}
+	
 	if(PlayerPossessionState == PossessionState::Possessed)
 	{
 		CurrentPossessionValue += 1 * DeltaSeconds * (PossessionCounter);

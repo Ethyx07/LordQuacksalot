@@ -28,6 +28,7 @@ void ASandbagActor::Tick(float DeltaTime)
 
 void ASandbagActor::Drop()
 {
+	SandbagMesh->SetSimulatePhysics(true);
 	SandbagMesh->AddForce(FVector(0,0,20));
 	UE_LOG(LogTemp,Warning, TEXT("DROPPED"))
 }

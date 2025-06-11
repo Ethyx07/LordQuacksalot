@@ -36,6 +36,7 @@ void AStealthLogicManager::OnLevelEnd()
 void AStealthLogicManager::BeginCinematic()
 {
 	LevelPlayer->GetCharacterMovement()->DisableMovement();
+	LevelPlayer->bInCinematic = true;
 	PlayerController->SetViewTargetWithBlend(CinematicCamera, 0.5);
 	GetWorld()->GetTimerManager().SetTimer(LightsTimer, this, &AStealthLogicManager::DropBag, 1, false);
 	LevelPlayer->PlayerPossessionState = PossessionState::Protected;
@@ -63,6 +64,7 @@ void AStealthLogicManager::EndCinematic()
 	PlayerController->SetViewTargetWithBlend(LevelPlayer->FollowCamera, 0.5);
 	LevelPlayer->GetCharacterMovement()->MovementMode = MOVE_Walking;
 	LevelPlayer->PlayerPossessionState = PossessionState::Neutral;
+	LevelPlayer->bInCinematic = false;
 	CinematicIndex += 1;
 }
 

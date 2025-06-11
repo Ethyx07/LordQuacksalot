@@ -5,7 +5,10 @@
 
 #include "LobbyLogicManager.h"
 #include "Kismet/GameplayStatics.h"
+#include "Quackpocalypse/NPCs/LordQuacksalotNPC.h"
 
+
+class ALordQuacksalotNPC;
 
 void UWorldInstance::Init()
 {
@@ -54,6 +57,11 @@ void UWorldInstance::OnLevelLoaded(FString LevelKey, bool bReturningToLobby)
 	if(WorldLogicManagers.Contains(CurrentKey)) //Checks if there is a current key value and unloads that level
 	{
 		UGameplayStatics::UnloadStreamLevel(this, FName(CurrentKey), LatentInfo, true);
+	}
+	if(!CurrentKey.IsEmpty() && LevelKey == "Lobby")
+	{
+		ALordQuacksalotNPC* QuackNPC = Cast<ALordQuacksalotNPC>(UGameplayStatics::GetActorOfClass(GetWorld(), ALordQuacksalotNPC::StaticClass()));
+		QuackNPC->Despawn();
 	}
 	CurrentKey = LevelKey;
 	if(bReturningToLobby) //Only calls on level return for lobby because it has extra cleanup to do

@@ -20,7 +20,7 @@ class QUACKPOCALYPSE_API ALordQuacksalotNPC : public ANPC
 	
 	void Transformation();
 	void TransformComplete();
-
+public:
 	void Despawn();
 
 	FTimerHandle TransformTimer;

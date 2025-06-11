@@ -5,6 +5,8 @@
 #include "GameFramework/PlayerStart.h"
 #include "Camera/CameraActor.h"
 #include "Kismet/GameplayStatics.h"
+#include "Quackpocalypse/Interactables/Portal.h"
+#include "Quackpocalypse/NPCs/LordQuacksalotNPC.h"
 
 void ALobbyLogicManager::OnLevelStart()
 {
