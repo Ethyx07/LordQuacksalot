@@ -72,7 +72,7 @@ void ACowboyDuckController::ShootAtTarget()
 		GetWorld()->GetTimerManager().SetTimer(AnimationTimer, this, &ACowboyDuckController::ResetAnimation, Controlled->EnemyFlipbook->GetFlipbookLength(), false);
 		FVector TargetDirection = TargetPlayer->GetActorLocation() -  GetPawn()->GetActorLocation();
 		FVector SpawnLocation = GetPawn()->GetActorLocation();
-		FRotator SpawnRotation = FRotator(0,0,0);
+		FRotator SpawnRotation = GetPawn()->GetActorRotation();
 		TargetDirection.Normalize();
 		ABulletProjectile* TempBullet = Cast<ABulletProjectile>(GetWorld()->SpawnActor(BulletClass, &SpawnLocation, &SpawnRotation));
 		TempBullet->MovementDirection = TargetDirection;
@@ -125,7 +125,7 @@ void ACowboyDuckController::TripleShotAtTarget()
 		{
 			FVector TargetDirection = TargetPlayer->GetActorLocation() -  GetPawn()->GetActorLocation();
 			FVector SpawnLocation = GetPawn()->GetActorLocation();
-			FRotator SpawnRotation = FRotator(0,0,0);
+			FRotator SpawnRotation = GetPawn()->GetActorRotation() + FRotator(0,90, 0);
 			TargetDirection.Normalize();
 			int RotationAngle = -15 + (15 * i);
 			FRotator BulletRotation = FRotator(0,RotationAngle,0);
