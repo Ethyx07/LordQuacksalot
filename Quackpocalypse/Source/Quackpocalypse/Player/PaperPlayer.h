@@ -122,7 +122,7 @@ public:
 
 	bool bFollowCamera = true;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	bool bInMainMenu = true;
+	bool bInMainMenu = false;
 	float landDelay = 0;
 	ACameraActor* FollowCamera;
     FRotator CameraDefaultRotation;

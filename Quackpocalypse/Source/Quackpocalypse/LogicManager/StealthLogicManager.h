@@ -7,6 +7,7 @@
 #include "Engine/SpotLight.h"
 #include "Quackpocalypse/Interactables/Pentacle.h"
 #include "Quackpocalypse/Interactables/SandbagActor.h"
+#include "Quackpocalypse/NPCs/GhostBossNPC.h"
 #include "Quackpocalypse/Player/StealthPlayer.h"
 #include "StealthLogicManager.generated.h"
 
@@ -22,16 +23,22 @@ public:
 	virtual void CheckWinCondition() override;
 	virtual void OnLevelEnd() override;
 
+	virtual void Tick(float DeltaSeconds) override;
+
 	void BeginCinematic();
 	void DropBag();
 	void EndCinematic();
 	void FinalCinematic();
+
+	void UpdateBoss();
+	void DestroyBoss();
 	
 
 	int CinematicIndex = 0;
 
 	FTimerHandle CinematicTimer;
 	FTimerHandle LightsTimer;
+	FTimerHandle BossTimer;
 
 	AStealthPlayer* LevelPlayer;
 	APlayerController* PlayerController;
@@ -44,6 +51,11 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	APentacle* PentacleActor;
+
+	UPROPERTY(EditAnywhere)
+	float BossDelay = 0.8f;
+	UPROPERTY(EditAnywhere)
+	AGhostBossNPC* BossNPC;
 
 	UPROPERTY(EditAnywhere)
 	TArray<ASpotLight*> Spotlights;

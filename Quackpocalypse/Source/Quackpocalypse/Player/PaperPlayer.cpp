@@ -307,6 +307,23 @@ void APaperPlayer::Tick(float DeltaTime)
 {
 	
 	Super::Tick(DeltaTime);
+	if(bInMainMenu)
+	{
+		if(PauseMenuWidget)
+		{
+			PauseMenuWidget->SetRenderOpacity(0);
+		}
+	}
+	else
+	{
+		if(PauseMenuWidget)
+		{
+			if(PauseMenuWidget->GetRenderOpacity() == 0)
+			{
+				PauseMenuWidget->SetRenderOpacity(1);
+			}
+		}
+	}
 	if(bFollowCamera && IsValid(FollowCamera))
 	{
 		FVector PlayerLocation = GetActorLocation();

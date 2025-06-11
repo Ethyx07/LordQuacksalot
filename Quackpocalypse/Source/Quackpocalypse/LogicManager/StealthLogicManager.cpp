@@ -33,6 +33,35 @@ void AStealthLogicManager::OnLevelEnd()
 	Super::OnLevelEnd();
 }
 
+void AStealthLogicManager::Tick(float DeltaSeconds)
+{
+	if(BossNPC)
+	{
+		if(!BossNPC->bTalking && BossNPC->bDialogueActive)
+		{
+			if(CinematicIndex == 4)
+			{
+				DestroyBoss();
+			}
+			else
+			{
+				EndCinematic();
+			}
+			BossNPC->bDialogueActive = false;
+			
+		}
+	}
+	else
+	{
+		if(CinematicIndex == 4)
+		{
+			CinematicIndex+=1;
+			EndCinematic();
+		}
+	}
+
+}
+
 void AStealthLogicManager::BeginCinematic()
 {
 	LevelPlayer->GetCharacterMovement()->DisableMovement();
@@ -40,10 +69,7 @@ void AStealthLogicManager::BeginCinematic()
 	PlayerController->SetViewTargetWithBlend(CinematicCamera, 0.5);
 	GetWorld()->GetTimerManager().SetTimer(LightsTimer, this, &AStealthLogicManager::DropBag, 1, false);
 	LevelPlayer->PlayerPossessionState = PossessionState::Protected;
-	if(CinematicIndex != 4)
-	{
-		GetWorld()->GetTimerManager().SetTimer(CinematicTimer, this, &AStealthLogicManager::EndCinematic, 3, false);
-	}
+	
 	
 	
 	
@@ -52,6 +78,7 @@ void AStealthLogicManager::BeginCinematic()
 void AStealthLogicManager::DropBag()
 {
 	Sandbags[CinematicIndex]->Drop();
+	GetWorld()->GetTimerManager().SetTimer(BossTimer, this, &AStealthLogicManager::UpdateBoss, BossDelay, false);
 	if(CinematicIndex == 4)
 	{
 		GetWorld()->GetTimerManager().SetTimer(CinematicTimer, this, &AStealthLogicManager::FinalCinematic, 1.5, false);
@@ -65,13 +92,30 @@ void AStealthLogicManager::EndCinematic()
 	LevelPlayer->GetCharacterMovement()->MovementMode = MOVE_Walking;
 	LevelPlayer->PlayerPossessionState = PossessionState::Neutral;
 	LevelPlayer->bInCinematic = false;
+	if(BossNPC)
+	{
+		BossNPC->bDialogueActive = false;
+	}
+	
 	CinematicIndex += 1;
 }
 
 void AStealthLogicManager::FinalCinematic()
 {
 	PentacleActor->StartAnimation();
-	GetWorld()->GetTimerManager().SetTimer(CinematicTimer, this, &AStealthLogicManager::EndCinematic, 5, false);
+	//GetWorld()->GetTimerManager().SetTimer(CinematicTimer, this, &AStealthLogicManager::EndCinematic, 3, false);
+}
+
+void AStealthLogicManager::UpdateBoss()
+{
+	BossNPC->DialogueIndex = CinematicIndex;
+	BossNPC->bDialogueActive = true;
+	BossNPC->Interact_Implementation(LevelPlayer);
+}
+
+void AStealthLogicManager::DestroyBoss()
+{
+	BossNPC->Despawn();
 }
 
 
