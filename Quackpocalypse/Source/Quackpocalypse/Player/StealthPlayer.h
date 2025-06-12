@@ -24,6 +24,11 @@ class QUACKPOCALYPSE_API AStealthPlayer : public APaperPlayer
 {
 	GENERATED_BODY()
 
+	virtual void MoveVert(const FInputActionValue& Value) override;
+	virtual void MoveDepth(const FInputActionValue& Value) override;
+
+	
+
 public:	
 	UPROPERTY(EditAnywhere)
 	UInputAction* RevealAction;
@@ -38,6 +43,13 @@ public:
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UPossessionWidget> PossessionWidgetClass;
 
+
+	UPROPERTY(EditAnywhere, Category = "Animations")
+	UPaperFlipbook* StealthFlipbook;
+
+	UPROPERTY(EditAnywhere, Category = "Animations")
+	UPaperFlipbook* PossessionFlipbook;
+	
 	UPossessionWidget* PossessionWidget;
 
 	UPROPERTY(EditAnywhere)
@@ -63,6 +75,8 @@ public:
 
 	bool bIsPossessed = false;
 	bool bInCinematic = false;
+	bool bRevealing = false;
+	bool bGameOver = false;
 
 	FTimerHandle ProtectionTimer;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;

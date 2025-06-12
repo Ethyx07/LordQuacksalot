@@ -29,25 +29,93 @@ void AStealthPlayer::BeginPlay()
 	MovementSpeed =  GetCharacterMovement()->MaxWalkSpeed;
 }
 
-void AStealthPlayer::RevealPressed()
+void AStealthPlayer::MoveVert(const FInputActionValue& Value)
 {
-	UE_LOG(LogTemp, Warning, TEXT("Visible"))
-	GetCharacterMovement()->MaxWalkSpeed = MovementSpeed/5;
-	TArray<AActor*> GhostEnemies;
-	UGameplayStatics::GetAllActorsOfClass(GetWorld(), AGhostEnemy::StaticClass(), GhostEnemies);
-	for(AActor* Enemy : GhostEnemies)
+	if(PlayerPossessionState != PossessionState::Possessed)
 	{
-		AGhostEnemy* TempEnemy = Cast<AGhostEnemy>(Enemy);
-		if(TempEnemy)
+		FVector2D MovementVector = Value.Get<FVector2D>();
+
+		if(!MovementVector.IsNearlyZero())
 		{
-			TempEnemy->BecomeVisible();
+			if (MovementVector.X < 0 && !bIsFlipped)
+			{
+				bIsFlipped = true;
+				FlipbookComponent->SetRelativeRotation(PlayerDefaultRotation + FRotator(0,180,0));
+			}
+			else if(MovementVector.X > 0 && bIsFlipped)
+			{
+				bIsFlipped = false;
+				FlipbookComponent->SetRelativeRotation(PlayerDefaultRotation);
+			}
+			FVector MoveDirection = (MovementVector.X * GetActorRightVector() + MovementVector.Y * GetActorForwardVector());
+
+			MoveDirection.Z = 0.0f;
+			AddMovementInput(MoveDirection);
+		}
+		if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral && !bRevealing)
+		{
+			FlipbookComponent->SetFlipbook(WalkFlipbook);
+		}
+		else if(CurrentMovementState == CharacterMovementState::Neutral && bRevealing)
+		{
+			FlipbookComponent->SetFlipbook(StealthFlipbook);
 		}
 	}
+	
+}
+
+void AStealthPlayer::MoveDepth(const FInputActionValue& Value)
+{
+	if(PlayerPossessionState != PossessionState::Possessed)
+	{
+		FVector2D MovementVector = Value.Get<FVector2D>();
+
+		if(!MovementVector.IsNearlyZero())
+		{
+			FVector MoveDirection = (MovementVector.Y * GetActorRightVector() + MovementVector.X * GetActorForwardVector());
+
+			MoveDirection.Z = 0.0f;
+			AddMovementInput(MoveDirection);
+
+			if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral && !bRevealing)
+			{
+				FlipbookComponent->SetFlipbook(WalkFlipbook);
+			}
+			else if(CurrentMovementState == CharacterMovementState::Neutral && bRevealing)
+			{
+				FlipbookComponent->SetFlipbook(StealthFlipbook);
+			}
+		}
+	}
+	
+}
+
+void AStealthPlayer::RevealPressed()
+{
+	if(PlayerPossessionState != PossessionState::Possessed)
+	{
+		bRevealing = true;
+		FlipbookComponent->SetFlipbook(StealthFlipbook);
+		UE_LOG(LogTemp, Warning, TEXT("Visible"))
+		GetCharacterMovement()->MaxWalkSpeed = MovementSpeed/5;
+		TArray<AActor*> GhostEnemies;
+		UGameplayStatics::GetAllActorsOfClass(GetWorld(), AGhostEnemy::StaticClass(), GhostEnemies);
+		for(AActor* Enemy : GhostEnemies)
+		{
+			AGhostEnemy* TempEnemy = Cast<AGhostEnemy>(Enemy);
+			if(TempEnemy)
+			{
+				TempEnemy->BecomeVisible();
+			}
+		}
+	}
+	
 }
 
 void AStealthPlayer::RevealReleased()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Invisible"))
+	bRevealing = false;
 	GetCharacterMovement()->MaxWalkSpeed = MovementSpeed;
 	TArray<AActor*> GhostEnemies;
 	UGameplayStatics::GetAllActorsOfClass(GetWorld(), AGhostEnemy::StaticClass(), GhostEnemies);
@@ -75,6 +143,7 @@ void AStealthPlayer::BeginPossession(AGhostEnemy* Enemy)
 		CurrentPossessionValue = 5 * PossessionCounter;
 		PossessionWidget->UpdateProgress(CurrentPossessionValue/MaxPossessionValue);
 		PlayerPossessionState = PossessionState::Possessed;
+		FlipbookComponent->SetFlipbook(PossessionFlipbook);
 	}
 }
 
@@ -161,7 +230,8 @@ void AStealthPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 
 void AStealthPlayer::Tick(float DeltaSeconds)
 {
-	if(!bInCinematic)
+	
+	if(!bInCinematic && PlayerPossessionState != PossessionState::Possessed)
 	{
 		Super::Tick(DeltaSeconds);
 	}
@@ -172,8 +242,9 @@ void AStealthPlayer::Tick(float DeltaSeconds)
 		PossessionWidget->UpdateProgress(CurrentPossessionValue/MaxPossessionValue);
 		UE_LOG(LogTemp, Warning, TEXT("%f"), CurrentPossessionValue)
 	}
-	if(CurrentPossessionValue >= MaxPossessionValue)
+	if(CurrentPossessionValue >= MaxPossessionValue && !bGameOver)
 	{
+		bGameOver = true;
 		UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
 		AStealthLogicManager* StealthLogic = Cast<AStealthLogicManager>(WorldInstance->GetCurrentLogic());
 		StealthLogic->OnLevelEnd();

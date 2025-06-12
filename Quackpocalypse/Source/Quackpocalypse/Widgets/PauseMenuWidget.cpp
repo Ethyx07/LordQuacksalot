@@ -50,7 +50,6 @@ void UPauseMenuWidget::HideControls()
 	PauseMenu->SetRenderOpacity(1);
 	PauseMenu->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
 	Guidebook->SetBrushFromTexture(ClosedBook, true);
-	bInPauseMenu = false;
 }
 
 void UPauseMenuWidget::SetControlsDisplay(FString ControlID)

@@ -62,6 +62,10 @@ void AWesternPlayer::Tick(float DeltaSeconds)
 			bCrosshairReturned = true;
 			MainPlayerController->CurrentMouseCursor = EMouseCursor::None;
 		}
+		else if(PauseMenuWidget->bInPauseMenu)
+		{
+			MainPlayerController->CurrentMouseCursor = EMouseCursor::Default;
+		}
 	}
 	if(GetVelocity().X == 0 && GetVelocity().Y == 0 && CurrentMovementState != CharacterMovementState::Jump)
 	{

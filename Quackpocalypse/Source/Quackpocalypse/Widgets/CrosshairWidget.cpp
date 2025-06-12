@@ -27,11 +27,24 @@ void UCrosshairWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime
 	APlayerController* PC = UGameplayStatics::GetPlayerController(GetWorld(), 0); //Gets Playercontroller and sets mouse pos to its current pos
 	if(PC)
 	{
-		float PosX;
-		float PosY;
+		AWesternPlayer* Player = Cast<AWesternPlayer>(Owner);
+		if(Player)
+		{
+			if(!Player->PauseMenuWidget->bInPauseMenu)
+			{
+				SetRenderOpacity(1);
+				float PosX;
+				float PosY;
 
-		PC->GetMousePosition(PosX, PosY);
-		SetPositionInViewport(FVector2D(PosX, PosY));
+				PC->GetMousePosition(PosX, PosY);
+				SetPositionInViewport(FVector2D(PosX, PosY));
+			}
+			else
+			{
+				SetRenderOpacity(0);
+			}
+		}
+		
 
 		
 	}
