@@ -55,6 +55,7 @@ void AWesternPlayer::BeginPlay()
 
 void AWesternPlayer::Tick(float DeltaSeconds)
 {
+	Super::Tick(DeltaSeconds);
 	if(PauseMenuWidget)
 	{
 		if(!bCrosshairReturned && !PauseMenuWidget->bInPauseMenu)

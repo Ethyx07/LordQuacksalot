@@ -37,7 +37,7 @@ void UWorldInstance::SetCurrentWorldLogic(FString LevelKey, bool bReturningToLob
 		
 		FTimerHandle LoadTimer;
 		FLatentActionInfo LatentInfo;
-		UGameplayStatics::LoadStreamLevel(this, FName(LevelKey), true, true, LatentInfo);
+		UGameplayStatics::LoadStreamLevel(this, FName(LevelKey), true, true, LatentInfo); //Streams level but waits 0.2s before next method to ensure new level manager has loaded
 		GetWorld()->GetTimerManager().SetTimer(LoadTimer, [this, LevelKey, bReturningToLobby]()
 		{
 			OnLevelLoaded(LevelKey, bReturningToLobby);
@@ -50,15 +50,15 @@ void UWorldInstance::OnLevelLoaded(FString LevelKey, bool bReturningToLobby)
 	TArray<AActor*> WorldLogic;
 	UGameplayStatics::GetAllActorsOfClassWithTag(GetWorld(), AWorldLogicManager::StaticClass(), FName(LevelKey), WorldLogic);
 
-	CurrentWorldLogic = Cast<AWorldLogicManager>(WorldLogic[0]);
+	CurrentWorldLogic = Cast<AWorldLogicManager>(WorldLogic[0]); //Gets logic manager with key tag and since there should only be 1 it will always be index 0
 	WorldLogic.Empty();
 
 	FLatentActionInfo LatentInfo;
-	if(WorldLogicManagers.Contains(CurrentKey)) //Checks if there is a current key value and unloads that level
+	if(WorldLogicManagers.Contains(CurrentKey)) //Checks if there is a current key value and unloads that level ensures that areas not in use are unloaded
 	{
 		UGameplayStatics::UnloadStreamLevel(this, FName(CurrentKey), LatentInfo, true);
 	}
-	if(!CurrentKey.IsEmpty() && LevelKey == "Lobby")
+	if(!CurrentKey.IsEmpty() && LevelKey == "Lobby") //Removes LordQ from respawning after returning to lobby and forcing the dialogue stuff again
 	{
 		ALordQuacksalotNPC* QuackNPC = Cast<ALordQuacksalotNPC>(UGameplayStatics::GetActorOfClass(GetWorld(), ALordQuacksalotNPC::StaticClass()));
 		QuackNPC->Despawn();
