@@ -56,6 +56,10 @@ void AWesternPlayer::BeginPlay()
 void AWesternPlayer::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if(FollowCamera)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("WAH"))
+	}
 	if(PauseMenuWidget)
 	{
 		if(!bCrosshairReturned && !PauseMenuWidget->bInPauseMenu)
@@ -95,6 +99,7 @@ void AWesternPlayer::Tick(float DeltaSeconds)
 		}
 		}
 }
+
 
 void AWesternPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
@@ -211,9 +216,9 @@ void AWesternPlayer::Shoot()
 			UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
 			AWestLogicManager* LogicManager = Cast<AWestLogicManager>(WorldInstance->GetCurrentLogic());
 
-			FVector CameraLocation = LogicManager->GetCurrentCameraPos();
+			FVector CameraLocation = FollowCamera->GetActorLocation();
 
-			FVector StartLocation = WorldLocation;
+			FVector StartLocation = CameraLocation;
 			StartLocation.X = CameraLocation.X;
 			FVector HitLocation = HitTarget(StartLocation, StartLocation + (WorldDirection * 10000.0f));
 			if(!HitLocation.IsZero())
@@ -267,7 +272,7 @@ FVector AWesternPlayer::HitTarget(FVector StartLocation, FVector EndLocation)
 	  QueryParams
   );
 	
-	//DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Red, false, 2.0, 0, 2.0);
+	DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Red, false, 2.0, 0, 2.0);
 	//UE_LOG(LogTemp, Warning, TEXT("%s"), *HitResult.GetActor()->GetName())
 	return HitResult.ImpactPoint;
 }
