@@ -299,8 +299,12 @@ void AWesternPlayer::FinishReload()
 
 void AWesternPlayer::Interact()
 {
-	PlayerDataWidget->RemoveFromParent();
-	Super::Interact();
+	if(PlayerDataWidget)
+	{
+		PlayerDataWidget->RemoveFromParent();
+		Super::Interact();
+	}
+	
 }
 
 void AWesternPlayer::DialogueFinished()

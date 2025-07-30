@@ -23,6 +23,7 @@ void ASheriffNPC::EndDialogue()
 
 void ASheriffNPC::Tick(float DeltaSeconds)
 {
+	Super::Tick(DeltaSeconds);
 	if(bMoveToLocation && FVector::Dist(GetActorLocation(), MoveToLocation) > 20)
 	{
 		FVector Direction = MoveToLocation -  GetActorLocation();
