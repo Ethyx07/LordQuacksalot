@@ -7,6 +7,7 @@
 #include "PaperFlipbookComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/Actor.h"
+#include "Quackpocalypse/Player/PaperPlayer.h"
 #include "Trophy.generated.h"
 
 UCLASS()
@@ -47,5 +48,5 @@ public:
 	float BobbingAmplitude = 10.0f;
 
 	FVector InitialLocation;
-
+	APaperPlayer* TargetPlayer;
 };

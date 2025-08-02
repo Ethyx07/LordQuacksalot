@@ -23,6 +23,7 @@ void ATrophy::BeginPlay()
 {
 	Super::BeginPlay();
 	InitialLocation = GetActorLocation();
+	TargetPlayer = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
 	
 }
 
@@ -30,8 +31,13 @@ void ATrophy::BeginPlay()
 void ATrophy::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-	RunningTime += DeltaTime;
 
+	if(TargetPlayer)
+	{
+		FlipbookComponent->SetRelativeRotation(TargetPlayer->FlipbookComponent->GetComponentRotation());
+	}
+	
+	RunningTime += DeltaTime;
 	float DeltaZ = FMath::Sin(RunningTime * BobbingSpeed) * BobbingAmplitude;
 	FVector NewLocation = InitialLocation;
 	NewLocation.Z += DeltaZ;
