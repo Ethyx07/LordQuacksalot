@@ -10,6 +10,7 @@
 #include "PaperFlipbookComponent.h"
 #include "BehaviorTree/BehaviorTree.h"
 #include "BehaviorTree/BlackboardComponent.h"
+#include "Quackpocalypse/Player/PaperPlayer.h"
 #include "CowboyDuckController.generated.h"
 
 /**
@@ -65,7 +66,7 @@ public:
 	FTimerHandle ShootTimer;
 	FTimerHandle AnimationTimer;
 	UNavigationSystemV1* NavigationSystem;
-	APawn* TargetPlayer;
+	APaperPlayer* TargetPlayer;
 
 	ACowboyDuck* Controlled;
 

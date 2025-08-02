@@ -17,7 +17,7 @@ ACowboyDuckController::ACowboyDuckController()
 void ACowboyDuckController::OnPossess(APawn* InPawn)
 {
 	Super::OnPossess(InPawn);
-	TargetPlayer = GetWorld()->GetFirstPlayerController()->GetPawn();
+	TargetPlayer = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
 	if(!AIBlackboard)
 	{
 		return;
@@ -39,6 +39,10 @@ void ACowboyDuckController::BeginPlay()
 void ACowboyDuckController::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if(TargetPlayer)
+	{
+		Controlled->EnemyFlipbook->SetRelativeRotation(TargetPlayer->FlipbookComponent->GetComponentRotation());
+	}
 	UpdateTargetLocation += DeltaSeconds;
 	if(FVector::Dist(TargetPlayer->GetActorLocation(), Controlled->GetActorLocation()) >= 700.0f)
 	{

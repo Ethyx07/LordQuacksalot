@@ -3,6 +3,7 @@
 
 #include "BulletProjectile.h"
 
+#include "Quackpocalypse/Enemy/CowboyDuckController.h"
 #include "Quackpocalypse/Interfaces/Damageable.h"
 #include "Quackpocalypse/Player/PaperPlayer.h"
 #include "Quackpocalypse/Player/WesternPlayer.h"
@@ -38,10 +39,21 @@ void ABulletProjectile::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 	FVector NextLocation = GetActorLocation() + MovementDirection * MovementSpeed * DeltaTime;
 	AddActorWorldOffset(MovementDirection * MovementSpeed * DeltaTime, true);
-	if(MovementDirection.Y < 0 && !bIsFlipped)
+	if(MovementDirection.Y < 0)
 	{
-		FlipbookComponent->SetRelativeRotation(FlipbookComponent->GetRelativeRotation() + FRotator(0,180,0));
-		bIsFlipped = true;
+		if(OwningActor)
+		{
+			if(Cast<APaperPlayer>(OwningActor))
+			{
+				FlipbookComponent->SetRelativeRotation(Cast<APaperPlayer>(OwningActor)->FlipbookComponent->GetRelativeRotation());
+			}
+			else if(Cast<ACowboyDuckController>(OwningActor))
+			{
+			FlipbookComponent->SetRelativeRotation(Cast<ACowboyDuckController>(OwningActor)->Controlled->EnemyFlipbook->GetRelativeRotation());
+			}
+		}
+		//FlipbookComponent->SetRelativeRotation(FlipbookComponent->GetRelativeRotation() + FRotator(0,180,0));
+		//bIsFlipped = true;
 	}
 	if(OwningActor && bRotates)
 	{

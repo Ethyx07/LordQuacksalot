@@ -108,7 +108,7 @@ void AWestLogicManager::LoadNextSection()
 {
 	
 	CurrentExitBox->OnActorBeginOverlap.RemoveDynamic(this, &AWestLogicManager::OnExitBoxEntered); //Updating area data
-	CurrentCamera->SetActorLocationAndRotation(AreaData[CurrentAreaIndex].AreaCamera->GetActorLocation(), AreaData[CurrentAreaIndex].AreaCamera->GetActorRotation());
+	//CurrentCamera->SetActorLocationAndRotation(AreaData[CurrentAreaIndex].AreaCamera->GetActorLocation(), AreaData[CurrentAreaIndex].AreaCamera->GetActorRotation());
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
 	CurrentExitBox = AreaData[CurrentAreaIndex].ExitBox;
@@ -132,15 +132,15 @@ void AWestLogicManager::LoadFinalSection()
 	LevelPlayer->bInFinalArea = true;
 	EnterFinalArea();
 	CurrentAreaIndex = AreaData.Num() - 1;
-	CurrentCamera->SetActorLocationAndRotation(AreaData[CurrentAreaIndex].AreaCamera->GetActorLocation(), AreaData[CurrentAreaIndex].AreaCamera->GetActorRotation());
+	//CurrentCamera->SetActorLocationAndRotation(AreaData[CurrentAreaIndex].AreaCamera->GetActorLocation(), AreaData[CurrentAreaIndex].AreaCamera->GetActorRotation());
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
-	
+	CurrentExitBox->SetActorEnableCollision(false);
 	EnemySpawnLocations = EnemySpawnArea[CurrentAreaIndex].SpawnLocations;
 	EnemyNavAreas = EnemySpawnArea[CurrentAreaIndex].NavArea;
 	bEnemyCanSpawn = true;
-	LevelPlayer->FlipbookComponent->SetRelativeRotation(FRotator(0,0,0));
-	LevelPlayer->PlayerDefaultRotation = FRotator(0,0,0);
+	//LevelPlayer->FlipbookComponent->SetRelativeRotation(FRotator(0,0,0));
+	//LevelPlayer->PlayerDefaultRotation = FRotator(0,0,0);
 	LevelPlayer->SetActorLocation(AreaData[CurrentAreaIndex].SpawnLocation->GetActorLocation());
 	//PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
 }
