@@ -202,5 +202,6 @@ public:
 	virtual void DialogueStarted();
 	bool bPlayerLanded = false;
 	bool bInDialogue = false;
+	bool bHasSoup = false;
     
 };

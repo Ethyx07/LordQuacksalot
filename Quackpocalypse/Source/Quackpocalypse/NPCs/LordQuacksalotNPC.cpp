@@ -5,6 +5,7 @@
 
 #include "Kismet/GameplayStatics.h"
 #include "Quackpocalypse/Interactables/Portal.h"
+#include "Quackpocalypse/Player/PaperPlayer.h"
 
 /*
 void ALordQuacksalotNPC::Interact_Implementation(AActor* Interactor)
@@ -15,6 +16,11 @@ void ALordQuacksalotNPC::Interact_Implementation(AActor* Interactor)
 
 void ALordQuacksalotNPC::NextLineIndex()
 {
+	if(DialogueIndex == 0)
+	{
+		CharacterFlipbook->SetFlipbook(FlipbookList["Talk"]);
+		return;
+	}
 	if(bTransformed)
 	{
 		return;
@@ -40,9 +46,12 @@ void ALordQuacksalotNPC::NextLineIndex()
 void ALordQuacksalotNPC::EndDialogue()
 {
 	Super::EndDialogue();
-	SetActorEnableCollision(false);
-	CharacterFlipbook->SetFlipbook(FlipbookList["Vaporise"]);
-	GetWorld()->GetTimerManager().SetTimer(TransformTimer, this, &ALordQuacksalotNPC::Despawn, CharacterFlipbook->GetFlipbookLength() - 0.1, false);
+	if(Cast<APaperPlayer>(PlayerActor)->bHasSoup)
+	{
+		SetActorEnableCollision(false);
+		CharacterFlipbook->SetFlipbook(FlipbookList["Vaporise"]);
+		GetWorld()->GetTimerManager().SetTimer(TransformTimer, this, &ALordQuacksalotNPC::Despawn, CharacterFlipbook->GetFlipbookLength() - 0.1, false);	
+	}
 }
 
 void ALordQuacksalotNPC::Transformation()
@@ -67,4 +76,20 @@ void ALordQuacksalotNPC::Despawn()
 		Cast<APortal>(Portal)->BecomeVisible();
 	}
 	Destroy();
+}
+
+void ALordQuacksalotNPC::SelectDialogue()
+{
+	if(PlayerActor)
+	{
+		if(Cast<APaperPlayer>(PlayerActor))
+		{
+			if(Cast<APaperPlayer>(PlayerActor)->bHasSoup)
+			{
+				DialogueIndex = 1;
+				return;
+			}
+		}
+	}
+	DialogueIndex = 0;
 }

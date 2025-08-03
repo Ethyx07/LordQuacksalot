@@ -43,10 +43,10 @@ void ANPC::Interact_Implementation(AActor* Interactor)
 {
 	if(!bWaiting)
 	{
+		PlayerActor = Interactor;
 		SelectDialogue();
 		NextLineIndex();
 		bTalking = true;
-		PlayerActor = Interactor;
 		if(NPCDialogueTable)
 		{
 			TArray<FDialogueRow*> Rows;

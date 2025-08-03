@@ -61,7 +61,7 @@ public:
 	void ShowSpeechBubble();
 	void HideSpeechBubble();
 	virtual void EndDialogue();
-	void SelectDialogue();
+	virtual void SelectDialogue();
 	
 	UPROPERTY(EditAnywhere, Category = "Flipbooks")
 	UPaperFlipbookComponent* CharacterFlipbook;

@@ -22,7 +22,7 @@ class QUACKPOCALYPSE_API ALordQuacksalotNPC : public ANPC
 	void TransformComplete();
 public:
 	void Despawn();
-
+	virtual void SelectDialogue() override;
 	FTimerHandle TransformTimer;
 	bool bTransformed = false;
 
