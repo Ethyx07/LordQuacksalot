@@ -37,8 +37,12 @@ public:
 
 	UFUNCTION(BlueprintCallable)
 	AWorldLogicManager* GetCurrentLogic();
-	
 
+	UFUNCTION(BlueprintCallable)
+	void UpdateRotationValue(float RotationValue);
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float RotationMultiplier = 5.0f;
 	
 	
 };

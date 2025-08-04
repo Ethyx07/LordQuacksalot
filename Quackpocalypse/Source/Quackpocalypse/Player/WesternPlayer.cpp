@@ -49,7 +49,7 @@ void AWesternPlayer::BeginPlay()
 		}
 	}
 	
-
+	
 	SetPauseMenu();
 }
 

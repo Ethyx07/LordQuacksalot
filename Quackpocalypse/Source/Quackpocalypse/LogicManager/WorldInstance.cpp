@@ -80,3 +80,14 @@ AWorldLogicManager* UWorldInstance::GetCurrentLogic()
 	return CurrentWorldLogic;
 }
 
+void UWorldInstance::UpdateRotationValue(float RotationValue)
+{
+	RotationMultiplier = RotationValue;
+	APaperPlayer* UpdatePlayer = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
+	if(UpdatePlayer)
+	{
+		UpdatePlayer->RotationModifier = RotationMultiplier;
+		
+	}
+}
+

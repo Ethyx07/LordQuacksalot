@@ -47,6 +47,8 @@ APaperPlayer::APaperPlayer()
 void APaperPlayer::BeginPlay()
 {
 	Super::BeginPlay();
+	UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
+	RotationModifier = WorldInstance->RotationMultiplier;
 	/*UWorldInstance* CurrentWorld = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
 	for( TPair<FString, bool> LevelStatus : CurrentWorld->CompletedLevels)
 	{
