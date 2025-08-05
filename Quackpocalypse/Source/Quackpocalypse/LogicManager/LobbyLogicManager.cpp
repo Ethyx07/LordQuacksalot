@@ -38,7 +38,7 @@ void ALobbyLogicManager::OnLevelReturn()
 
 	if(CheckLevelCompletion())
 	{
-		UE_LOG(LogTemp, Warning, TEXT("Boss Level Unlocked"))
+		UnlockBossLevel();
 	}
 	
 }
@@ -60,4 +60,8 @@ bool ALobbyLogicManager::CheckLevelCompletion()
 
 void ALobbyLogicManager::UnlockBossLevel()
 {
+	if(BossPortal)
+	{
+		BossPortal->BecomeVisible();
+	}
 }

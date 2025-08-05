@@ -23,6 +23,9 @@ public:
 	bool bReturningToLobby = false;
 
 	UPROPERTY(EditAnywhere)
+	bool bAppearOnStart = true;
+
+	UPROPERTY(EditAnywhere)
 	UStaticMeshComponent* PortalComponent;
 
 protected:

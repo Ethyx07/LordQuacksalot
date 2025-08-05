@@ -87,7 +87,6 @@ void UWorldInstance::UpdateRotationValue(float RotationValue)
 	if(UpdatePlayer)
 	{
 		UpdatePlayer->RotationModifier = RotationMultiplier;
-		
 	}
 }
 

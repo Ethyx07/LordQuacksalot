@@ -217,11 +217,11 @@ FVector AWesternPlayer::HitTarget(FVector StartLocation, FVector EndLocation)
 	  HitResult,
 	  StartLocation,
 	  EndLocation,
-	  ECC_GameTraceChannel3, // The custom channel just for this trace
+	  ECC_Visibility, // The custom channel just for this trace
 	  QueryParams
   );
 	
-	//DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Red, false, 2.0, 0, 2.0);
+	DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Red, false, 2.0, 0, 2.0);
 	//UE_LOG(LogTemp, Warning, TEXT("%s"), *HitResult.GetActor()->GetName())
 	return HitResult.ImpactPoint;
 }

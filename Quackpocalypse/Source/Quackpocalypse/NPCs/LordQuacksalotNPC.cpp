@@ -73,7 +73,10 @@ void ALordQuacksalotNPC::Despawn()
 	UGameplayStatics::GetAllActorsOfClass(GetWorld(), APortal::StaticClass(), Portals);
 	for(AActor* Portal : Portals)
 	{
-		Cast<APortal>(Portal)->BecomeVisible();
+		if(Cast<APortal>(Portal)->bAppearOnStart)
+		{
+			Cast<APortal>(Portal)->BecomeVisible();
+		}
 	}
 	Destroy();
 }

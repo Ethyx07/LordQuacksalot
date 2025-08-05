@@ -4,6 +4,8 @@
 
 #include "CoreMinimal.h"
 #include "WorldLogicManager.h"
+#include "Quackpocalypse/Interactables/Portal.h"
+#include "Quackpocalypse/Interactables/Trophy.h"
 #include "LobbyLogicManager.generated.h"
 
 /**
@@ -19,12 +21,16 @@ public:
 	virtual void OnLevelStart() override;
 	virtual void CheckWinCondition() override;
 	virtual void OnLevelEnd() override;
-
 	virtual void OnLevelReturn();
-
+	
+	bool CheckLevelCompletion();
+	void UnlockBossLevel();
+	
 	APaperPlayer* Player;
 
-	bool CheckLevelCompletion();
+	UPROPERTY(EditAnywhere)
+	APortal* BossPortal;
+	
 
-	void UnlockBossLevel();
+	
 };
