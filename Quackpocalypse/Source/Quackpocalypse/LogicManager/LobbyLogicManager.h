@@ -23,4 +23,8 @@ public:
 	virtual void OnLevelReturn();
 
 	APaperPlayer* Player;
+
+	bool CheckLevelCompletion();
+
+	void UnlockBossLevel();
 };

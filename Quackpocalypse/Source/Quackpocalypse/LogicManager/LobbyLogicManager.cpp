@@ -2,6 +2,8 @@
 
 
 #include "LobbyLogicManager.h"
+
+#include "WorldInstance.h"
 #include "GameFramework/PlayerStart.h"
 #include "Camera/CameraActor.h"
 #include "Kismet/GameplayStatics.h"
@@ -11,6 +13,7 @@
 void ALobbyLogicManager::OnLevelStart()
 {
 	Super::OnLevelStart();
+	
 }
 
 void ALobbyLogicManager::CheckWinCondition()
@@ -32,5 +35,29 @@ void ALobbyLogicManager::OnLevelReturn()
 	TempPlayer->GetController()->Possess(Player);
 	TempPlayer->Destroy();
 	PlayerController->SetViewTargetWithBlend(Player->FollowCamera, 0.5);
+
+	if(CheckLevelCompletion())
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Boss Level Unlocked"))
+	}
 	
+}
+
+bool ALobbyLogicManager::CheckLevelCompletion()
+{
+	UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
+    	for( TPair<FString, bool> LevelStatus : WorldInstance->CompletedLevels)
+    	{
+    		FString LevelKey = LevelStatus.Key;
+    		bool bIsComplete = LevelStatus.Value;
+    		if(!bIsComplete)
+    		{
+    			return false;
+    		}
+    	}
+    	return true;
+}
+
+void ALobbyLogicManager::UnlockBossLevel()
+{
 }

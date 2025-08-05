@@ -9,7 +9,6 @@
 #include "Quackpocalypse/LogicManager/WorldInstance.h"
 #include "Blueprint/UserWidget.h"
 #include "Animation/WidgetAnimation.h"
-#include "Engine/TriggerBox.h"
 #include "Kismet/GameplayStatics.h"
 
 
@@ -172,11 +171,13 @@ void AWesternPlayer::Shoot()
 			if(!HitLocation.IsZero())
 			{
 				SpawnBullet(HitLocation);
+				
+				if(CrosshairWidget) //Only shoots when player hits something
+				{
+					Cast<UCrosshairWidget>(CrosshairWidget)->PlayReloadAnimation();
+				}
 			}
-			if(CrosshairWidget)
-			{
-				Cast<UCrosshairWidget>(CrosshairWidget)->PlayReloadAnimation();
-			}
+			
 		}
 		else
 		{
@@ -216,7 +217,7 @@ FVector AWesternPlayer::HitTarget(FVector StartLocation, FVector EndLocation)
 	  HitResult,
 	  StartLocation,
 	  EndLocation,
-	  ECC_Visibility, // Use visibility channel for hits
+	  ECC_GameTraceChannel3, // The custom channel just for this trace
 	  QueryParams
   );
 	
