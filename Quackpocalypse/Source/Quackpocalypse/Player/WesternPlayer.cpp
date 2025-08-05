@@ -55,10 +55,6 @@ void AWesternPlayer::BeginPlay()
 void AWesternPlayer::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
-	if(FollowCamera)
-	{
-		UE_LOG(LogTemp, Warning, TEXT("WAH"))
-	}
 	if(PauseMenuWidget)
 	{
 		if(!bCrosshairReturned && !PauseMenuWidget->bInPauseMenu)
@@ -207,23 +203,34 @@ void AWesternPlayer::SpawnBullet(FVector HitLocation)
 }
 
 
-FVector AWesternPlayer::HitTarget(FVector StartLocation, FVector EndLocation)
+FVector AWesternPlayer::HitTarget(FVector StartLocation, FVector EndLocation) //Checks what has been hit by the ray, returning the point that it has been hit at
 {
-	FHitResult HitResult;
+	TArray<FHitResult> HitResults;
 	FCollisionQueryParams QueryParams;
 	QueryParams.AddIgnoredActor(this);
 
-	bool bHit = GetWorld()->LineTraceSingleByChannel(
-	  HitResult,
+	bool bHit = GetWorld()->LineTraceMultiByChannel( //Multi because it ensures that if the camera is clipping it can still check multiple hits
+	  HitResults,
 	  StartLocation,
 	  EndLocation,
 	  ECC_Visibility, // The custom channel just for this trace
 	  QueryParams
   );
 	
-	DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Red, false, 2.0, 0, 2.0);
-	//UE_LOG(LogTemp, Warning, TEXT("%s"), *HitResult.GetActor()->GetName())
-	return HitResult.ImpactPoint;
+	//DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Red, false, 2.0, 0, 2.0);
+	if(bHit) //Only runs if something is hit to prevent error from HitResults[0]
+	{
+		for(FHitResult Hits : HitResults) //Loops through list from first hit to last
+			{
+			if (Hits.GetActor()->ActorHasTag(FName("EnemyDuck"))) //If any of the hits are an enemy duck, returns their impact point (if it hits 2 or more enemies it takes the first one hit)
+				{
+				return Hits.ImpactPoint;
+				}
+			}
+		return HitResults[0].ImpactPoint; //If their is no enemy hit then it fires at the first object it hit
+	}
+	return FVector::Zero();
+	
 }
 
 void AWesternPlayer::Reload()
