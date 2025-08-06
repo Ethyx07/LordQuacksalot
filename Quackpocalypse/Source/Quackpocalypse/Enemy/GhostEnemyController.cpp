@@ -5,6 +5,11 @@
 
 #include "BehaviorTree/BlackboardComponent.h"
 
+/**
+ * AI Controller for the Ghost Enemies
+ * The brains of the ghosts, allows for their chase and patrol actions
+ */
+
 AGhostEnemyController::AGhostEnemyController()
 {
 	PrimaryActorTick.bCanEverTick = true;
@@ -55,7 +60,7 @@ void AGhostEnemyController::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	if(TargetPlayer)
 	{
-		Controlled->PaperFlipbookComponent->SetRelativeRotation(TargetPlayer->FlipbookComponent->GetComponentRotation());
+		Controlled->PaperFlipbookComponent->SetRelativeRotation(TargetPlayer->FlipbookComponent->GetComponentRotation()); //Ensures enemy always faces camera as they are 2D
 		if(TargetPlayer->PlayerPossessionState == PossessionState::Neutral) //Only chase unprotected player
 		{
 			if(BlackboardComponent->GetValueAsBool("ChasePlayer"))
@@ -76,12 +81,12 @@ void AGhostEnemyController::Tick(float DeltaSeconds)
 	}
 	else
 	{
-		TargetPlayer = Cast<AStealthPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
+		TargetPlayer = Cast<AStealthPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn()); //Casts for target player if none is found to prevent errors with nullpointers
 		BlackboardComponent->ClearValue("ChasePlayer");
 	}
 }
 
-void AGhostEnemyController::SetNextPatrolPoint()
+void AGhostEnemyController::SetNextPatrolPoint() //Checks its list of patrol points and moves to the next in the list
 {
 	PatrolIndex += 1;
 	if(PatrolIndex > Controlled->PatrolPath.Num() - 1)
@@ -92,7 +97,7 @@ void AGhostEnemyController::SetNextPatrolPoint()
 	BlackboardComponent->SetValueAsVector("PatrolPoint", PatrolPoint);
 }
 
-void AGhostEnemyController::OnSensesUpdated(AActor* UpdatedActor, FAIStimulus Stimulus)
+void AGhostEnemyController::OnSensesUpdated(AActor* UpdatedActor, FAIStimulus Stimulus) //If player is spotted, allows for enemy to chase
 {
 	AStealthPlayer* SensedPlayer = Cast<AStealthPlayer>(UpdatedActor);
 	UE_LOG(LogTemp, Warning, TEXT("Spotted actor"))

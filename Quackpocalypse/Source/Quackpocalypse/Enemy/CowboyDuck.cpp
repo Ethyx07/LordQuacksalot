@@ -11,6 +11,10 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 
+/**
+ * The Actor class for all CowboyDucks/Shooting Enemies
+ */
+
 // Sets default values
 ACowboyDuck::ACowboyDuck()
 {
@@ -22,7 +26,7 @@ ACowboyDuck::ACowboyDuck()
 	
 }
 
-void ACowboyDuck::Flee()
+void ACowboyDuck::Flee() //Enables enemy to flee when player reaches defeat goal
 {
 	Cast<ACowboyDuckController>(GetController())->Flee();
 	StopAudio();
@@ -60,42 +64,42 @@ void ACowboyDuck::SetupPlayerInputComponent(UInputComponent* PlayerInputComponen
 
 }
 
-void ACowboyDuck::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor)
+void ACowboyDuck::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) //Implements damage interface specific to this enemy
 {
 	//IDamageable::DealDamage_Implementation(HitActor, FiredActor);
 	EnemyHealth -= 1;
 	AWesternPlayer* Player = Cast<AWesternPlayer>(FiredActor);
 	UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
 	AWestLogicManager* LogicManager = Cast<AWestLogicManager>(WorldInstance->GetCurrentLogic());
-	if(BossUI)
+	if(BossUI) //Checks if the enemy is the boss to update its ui
 	{
 		BossUI->UpdateUI(EnemyHealth);
 	}
-	if(Player && EnemyHealth <= 0)
+	if(Player && EnemyHealth <= 0) //Once player health reaches 0 this runs
 	{
 		if(BossUI)
 		{
 			BossUI->DeleteUI();
 			FRotator SpawnRotation = FRotator(0,0, 0);
-			GetWorld()->SpawnActor(TrophyClass, &TrophySpawnLocation, &SpawnRotation);
+			GetWorld()->SpawnActor(TrophyClass, &TrophySpawnLocation, &SpawnRotation); //Spawns trophy and removes ui upon boss being defeated
 		}
 		if(!BossUI)
 		{
 			Player->CurrentKills += 1;
-			LogicManager->CheckWinCondition();
+			LogicManager->CheckWinCondition(); //Checks if player has reached the defeat goal for that area
 		}
 		EnemyFlipbook->SetFlipbook(DieFlipbook);
 		Cast<ACowboyDuckController>(GetController())->Dying();
 		bClearFootsteps = true;
-		StopAudio();
+		StopAudio(); //Stops footsteps and quacking audio
 		GetWorld()->GetTimerManager().SetTimer(ActionTimer, this, &ACowboyDuck::EnemyDespawn, EnemyFlipbook->GetFlipbookLength() - 0.15, false);
 	}
 	
 }
 
-void ACowboyDuck::EnemyDespawn()
+void ACowboyDuck::EnemyDespawn() //Resets the spawner used by the enemy which allows that spawner to spawn a new enemy
 {
-	Spawner->ResetSpawner();
+	Spawner->ResetSpawner(); 
 	UE_LOG(LogTemp, Warning, TEXT("%s"), *Spawner->GetName())
 	GetRootComponent()->DestroyComponent();
 	Destroy();

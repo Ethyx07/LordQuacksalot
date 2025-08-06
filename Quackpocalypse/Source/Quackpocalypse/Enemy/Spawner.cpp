@@ -2,8 +2,14 @@
 
 
 #include "Spawner.h"
-
 #include "NavigationSystem.h"
+
+/**
+ * Spawner Class
+ * Spawns an actor at its location and only allows for 1 actor to be spawned there at a time
+ * Allows for iterations through an array of spawner actors stored in other classes to get random spawns
+ * Ensures enemies spawn on the ground
+ */
 
 // Sets default values
 ASpawner::ASpawner()
@@ -29,7 +35,7 @@ void ASpawner::Tick(float DeltaTime)
 }
 
 
-FVector ASpawner::FireRayDown(FVector StartLocation, FVector EndLocation) //Checks if the projected spot is on the nav mesh
+FVector ASpawner::FireRayDown(FVector StartLocation, FVector EndLocation) //Checks if the projected spot is on the nav mesh ans spawns it at that location if true
 {
 	UNavigationSystemV1* NavSys = UNavigationSystemV1::GetCurrent(GetWorld());
 	FNavLocation ProjectedLocation;
@@ -40,9 +46,9 @@ FVector ASpawner::FireRayDown(FVector StartLocation, FVector EndLocation) //Chec
 	return FVector(0,0,0);
 }
 
-AActor* ASpawner::SpawnEnemy(TSubclassOf<AActor> ActorClass)
+AActor* ASpawner::SpawnEnemy(TSubclassOf<AActor> ActorClass) //Takes in a Subclass of actor to spawn, each spawner only stores 1 enemy at a time
 {
-	if(SpawnedEnemy == nullptr)
+	if(SpawnedEnemy == nullptr) 
 	{
 		FVector SpawnLocation = GetActorLocation();
 		FRotator SpawnRotation = GetActorRotation();
@@ -52,7 +58,7 @@ AActor* ASpawner::SpawnEnemy(TSubclassOf<AActor> ActorClass)
 	return nullptr;
 }
 
-void ASpawner::ResetSpawner()
+void ASpawner::ResetSpawner() //Resets spawner to allow for new enemy to spawn (occurs when past enemy is defeated)
 {
 	SpawnedEnemy = nullptr;
 }

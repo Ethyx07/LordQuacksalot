@@ -10,6 +10,10 @@
 #include "Quackpocalypse/LogicManager/WorldInstance.h"
 #include "Quackpocalypse/Player/WesternPlayer.h"
 
+/**
+ * Controller for all cowboy ducks. Used for Billy Jr, normal ducks and Sheriff Boss
+ */
+
 ACowboyDuckController::ACowboyDuckController()
 {
 }
@@ -41,7 +45,7 @@ void ACowboyDuckController::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	if(TargetPlayer)
 	{
-		Controlled->EnemyFlipbook->SetRelativeRotation(TargetPlayer->FlipbookComponent->GetComponentRotation());
+		Controlled->EnemyFlipbook->SetRelativeRotation(TargetPlayer->FlipbookComponent->GetComponentRotation()); //Ensures enemy always faces player
 	}
 	UpdateTargetLocation += DeltaSeconds;
 	if(FVector::Dist(TargetPlayer->GetActorLocation(), Controlled->GetActorLocation()) >= 700.0f)
@@ -52,7 +56,7 @@ void ACowboyDuckController::Tick(float DeltaSeconds)
 	{
 		BlackboardComponent->ClearValue("bTripleShot");
 	}
-	if(TargetPlayer && UpdateTargetLocation >= 1.5)
+	if(TargetPlayer && UpdateTargetLocation >= 1.5) //Sets target position every 1.5s
 	{
 		UpdateTargetLocation = 0;
 		BlackboardComponent->SetValueAsVector("PlayerPosition", TargetPlayer->GetActorLocation());
@@ -70,7 +74,7 @@ void ACowboyDuckController::Tick(float DeltaSeconds)
 
 void ACowboyDuckController::ShootAtTarget()
 {
-	if(CheckIfTargetInLineOfSight()) //Calls a function that checks if the player is in direct LOS
+	if(CheckIfTargetInLineOfSight()) //Calls a function that checks if the player is in direct LOS instead of just shooting through walls
 	{
 		Controlled->EnemyFlipbook->SetFlipbook(ShootFlipbook);
 		GetWorld()->GetTimerManager().SetTimer(AnimationTimer, this, &ACowboyDuckController::ResetAnimation, Controlled->EnemyFlipbook->GetFlipbookLength(), false);
@@ -86,13 +90,13 @@ void ACowboyDuckController::ShootAtTarget()
 	
 }
 
-void ACowboyDuckController::Dying()
+void ACowboyDuckController::Dying() //When dying, cancels ability to do anything except for stand still and play die animation
 {
 	BlackboardComponent->SetValueAsBool("bDying", true);
 	BlackboardComponent->ClearValue("bCanShoot");
 }
 
-bool ACowboyDuckController::CheckIfTargetInLineOfSight()
+bool ACowboyDuckController::CheckIfTargetInLineOfSight() //Fires a ray from enemy sight to player. If it hits player then it means it has direct LOS and returns true
 {
 	FHitResult HitResult;
 	FCollisionQueryParams QueryParams;
@@ -119,7 +123,7 @@ bool ACowboyDuckController::CheckIfTargetInLineOfSight()
 	return false;
 }
 
-void ACowboyDuckController::TripleShotAtTarget()
+void ACowboyDuckController::TripleShotAtTarget() //Tri shot that fires 3 bullets in a spray style
 {
 	if(CheckIfTargetInLineOfSight())
 	{
@@ -131,7 +135,7 @@ void ACowboyDuckController::TripleShotAtTarget()
 			FVector SpawnLocation = GetPawn()->GetActorLocation();
 			FRotator SpawnRotation = GetPawn()->GetActorRotation() + FRotator(0,90, 0);
 			TargetDirection.Normalize();
-			int RotationAngle = -15 + (15 * i);
+			int RotationAngle = -15 + (15 * i); //First shot is -15 degrees rotation of enemy forward vector, then 0 degrees then +15 degrees making a spray pattern
 			FRotator BulletRotation = FRotator(0,RotationAngle,0);
 			TargetDirection = BulletRotation.RotateVector(TargetDirection);
 			ABulletProjectile* TempBullet = Cast<ABulletProjectile>(GetWorld()->SpawnActor(BulletClass, &SpawnLocation, &SpawnRotation));
@@ -143,7 +147,7 @@ void ACowboyDuckController::TripleShotAtTarget()
 	
 }
 
-void ACowboyDuckController::Flee()
+void ACowboyDuckController::Flee() //Plays when target goal for the area is complete, the survivors fly away and despawn
 {
 	Controlled->EnemyFlipbook->SetFlipbook(FlyFlipbook);
 	BlackboardComponent->ClearValue("bCanShoot");
@@ -153,7 +157,7 @@ void ACowboyDuckController::Flee()
 
 
 
-void ACowboyDuckController::ResetAnimation()
+void ACowboyDuckController::ResetAnimation() //If they arent moving or dying they play their idle animation
 {
 	if(!BlackboardComponent->GetValueAsBool("bDying") || !BlackboardComponent->GetValueAsBool("bFleeing"))
 	{
