@@ -3,6 +3,9 @@
 
 #include "Lever.h"
 
+/**
+ * The Lever class used for interactions between a player and the world (programmed in animation for the level pulling)
+ */
 // Sets default values
 ALever::ALever()
 {
@@ -25,7 +28,7 @@ void ALever::BeginPlay()
 void ALever::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-	if(bActivated && !bAnimationFinished)
+	if(bActivated && !bAnimationFinished) //Pulls the level on interaction
 	{
 		FRotator Rotation = LeverHandle->GetRelativeRotation();
 		Rotation.Pitch += DeltaTime * Speed;
@@ -37,7 +40,7 @@ void ALever::Tick(float DeltaTime)
 			Rotation.Pitch = 20;
 			LeverHandle->SetRelativeRotation(Rotation);
 			bAnimationFinished = true;
-			if(StealthManager)
+			if(StealthManager) //Plays cinematic if in the stealth level
 			{
 				StealthManager->BeginCinematic();
 			}
@@ -46,13 +49,11 @@ void ALever::Tick(float DeltaTime)
 
 }
 
-void ALever::Interact_Implementation(AActor* Interactor)
+void ALever::Interact_Implementation(AActor* Interactor) //Implements interaction interface
 {
 	if(!bActivated)
 	{
 		bActivated = true;
-		UE_LOG(LogTemp,Warning, TEXT ("Interact"))
-		
 	}
 	
 }
