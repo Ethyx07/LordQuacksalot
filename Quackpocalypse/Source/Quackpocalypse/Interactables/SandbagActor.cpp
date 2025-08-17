@@ -3,11 +3,15 @@
 
 #include "SandbagActor.h"
 
+/**
+ * Sandbag Actor used for scripted drops. Primarily used in stealth level when player interacts with lever
+ */
+
 // Sets default values
 ASandbagActor::ASandbagActor()
 {
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
-	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bCanEverTick = false;
 	SandbagMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Sandbag Mesh"));
 	RootComponent = SandbagMesh;
 }
@@ -26,10 +30,9 @@ void ASandbagActor::Tick(float DeltaTime)
 
 }
 
-void ASandbagActor::Drop()
+void ASandbagActor::Drop() //Activates physics and adds a downwards force to actor
 {
 	SandbagMesh->SetSimulatePhysics(true);
 	SandbagMesh->AddForce(FVector(0,0,20));
-	UE_LOG(LogTemp,Warning, TEXT("DROPPED"))
 }
 

@@ -5,6 +5,10 @@
 
 #include "Quackpocalypse/Player/PaperPlayer.h"
 
+
+/**
+ * The soup actor collected during the tutorial. Can later be refactored for other items that are added
+ */
 // Sets default values
 ASoupCollector::ASoupCollector()
 {
@@ -26,9 +30,9 @@ void ASoupCollector::BeginPlay()
 }
 
 // Called every frame
-void ASoupCollector::Tick(float DeltaTime)
+void ASoupCollector::Tick(float DeltaTime) //Makes sure it always follows the player camera and bobs up and down
 {
-	Super::Tick(DeltaTime);
+	Super::Tick(DeltaTime); 
 	if(TargetPlayer != Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn()))
 	{
 		TargetPlayer = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
@@ -46,7 +50,7 @@ void ASoupCollector::Tick(float DeltaTime)
 	SetActorLocation(NewLocation);
 }
 
-void ASoupCollector::Interact_Implementation(AActor* Interactor)
+void ASoupCollector::Interact_Implementation(AActor* Interactor) //Implements interact interface to set player's boolean to true then destroys itself
 {
 	IInteractable::Interact_Implementation(Interactor);
 	if(Cast<APaperPlayer>(Interactor))

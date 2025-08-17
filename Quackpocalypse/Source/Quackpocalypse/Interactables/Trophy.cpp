@@ -6,6 +6,9 @@
 #include "Kismet/GameplayStatics.h"
 #include "Quackpocalypse/LogicManager/WorldInstance.h"
 
+/**
+ * The actor used at the end of every level that the player collects to complete said level
+ */
 // Sets default values
 ATrophy::ATrophy()
 {
@@ -28,7 +31,7 @@ void ATrophy::BeginPlay()
 }
 
 // Called every frame
-void ATrophy::Tick(float DeltaTime)
+void ATrophy::Tick(float DeltaTime) //Ensures it always faces the player camera and bobs
 {
 	Super::Tick(DeltaTime);
 
@@ -47,12 +50,12 @@ void ATrophy::Tick(float DeltaTime)
 
 }
 
-void ATrophy::Interact_Implementation(AActor* Interactor)
+void ATrophy::Interact_Implementation(AActor* Interactor) 
 {
 	IInteractable::Interact_Implementation(Interactor);
 	UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
-	WorldInstance->CompletedLevels[LevelKey] = true;
-	WorldInstance->SetCurrentWorldLogic("Lobby", true);
+	WorldInstance->CompletedLevels[LevelKey] = true; //Sets the current level's completed value to true
+	WorldInstance->SetCurrentWorldLogic("Lobby", true); //Returns player to the lobby and runs the lobby return logic
 	Destroy();
 }
 
