@@ -5,6 +5,10 @@
 
 #include "BehaviorTree/BlackboardComponent.h"
 #include "Quackpocalypse/Enemy/GhostEnemyController.h"
+/**
+ * A service for the enemy ai that updates its patrol point to the next one (Allows for key patrol points that the enemy moves to in order)
+ */
+
 
 UUpdatePatrolLocation::UUpdatePatrolLocation()
 {

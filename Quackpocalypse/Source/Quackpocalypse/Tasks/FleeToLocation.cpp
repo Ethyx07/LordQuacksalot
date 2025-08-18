@@ -4,6 +4,10 @@
 #include "FleeToLocation.h"
 
 #include "Quackpocalypse/Enemy/CowboyDuckController.h"
+/**
+ * Custom task that overrides the AI and forces it to flee to a location before destroying it. Used when there are more enemies than the number required to
+ * be defeated and the remainder run away
+ */
 
 UFleeToLocation::UFleeToLocation()
 {

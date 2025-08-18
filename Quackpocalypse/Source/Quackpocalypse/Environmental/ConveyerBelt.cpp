@@ -2,7 +2,9 @@
 
 
 #include "ConveyerBelt.h"
-
+/**
+ * Conveyer Belt Class used for final boss fight. Only used in setup so that values such as speed can later be changed by other classes/logic managers
+ */
 
 // Sets default values
 AConveyerBelt::AConveyerBelt()

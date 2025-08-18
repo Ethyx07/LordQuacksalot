@@ -5,6 +5,10 @@
 
 #include "Quackpocalypse/Enemy/CowboyDuckController.h"
 
+/**
+ * Custom task that has the AI move towards the player. Used alongside the AI's custom sight function
+ */
+
 UMoveToPlayer::UMoveToPlayer()
 {
 	bNotifyTick = true;

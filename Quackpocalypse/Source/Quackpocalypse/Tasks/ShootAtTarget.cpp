@@ -5,6 +5,10 @@
 
 #include "Quackpocalypse/Enemy/CowboyDuckController.h"
 
+/**
+ * Custom task for shooting at the player when its confirmed that they have LOS
+ */
+
 EBTNodeResult::Type UShootAtTarget::ExecuteTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory)
 {
 	UBehaviorTreeComponent* Component = &OwnerComp;

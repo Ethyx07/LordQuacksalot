@@ -55,7 +55,7 @@ void ABulletProjectile::Tick(float DeltaTime)
 		//FlipbookComponent->SetRelativeRotation(FlipbookComponent->GetRelativeRotation() + FRotator(0,180,0));
 		//bIsFlipped = true;
 	}
-	if(OwningActor && bRotates)
+	if(OwningActor && bRotates) //Allows for projectiles (egg) that are suppose to spin to spin
 	{
 		FlipbookComponent->AddLocalRotation(FRotator(10,0,0));
 	}
@@ -67,7 +67,7 @@ void ABulletProjectile::OnBulletOverlap(UPrimitiveComponent* OverlappedComponent
 {
 	if(OtherActor != OwningActor && OwningActor)
 	{
-		if(OtherActor->Implements<UDamageable>())
+		if(OtherActor->Implements<UDamageable>()) //Checks if actor it collides with implements the Damageable interface and if so executes its function
 		{
 			IDamageable::Execute_DealDamage(OtherActor, OtherActor, OwningActor);
 			

@@ -4,6 +4,9 @@
 #include "TripleShootAtTarget.h"
 
 #include "Quackpocalypse/Enemy/CowboyDuckController.h"
+/**
+ * Custom task for shooting a spreadshot 3 bullet attack at the player when they are confirmed to be in LOS. Used by boss enemies
+ */
 
 EBTNodeResult::Type UTripleShootAtTarget::ExecuteTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory)
 {
