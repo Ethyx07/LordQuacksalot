@@ -6,7 +6,9 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Quackpocalypse/Player/PaperPlayer.h"
 #include "Quackpocalypse/Player/WesternPlayer.h"
-
+/**
+ * Base NPC Class used for NPC's that dont directly interact with the world (Just have an intro dialogue and a random set of dialogue afterwards)
+ */
 // Sets default values
 ANPC::ANPC()
 {
@@ -34,34 +36,34 @@ void ANPC::Tick(float DeltaTime)
 	APaperPlayer* Player = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
 	if(Player)
 	{
-		CharacterFlipbook->SetRelativeRotation(Player->GetActorRotation() + FRotator(0,90,0));
+		CharacterFlipbook->SetRelativeRotation(Player->GetActorRotation() + FRotator(0,90,0)); //Ensures it always faces the player camera
 	}
 
 }
 
 void ANPC::Interact_Implementation(AActor* Interactor)
 {
-	if(!bWaiting)
+	if(!bWaiting) //Prevents interaction from occuring if already talking to the player or custom animation is currently running
 	{
 		PlayerActor = Interactor;
-		SelectDialogue();
-		NextLineIndex();
+		SelectDialogue(); //Determines which dialogue row will be used
+		NextLineIndex(); //Sets the current line index in the dialogue list
 		bTalking = true;
-		if(NPCDialogueTable)
+		if(NPCDialogueTable) //Finds the dialogue table for NPCS
 		{
 			TArray<FDialogueRow*> Rows;
 			NPCDialogueTable->GetAllRows(TEXT("Gathering Rows"), Rows);
 			for(FDialogueRow* Row : Rows)
 			{
-				if(Row->Name == NPCName && Row->Index == DialogueIndex)
+				if(Row->Name == NPCName && Row->Index == DialogueIndex) //Finds the row that contains the same NPCName and the selected DialogueIndex
 				{
 					DialogueList = Row->Dialogue;
 					DialogueEffects = Row->TextEffectSet;
 					APaperPlayer* Player = Cast<APaperPlayer>(Interactor);
 					Player->DialogueWidget->CurrentNPC = this;
-					Player->PaperPlayerWidget->HideInteract();
+					Player->PaperPlayerWidget->HideInteract(); //Hides interaction text
 					Player->DialogueWidget->UpdateText(DialogueList[InstanceIndex]);
-					Player->DialogueStarted();
+					Player->DialogueStarted(); //Begins dialogue and displays its textbox
 					Player->GetCharacterMovement()->DisableMovement();
 					return;
 				}
@@ -101,8 +103,8 @@ void ANPC::EndDialogue()
 	{
 		CharacterFlipbook->SetFlipbook(FlipbookList["Idle"]);
 	}
-	DialogueIndex += 1;
-	InstanceIndex = 0;
+	DialogueIndex += 1; //Counter for number of dialogues completed. If > 1, intro dialogue has been completed and future will be from the list of random dialogue
+	InstanceIndex = 0; //Instances are used for each sentence of dialogue
 	bTalking = false;
 	APaperPlayer* Player = Cast<APaperPlayer>(PlayerActor);
 	if(Player)
@@ -116,7 +118,7 @@ void ANPC::EndDialogue()
 void ANPC::SelectDialogue() //Finds all rows with the npc name. Gets total number of these rows. Randomly sets index to between 1 and this number of rows - 1 (0 will always be the introductory dialogue)
 {
 	int DialogueQuantity = 0;
-	if(DialogueIndex != 0)
+	if(DialogueIndex != 0) //Only randomly selects if the dialogue index isnt 0 as 0 means its intro dialogue
 	{
 		TArray<FDialogueRow*> Rows;
 		NPCDialogueTable->GetAllRows("Dialogue Selection", Rows);
@@ -127,13 +129,13 @@ void ANPC::SelectDialogue() //Finds all rows with the npc name. Gets total numbe
 				DialogueQuantity += 1;
 			}
 		}
-		if(DialogueQuantity > 2)
+		if(DialogueQuantity > 2) //If there are more than 2 dialogue quantities (this counts the intro one) it selects from index 1 (excludes intro) to Quant - 1
 		{
 			DialogueIndex = FMath::RandRange(1, DialogueQuantity - 1);
 		}
 		else
 		{
-			DialogueIndex = 1; //All NPCs must have 2 dialogues. An introductory one and a secondary one afterwards
+			DialogueIndex = 1; //All NPCs must have 2 dialogues. An introductory one and a secondary one afterwards. If there are only 2 dialogues then index 1 will always be selected after intro
 		}
 		
 	}

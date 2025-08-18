@@ -8,9 +8,13 @@
 #include "Quackpocalypse/Player/PaperPlayer.h"
 #include "Quackpocalypse/Player/StealthPlayer.h"
 
+/**
+ * The Ghost Boss NPC for the Stealth Level. Has an alternative interaction for its dialogue and instead the dialogue is activated externally
+ */
+
 void AGhostBossNPC::Interact_Implementation(AActor* Interactor)
 {
-	if(!bWaiting && bDialogueActive)
+	if(!bWaiting && bDialogueActive) //Only able to use this interaction when dialogue is already active. Dialogue for this NPC isnt activated by talking to them
 	{
 		NextLineIndex();
 		bTalking = true;
@@ -21,7 +25,7 @@ void AGhostBossNPC::Interact_Implementation(AActor* Interactor)
 			NPCDialogueTable->GetAllRows(TEXT("Gathering Rows"), Rows);
 			for(FDialogueRow* Row : Rows)
 			{
-				if(Row->Name == NPCName && Row->Index == DialogueIndex)
+				if(Row->Name == NPCName && Row->Index == DialogueIndex)  //Gets all rows with the same name and then specifically stores the row that shares the dialogue index
 				{
 					DialogueList = Row->Dialogue;
 					DialogueEffects = Row->TextEffectSet;
@@ -38,7 +42,7 @@ void AGhostBossNPC::Interact_Implementation(AActor* Interactor)
 	}
 }
 
-void AGhostBossNPC::NextLineIndex()
+void AGhostBossNPC::NextLineIndex() //Plays at each time the player hits the boss with the sandbags
 {
 	if(FlipbookList.Contains("Hurt"))
 	{
@@ -64,7 +68,7 @@ void AGhostBossNPC::Despawn()
 	}
 }
 
-void AGhostBossNPC::SpawnTrophy()
+void AGhostBossNPC::SpawnTrophy() //Spawns the level trophy upon defeating this boss. Destroying itself after spowning it
 {
 	CharacterFlipbook->SetLooping(false);
 	if(!MainPlayer)
