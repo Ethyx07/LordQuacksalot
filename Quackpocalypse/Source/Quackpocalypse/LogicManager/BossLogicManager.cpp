@@ -17,7 +17,3 @@ void ABossLogicManager::OnLevelEnd()
 {
 	Super::OnLevelEnd();
 }
-
-void ABossLogicManager::OnLevelReturn()
-{
-}
