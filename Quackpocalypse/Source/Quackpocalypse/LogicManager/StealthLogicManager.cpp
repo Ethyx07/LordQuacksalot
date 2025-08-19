@@ -70,9 +70,6 @@ void AStealthLogicManager::BeginCinematic()
 	GetWorld()->GetTimerManager().SetTimer(LightsTimer, this, &AStealthLogicManager::DropBag, 1, false);
 	LevelPlayer->PlayerPossessionState = PossessionState::Protected;
 	
-	
-	
-	
 }
 
 void AStealthLogicManager::DropBag()
@@ -116,6 +113,10 @@ void AStealthLogicManager::UpdateBoss()
 void AStealthLogicManager::DestroyBoss()
 {
 	BossNPC->Despawn();
+	if(PostProcessVolume)
+	{
+		PostProcessVolume->bEnabled = false;
+	}
 }
 
 

@@ -62,4 +62,7 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	TArray<ASandbagActor*> Sandbags;
+
+	UPROPERTY(EditAnywhere)
+	APostProcessVolume* PostProcessVolume;
 };
