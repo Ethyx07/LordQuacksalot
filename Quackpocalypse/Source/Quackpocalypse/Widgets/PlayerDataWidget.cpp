@@ -39,3 +39,11 @@ void UPlayerDataWidget::ReloadAmmo()
 		Image->SetRenderOpacity(1);
 	}
 }
+
+void UPlayerDataWidget::ClearAmmo()
+{
+	for(UImage* Image : AmmoCount)
+	{
+		Image->SetRenderOpacity(0);
+	}
+}

@@ -34,6 +34,7 @@ public:
 	void UpdateAmmo(int Index);
 
 	void ReloadAmmo();
+	void ClearAmmo();
 	
 	
 };

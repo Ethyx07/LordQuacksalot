@@ -84,8 +84,8 @@ void AStealthPlayer::RevealPressed()
 	}
 	
 }
-/*Hides enemies and returns player movement to its normal speed upon releasing the reveal button*/
-void AStealthPlayer::RevealReleased()
+
+void AStealthPlayer::RevealReleased() //Hides enemies and returns player movement to its normal speed upon releasing the reveal button
 {
 	bRevealing = false;
 	GetCharacterMovement()->MaxWalkSpeed = MovementSpeed;
@@ -164,14 +164,13 @@ void AStealthPlayer::ShakeLeft()
 		PossessionWidget->UpdateWiggleText(bLeftPressed);
 	}
 }
-/*Resets the possession status to neutral*/
-void AStealthPlayer::ResetProtection()
+
+void AStealthPlayer::ResetProtection() //Resets the possession status to neutral
 {
 	PlayerPossessionState = PossessionState::Neutral;
 }
 
-/*Binds actions for player to controls/inputs*/
-void AStealthPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+void AStealthPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) //Binds actions for player to controls/inputs
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 	UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent);
@@ -215,8 +214,7 @@ void AStealthPlayer::Tick(float DeltaSeconds)
 	}
 	
 }
-/*Sets Pause menu controls to the stealth level, if no pause menu, it creates it*/
-void AStealthPlayer::SetPauseMenu()
+void AStealthPlayer::SetPauseMenu() //Sets Pause menu controls to the stealth level, if no pause menu, it creates it
 {
 	if(PauseMenuWidget)
 	{
