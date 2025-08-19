@@ -10,7 +10,9 @@
 #include "Quackpocalypse/LogicManager/StealthLogicManager.h"
 #include "Quackpocalypse/LogicManager/WorldInstance.h"
 
-
+/*
+ * The actor that extends from paper player, primarily for any stealth based levels
+ */
 void AStealthPlayer::BeginPlay()
 {
 	Super::BeginPlay();
@@ -25,33 +27,15 @@ void AStealthPlayer::BeginPlay()
 		}
 		
 	}
-	SetPauseMenu();
+	SetPauseMenu(); //Sets the pause menu to display stealth controls
 	MovementSpeed =  GetCharacterMovement()->MaxWalkSpeed;
 }
 
 void AStealthPlayer::MoveVert(const FInputActionValue& Value)
 {
-	if(PlayerPossessionState != PossessionState::Possessed)
+	if(PlayerPossessionState != PossessionState::Possessed) //Player cannot move if possessed
 	{
-		FVector2D MovementVector = Value.Get<FVector2D>();
-
-		if(!MovementVector.IsNearlyZero())
-		{
-			if (MovementVector.X < 0 && !bIsFlipped)
-			{
-				bIsFlipped = true;
-				FlipbookComponent->SetRelativeRotation(PlayerDefaultRotation + FRotator(0,180,0));
-			}
-			else if(MovementVector.X > 0 && bIsFlipped)
-			{
-				bIsFlipped = false;
-				FlipbookComponent->SetRelativeRotation(PlayerDefaultRotation);
-			}
-			FVector MoveDirection = (MovementVector.X * GetActorRightVector() + MovementVector.Y * GetActorForwardVector());
-
-			MoveDirection.Z = 0.0f;
-			AddMovementInput(MoveDirection);
-		}
+		Super::MoveVert(Value);
 		if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral && !bRevealing)
 		{
 			FlipbookComponent->SetFlipbook(WalkFlipbook);
@@ -66,17 +50,9 @@ void AStealthPlayer::MoveVert(const FInputActionValue& Value)
 
 void AStealthPlayer::MoveDepth(const FInputActionValue& Value)
 {
-	if(PlayerPossessionState != PossessionState::Possessed)
+	if(PlayerPossessionState != PossessionState::Possessed) //Player cannot move if possessed
 	{
-		FVector2D MovementVector = Value.Get<FVector2D>();
-
-		if(!MovementVector.IsNearlyZero())
-		{
-			FVector MoveDirection = (MovementVector.Y * GetActorRightVector() + MovementVector.X * GetActorForwardVector());
-
-			MoveDirection.Z = 0.0f;
-			AddMovementInput(MoveDirection);
-
+		Super::MoveDepth(Value);
 			if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral && !bRevealing)
 			{
 				FlipbookComponent->SetFlipbook(WalkFlipbook);
@@ -86,7 +62,6 @@ void AStealthPlayer::MoveDepth(const FInputActionValue& Value)
 				FlipbookComponent->SetFlipbook(StealthFlipbook);
 			}
 		}
-	}
 	
 }
 
@@ -96,14 +71,12 @@ void AStealthPlayer::RevealPressed()
 	{
 		bRevealing = true;
 		FlipbookComponent->SetFlipbook(StealthFlipbook);
-		UE_LOG(LogTemp, Warning, TEXT("Visible"))
 		GetCharacterMovement()->MaxWalkSpeed = MovementSpeed/5;
 		TArray<AActor*> GhostEnemies;
 		UGameplayStatics::GetAllActorsOfClass(GetWorld(), AGhostEnemy::StaticClass(), GhostEnemies);
 		for(AActor* Enemy : GhostEnemies)
 		{
-			AGhostEnemy* TempEnemy = Cast<AGhostEnemy>(Enemy);
-			if(TempEnemy)
+			if(AGhostEnemy* TempEnemy = Cast<AGhostEnemy>(Enemy)) //All ghost enemies begin becoming visible
 			{
 				TempEnemy->BecomeVisible();
 			}
@@ -111,18 +84,16 @@ void AStealthPlayer::RevealPressed()
 	}
 	
 }
-
+/*Hides enemies and returns player movement to its normal speed upon releasing the reveal button*/
 void AStealthPlayer::RevealReleased()
 {
-	UE_LOG(LogTemp, Warning, TEXT("Invisible"))
 	bRevealing = false;
 	GetCharacterMovement()->MaxWalkSpeed = MovementSpeed;
 	TArray<AActor*> GhostEnemies;
 	UGameplayStatics::GetAllActorsOfClass(GetWorld(), AGhostEnemy::StaticClass(), GhostEnemies);
 	for(AActor* Enemy : GhostEnemies)
 	{
-		AGhostEnemy* TempEnemy = Cast<AGhostEnemy>(Enemy);
-		if(TempEnemy)
+		if(AGhostEnemy* TempEnemy = Cast<AGhostEnemy>(Enemy)) //All Ghost Enemies become invisible
 		{
 			TempEnemy->BecomeInvisible();
 		}
@@ -133,14 +104,11 @@ void AStealthPlayer::BeginPossession(AGhostEnemy* Enemy)
 {
 	PossessionEnemy = Enemy;
 	PossessionCounter += 1;
-	GetCharacterMovement()->DisableMovement();
-	/*FVector Location = GetActorLocation();
-	Location.Z += 50;
-	SetActorLocation(Location);*/ //For floating effect?
+	GetCharacterMovement()->DisableMovement(); 
 	if(PossessionWidget)
 	{
 		PossessionWidget->ShowPossession();
-		CurrentPossessionValue = 5 * PossessionCounter;
+		CurrentPossessionValue = 5 * PossessionCounter; //Current possession value starts higher and higher the more the player is possessed
 		PossessionWidget->UpdateProgress(CurrentPossessionValue/MaxPossessionValue);
 		PlayerPossessionState = PossessionState::Possessed;
 		FlipbookComponent->SetFlipbook(PossessionFlipbook);
@@ -158,12 +126,12 @@ void AStealthPlayer::EndPossession()
 		bLeftPressed = false;
 		bRightPressed = false;
 	}
-	GetWorld()->GetTimerManager().SetTimer(ProtectionTimer, this, &AStealthPlayer::ResetProtection, 5, false);
+	GetWorld()->GetTimerManager().SetTimer(ProtectionTimer, this, &AStealthPlayer::ResetProtection, 5, false); //Gives possession protection for 5s after getting free
 }
 
 void AStealthPlayer::ShakeRight()
 {
-	if(!bRightPressed && PlayerPossessionState == PossessionState::Possessed)
+	if(!bRightPressed && PlayerPossessionState == PossessionState::Possessed) //If right has not been pressed it has to before left can then be pressed
 	{
 		UE_LOG(LogTemp,Warning, TEXT("Shake Right"))
 		bRightPressed = true;
@@ -180,12 +148,10 @@ void AStealthPlayer::ShakeRight()
 }
 
 
-
 void AStealthPlayer::ShakeLeft()
 {
-	if(!bLeftPressed && PlayerPossessionState == PossessionState::Possessed)
+	if(!bLeftPressed && PlayerPossessionState == PossessionState::Possessed) //If left is false left must be pressed then right, creates a back and forth between left and right
 	{
-		UE_LOG(LogTemp,Warning, TEXT("Shake Left"))
 		bLeftPressed = true;
 		bRightPressed = false;
 		CurrentPossessionValue -= 1;
@@ -198,13 +164,13 @@ void AStealthPlayer::ShakeLeft()
 		PossessionWidget->UpdateWiggleText(bLeftPressed);
 	}
 }
-
+/*Resets the possession status to neutral*/
 void AStealthPlayer::ResetProtection()
 {
 	PlayerPossessionState = PossessionState::Neutral;
 }
 
-
+/*Binds actions for player to controls/inputs*/
 void AStealthPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
@@ -222,27 +188,24 @@ void AStealthPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 	{
 		EnhancedInputComponent->BindAction(LeftShakeAction, ETriggerEvent::Completed, this, &AStealthPlayer::ShakeLeft);
 	}
-	/*if(PossessAction)
-	{
-		EnhancedInputComponent->BindAction(PossessAction, ETriggerEvent::Completed, this, &AStealthPlayer::BeginPossession);
-	}*/
+	
 }
 
 void AStealthPlayer::Tick(float DeltaSeconds)
 {
 	
-	if(!bInCinematic && PlayerPossessionState != PossessionState::Possessed)
+	if(!bInCinematic && PlayerPossessionState != PossessionState::Possessed) //Super is only ran when the player isn't possessed or in a level cinematic
 	{
 		Super::Tick(DeltaSeconds);
 	}
 	
-	if(PlayerPossessionState == PossessionState::Possessed)
+	if(PlayerPossessionState == PossessionState::Possessed) //Counter for possession and its build up
 	{
 		CurrentPossessionValue += 1 * DeltaSeconds * (PossessionCounter);
 		PossessionWidget->UpdateProgress(CurrentPossessionValue/MaxPossessionValue);
 		UE_LOG(LogTemp, Warning, TEXT("%f"), CurrentPossessionValue)
 	}
-	if(CurrentPossessionValue >= MaxPossessionValue && !bGameOver)
+	if(CurrentPossessionValue >= MaxPossessionValue && !bGameOver) //Once player has become possessed, level failed and it resets
 	{
 		bGameOver = true;
 		UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
@@ -252,7 +215,7 @@ void AStealthPlayer::Tick(float DeltaSeconds)
 	}
 	
 }
-
+/*Sets Pause menu controls to the stealth level, if no pause menu, it creates it*/
 void AStealthPlayer::SetPauseMenu()
 {
 	if(PauseMenuWidget)

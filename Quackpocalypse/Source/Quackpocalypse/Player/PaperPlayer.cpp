@@ -17,6 +17,10 @@
 #include "PaperSpriteComponent.h"
 #include "Quackpocalypse/NPCs/NPC.h"
 
+/**
+ * Base Player Class for all Players. Controls movement and some animations
+ */
+
 // Sets default values
 APaperPlayer::APaperPlayer()
 {
@@ -27,16 +31,6 @@ APaperPlayer::APaperPlayer()
 
 	InteractBox = CreateDefaultSubobject<UBoxComponent>(TEXT("Interact Box"));
 	InteractBox->SetupAttachment(FlipbookComponent);
-
-	/*AttachmentComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Attachment Component")); 
-	AttachmentComponent->SetupAttachment(FlipbookComponent);
-	
-	BadgeSprite = CreateDefaultSubobject<UPaperSpriteComponent>(TEXT("Badge Sprite"));
-	BadgeSprite->SetupAttachment(AttachmentComponent);
-
-	BadgeSprite->SetVisibility(false);
-
-	AttachmentList.Add("West", BadgeSprite);*/
 	
 	GetCharacterMovement()->bOrientRotationToMovement = false;
 
@@ -49,20 +43,10 @@ void APaperPlayer::BeginPlay()
 	Super::BeginPlay();
 	UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
 	
-	RotationModifier = WorldInstance->RotationMultiplier;
-	/*UWorldInstance* CurrentWorld = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
-	for( TPair<FString, bool> LevelStatus : CurrentWorld->CompletedLevels)
-	{
-		FString LevelKey = LevelStatus.Key;
-		bool bIsComplete = LevelStatus.Value;
-		if(AttachmentList.Contains(LevelKey))
-		{
-			AttachmentList[LevelKey]->SetVisibility(bIsComplete);
-		}
-	}*/
+	RotationModifier = WorldInstance->RotationMultiplier; //Sensitivity for the Q & E camera rotation
 	ClearViewport();
 	TArray<AActor*> CameraActor;
-	UGameplayStatics::GetAllActorsOfClassWithTag(GetWorld(), ACameraActor::StaticClass(), "FollowCamera", CameraActor);
+	UGameplayStatics::GetAllActorsOfClassWithTag(GetWorld(), ACameraActor::StaticClass(), "FollowCamera", CameraActor); //Gets worlds follow camera actor
 	if(CameraActor.Num() > 0)
 	{
 		FollowCamera = Cast<ACameraActor>(CameraActor[0]);
@@ -75,7 +59,7 @@ void APaperPlayer::BeginPlay()
 	}
 
 	MainPlayerController = Cast<APlayerController>(UGameplayStatics::GetPlayerController(GetWorld(), 0));
-	MainPlayerController->CurrentMouseCursor = EMouseCursor::Default;
+	MainPlayerController->CurrentMouseCursor = EMouseCursor::Default; //Need to set to default as returning from west level changes the cursor 
 	if(MainPlayerController)
 	{
 		MainPlayerController->SetViewTargetWithBlend(FollowCamera, 0.1f);
@@ -95,7 +79,7 @@ void APaperPlayer::BeginPlay()
 			if(PaperPlayerWidget)
 			{
 				PaperPlayerWidget->AddToViewport();
-				CheckInteractOverlap();
+				CheckInteractOverlap(); //Checks if its overlapping something to display the press f to interact button
 			}
 			if(PauseMenuClass)
 			{
@@ -118,12 +102,12 @@ void APaperPlayer::BeginPlay()
 
 void APaperPlayer::SetPauseMenu()
 {
-	PauseMenuWidget->SetControlsDisplay("Paper");
+	PauseMenuWidget->SetControlsDisplay("Paper"); //Sets the controls for the pause menu to display from the "Paper" Row of the data table
 }
 
 
 
-void APaperPlayer::MoveDepth(const FInputActionValue& Value)
+void APaperPlayer::MoveDepth(const FInputActionValue& Value) //Basic depth movement, ensures that flipbook changes based on direction moved
 {
 	FVector2D MovementVector = Value.Get<FVector2D>();
 
@@ -142,7 +126,7 @@ void APaperPlayer::MoveDepth(const FInputActionValue& Value)
 	}
 }
 
-void APaperPlayer::MoveVert(const FInputActionValue& Value)
+void APaperPlayer::MoveVert(const FInputActionValue& Value) //Left right movement
 {
 	FVector2D MovementVector = Value.Get<FVector2D>();
 
@@ -163,7 +147,7 @@ void APaperPlayer::MoveVert(const FInputActionValue& Value)
 		MoveDirection.Z = 0.0f;
 		AddMovementInput(MoveDirection);
 	}
-	if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral)
+	if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral) //Only sets to walk flipbook if player isnt in a different state(jumping, dashing)
 	{
 		FlipbookComponent->SetFlipbook(WalkFlipbook);
 	}
@@ -176,11 +160,11 @@ void APaperPlayer::Look(const FInputActionValue& Value)
 	if (Controller != nullptr)
 	{
 		// add yaw and pitch input to controller
-		AddControllerYawInput(LookAxisVector.X/RotationModifier);
+		AddControllerYawInput(LookAxisVector.X/RotationModifier); //Divide by rotation modifier used as the sensitivity setting
 	}
 }
 
-void APaperPlayer::Jump()
+void APaperPlayer::Jump() //Initial jump method, falling and landing are handeled seperately
 {
 	Super::Jump();
 	PlayAudio(JumpAudio);
@@ -200,39 +184,39 @@ void APaperPlayer::StopJumping()
 
 void APaperPlayer::Interact()
 {
-	if(bInDialogue)
+	if(bInDialogue) //Interact performs differently if in dialogue
 	{
 		if(DialogueWidget)
 		{
-			DialogueWidget->NextState();
+			DialogueWidget->NextState(); //Goes to next state if in dialogue (next line or finishes current)
 			return;
 		}
 	}
-	if(bCanInteract)
+	if(bCanInteract) //Makes sure player must be able to interact to do so (prevents interacting with multiple things at the same time)
 	{
 		TArray<AActor*> OverlappingActors;
-		InteractBox->GetOverlappingActors(OverlappingActors);
+		InteractBox->GetOverlappingActors(OverlappingActors); //Gets all overlapping actors when interact is pressed
 	
 		AActor* Interactable = nullptr;
 		float ClosestDist = FLT_MAX;
 	
 		for(AActor* InteractActor : OverlappingActors)
 		{
-			if(InteractActor->Implements<UInteractable>())
+			if(InteractActor->Implements<UInteractable>()) //Only actors that use interactable interface can be used
 			{
 				float Distance = FVector::Dist(InteractActor->GetActorLocation(), GetActorLocation());
-				if (Distance < ClosestDist)
+				if (Distance < ClosestDist) //Checks and only keeps the actor that is closest to the player
 				{
 					ClosestDist = Distance;
 					Interactable = InteractActor;
 				}
 			}
 		}
-		if(Interactable)
+		if(Interactable) //If it found an interactable it then executes its interaction
 		{
 			IInteractable::Execute_Interact(Interactable, this);
 			bCanInteract = false;
-			GetWorld()->GetTimerManager().SetTimer(InteractTimer, this, &APaperPlayer::ResetInteract, 0.5, false);
+			GetWorld()->GetTimerManager().SetTimer(InteractTimer, this, &APaperPlayer::ResetInteract, 0.5, false); //Interaction cooldown to prevent double interacting
 		}
 	}
 	
@@ -253,8 +237,10 @@ void APaperPlayer::ResetInteract()
 {
 	bCanInteract = true;
 }
-
-void APaperPlayer::CheckInteractOverlap()
+/*
+	Checks if there are any overlapping actors that can currently be interacted with
+ */
+void APaperPlayer::CheckInteractOverlap() 
 {
 	TArray<AActor*> OverlappingActors;
 	InteractBox->GetOverlappingActors(OverlappingActors);
@@ -264,18 +250,18 @@ void APaperPlayer::CheckInteractOverlap()
 		{
 			if(!bInDialogue)
 			{
-				PaperPlayerWidget->DisplayInteract();
+				PaperPlayerWidget->DisplayInteract(); //Only displays when not in dialogue as it would block the dialogue box
 			}
 			ANPC* NpcActor = Cast<ANPC>(HitActor);
 			if(NpcActor)
 			{
-				NpcActor->ShowSpeechBubble();
+				NpcActor->ShowSpeechBubble(); //Checks if current actor is an npc and if so shows its speech bubble sprite
 			}
 			break;
 		}
 		PaperPlayerWidget->HideInteract();
 	}
-	GetWorld()->GetTimerManager().SetTimer(InteractOverlapTimer, this, &APaperPlayer::CheckInteractOverlap, 0.2, false);
+	GetWorld()->GetTimerManager().SetTimer(InteractOverlapTimer, this, &APaperPlayer::CheckInteractOverlap, 0.2, false); //Loops every 0.2 seconds. Acts similar to Tick but less frequent
 }
 
 void APaperPlayer::Dashing()
@@ -290,7 +276,7 @@ void APaperPlayer::Dashing()
 		CurrentMovementState = CharacterMovementState::Dash;
 		GetCharacterMovement()->BrakingFriction = 0;
 		FVector ForwardDirection = GetVelocity();
-		ForwardDirection.Z = 0;
+		//ForwardDirection.Z = 0;
 		ForwardDirection.Normalize();
 		LaunchCharacter(ForwardDirection * DashDistance, true, false);
 		GetWorld()->GetTimerManager().SetTimer(DashTimer, this, &APaperPlayer::ResetMovementState, FlipbookComponent->GetFlipbookLength(), false);
@@ -298,6 +284,7 @@ void APaperPlayer::Dashing()
 	
 }
 
+/*Resets player movement and friction values*/
 void APaperPlayer::ResetMovementState()
 {
 	CurrentMovementState = CharacterMovementState::Neutral;
@@ -314,7 +301,7 @@ void APaperPlayer::Tick(float DeltaTime)
 	{
 		if(PauseMenuWidget)
 		{
-			PauseMenuWidget->SetRenderOpacity(0);
+			PauseMenuWidget->SetRenderOpacity(0); //Hides pause menu in main menu
 		}
 	}
 	else
@@ -327,11 +314,10 @@ void APaperPlayer::Tick(float DeltaTime)
 			}
 		}
 	}
-	if(bFollowCamera && IsValid(FollowCamera))
+	if(bFollowCamera && IsValid(FollowCamera)) //Updates follow camera position and rotation. Gave better control for camera in changing levels
 	{
 		FVector PlayerLocation = GetActorLocation();
-		FRotator PlayerRotation = GetActorRotation();
-		//FVector CameraLocation = FVector(PlayerLocation.X + CameraOffsetLocation.X, PlayerLocation.Y +CameraOffsetLocation.Y, CameraOffsetLocation.Z);
+		FRotator PlayerRotation = GetActorRotation() + CameraOffsetRotation;
 		FVector CameraLocation = PlayerLocation + PlayerRotation.RotateVector(CameraOffsetLocation);
 		if(IsValid(FollowCamera))
 		{
@@ -341,7 +327,7 @@ void APaperPlayer::Tick(float DeltaTime)
 		}
 		
 	}
-	else if(!IsValid(FollowCamera) || !FollowCamera)
+	else if(!IsValid(FollowCamera) || !FollowCamera) //Finds valid camera if none is found
 	{
 		TArray<AActor*> CameraActor;
 		UGameplayStatics::GetAllActorsOfClassWithTag(GetWorld(), ACameraActor::StaticClass(), "FollowCamera", CameraActor);
@@ -385,10 +371,10 @@ void APaperPlayer::Tick(float DeltaTime)
 	}
 
 }
-
+/*Pauses game and updates cursor (necessary for levels with cursor changes)*/
 void APaperPlayer::PauseGame()
 {
-	if(PauseMenuWidget && !PauseMenuWidget->bInPauseMenu)
+	if(PauseMenuWidget && !PauseMenuWidget->bInPauseMenu) 
 	{
 		PauseMenuWidget->DisplayMenu();
 		MainPlayerController->CurrentMouseCursor = EMouseCursor::Default;

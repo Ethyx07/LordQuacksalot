@@ -34,6 +34,10 @@ void ASheriffNPC::Tick(float DeltaSeconds)
 		Direction.Normalize();
 		SetActorLocation(GetActorLocation() + Direction *  DeltaSeconds * Speed);
 	}
+	else if(FVector::Dist(GetActorLocation(), MoveToLocation) <= 20)
+	{
+		CharacterFlipbook->SetVisibility(false);
+	}
 	if(WestLogicManager->bBestieKilled) //Upon the bestie being killed the next instance of dialogue runs
 	{
 		bEndCry = true;

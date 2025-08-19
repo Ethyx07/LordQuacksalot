@@ -43,7 +43,7 @@ void ALordQuacksalotNPC::NextLineIndex() //Custom set for lord q and his animati
 void ALordQuacksalotNPC::EndDialogue()
 {
 	Super::EndDialogue();
-	if(DialogueIndex == 1) //Only runs this animation on complete if main dialogue is completed
+	if(DialogueIndex == 2) //Only runs this animation on complete if main dialogue is completed
 	{
 		SetActorEnableCollision(false);
 		CharacterFlipbook->SetFlipbook(FlipbookList["Vaporise"]);

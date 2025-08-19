@@ -11,13 +11,14 @@
 #include "Animation/WidgetAnimation.h"
 #include "Kismet/GameplayStatics.h"
 
-
+/*
+ * Child class of Paper Player used for the Western Level and for Shooting Mechanics
+ */
 AWesternPlayer::AWesternPlayer() : Super()
 {
 	
 	GunFlipbook = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Gun"));
 	GunFlipbook->SetupAttachment(FlipbookComponent);
-
 }
 
 void AWesternPlayer::BeginPlay()
@@ -49,7 +50,7 @@ void AWesternPlayer::BeginPlay()
 	}
 	
 	
-	SetPauseMenu();
+	SetPauseMenu(); //Sets pause menu controls to show the western player controls
 }
 
 void AWesternPlayer::Tick(float DeltaSeconds)
@@ -67,32 +68,15 @@ void AWesternPlayer::Tick(float DeltaSeconds)
 			MainPlayerController->CurrentMouseCursor = EMouseCursor::Default;
 		}
 	}
-	if(GetVelocity().X == 0 && GetVelocity().Y == 0 && CurrentMovementState != CharacterMovementState::Jump)
+	if(CurrentMovementState != CharacterMovementState::Neutral)
 	{
-		if(IdleFlipbook)
-		{
-			FlipbookComponent->SetFlipbook(IdleFlipbook);
-		}
+		GunFlipbook->SetVisibility(false);
 	}
-	if(GetVelocity().Z < 0 && CurrentMovementState != CharacterMovementState::Dash) //Checks if player is falling and plays falling portion of animation
-		{
-		CurrentMovementState = CharacterMovementState::Jump;
-		if(FallFlipbook)
-		{
-			FlipbookComponent->SetFlipbook(FallFlipbook);
-		}
-		}
-	else if(GetVelocity().Z == 0 && CurrentMovementState == CharacterMovementState::Jump) //Only plays if player has jumped or had been falling and landed
-		{
-		
-		FlipbookComponent->SetFlipbook(LandFlipbook);
-		landDelay += DeltaSeconds; //Using 0.3 because the land is 3 frames at 10fps and 1 of the frames is 2 frames long (0.4 total)
-		if(landDelay >= 0.3)
-		{
-			CurrentMovementState = CharacterMovementState::Neutral;
-			landDelay = 0;
-		}
-		}
+	else
+	{
+		GunFlipbook->SetVisibility(true);
+	}
+	
 }
 
 
@@ -155,10 +139,7 @@ void AWesternPlayer::Shoot()
 
 			FVector WorldLocation, WorldDirection;
 			PlayerController->DeprojectScreenPositionToWorld(MouseX, MouseY, WorldLocation, WorldDirection);
-	
-			UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
-			AWestLogicManager* LogicManager = Cast<AWestLogicManager>(WorldInstance->GetCurrentLogic());
-
+			
 			FVector CameraLocation = FollowCamera->GetActorLocation();
 
 			FVector StartLocation = CameraLocation;
