@@ -84,7 +84,7 @@ void APaperPlayer::BeginPlay()
 			if(PauseMenuClass)
 			{
 				PauseMenuWidget = CreateWidget<UPauseMenuWidget>(MainPlayerController, PauseMenuClass);
-				if(PauseMenuWidget)
+				if(PauseMenuWidget && !bInMainMenu)
 				{
 					PauseMenuWidget->AddToViewport();
 					SetPauseMenu();
@@ -298,19 +298,23 @@ void APaperPlayer::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 	if(bInMainMenu)
 	{
-		if(PauseMenuWidget)
+		if(PauseMenuWidget->IsInViewport())
 		{
 			PauseMenuWidget->SetRenderOpacity(0); //Hides pause menu in main menu
 		}
 	}
 	else
 	{
-		if(PauseMenuWidget)
+		if(PauseMenuWidget->IsInViewport())
 		{
 			if(PauseMenuWidget->GetRenderOpacity() == 0)
 			{
 				PauseMenuWidget->SetRenderOpacity(1);
 			}
+		}
+		else
+		{
+			PauseMenuWidget->AddToViewport();
 		}
 	}
 	if(bFollowCamera && IsValid(FollowCamera)) //Updates follow camera position and rotation. Gave better control for camera in changing levels
