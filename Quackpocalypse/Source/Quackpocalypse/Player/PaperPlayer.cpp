@@ -237,10 +237,9 @@ void APaperPlayer::ResetInteract()
 {
 	bCanInteract = true;
 }
-/*
-	Checks if there are any overlapping actors that can currently be interacted with
- */
-void APaperPlayer::CheckInteractOverlap() 
+
+
+void APaperPlayer::CheckInteractOverlap() //Checks if there are any overlapping actors that can currently be interacted with
 {
 	TArray<AActor*> OverlappingActors;
 	InteractBox->GetOverlappingActors(OverlappingActors);
@@ -284,8 +283,8 @@ void APaperPlayer::Dashing()
 	
 }
 
-/*Resets player movement and friction values*/
-void APaperPlayer::ResetMovementState()
+
+void APaperPlayer::ResetMovementState() //Resets player movement and friction values
 {
 	CurrentMovementState = CharacterMovementState::Neutral;
 	GetCharacterMovement()->BrakingFriction = 2;
@@ -371,8 +370,8 @@ void APaperPlayer::Tick(float DeltaTime)
 	}
 
 }
-/*Pauses game and updates cursor (necessary for levels with cursor changes)*/
-void APaperPlayer::PauseGame()
+
+void APaperPlayer::PauseGame() //Pauses game and updates cursor (necessary for levels with cursor changes)
 {
 	if(PauseMenuWidget && !PauseMenuWidget->bInPauseMenu) 
 	{

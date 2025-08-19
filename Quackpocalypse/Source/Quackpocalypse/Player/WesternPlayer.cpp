@@ -96,7 +96,7 @@ void AWesternPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 
 void AWesternPlayer::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor)
 {
-	if(CurrentMovementState != CharacterMovementState::Dash)
+	if(CurrentMovementState != CharacterMovementState::Dash) //Damage not dealt if player is dashing
 	{
 		PlayerHealth -= 1;
 		PlayerDataWidget->UpdateHealth(PlayerHealth);
@@ -104,7 +104,7 @@ void AWesternPlayer::DealDamage_Implementation(AActor* HitActor, AActor* FiredAc
 		{
 			UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
 			AWestLogicManager* WestLogic = Cast<AWestLogicManager>(WorldInstance->GetCurrentLogic());
-			WestLogic->OnLevelEnd();
+			WestLogic->OnLevelEnd(); //Calls level end which does cleanup before the player is returned to lobby
 			WorldInstance->SetCurrentWorldLogic("Lobby", true);
 		}
 	}
@@ -124,28 +124,28 @@ void AWesternPlayer::MoveVert(const FInputActionValue& Value)
 
 void AWesternPlayer::Shoot()
 {
-	if(bCanFire)
+	if(bCanFire) //Prevents shooting when unable to
 	{
-		if(CurrentBulletCount > 0)
+		if(CurrentBulletCount > 0) //Shoot mechanic requires bullets. If no bullets it forces a reload
 		{
 			PlayerDataWidget->UpdateAmmo(MaxBulletCount - CurrentBulletCount);
 			CurrentBulletCount -= 1;
 			PlayShootAudio();
 			
-			bCanFire = false;
+			bCanFire = false; //Updates to false to give a cooldown
 			APlayerController* PlayerController = Cast<APlayerController>(GetController());
 			float MouseX, MouseY;
-			PlayerController->GetMousePosition(MouseX, MouseY);
+			PlayerController->GetMousePosition(MouseX, MouseY); //Gets the mouse position on the 2d screen
 
 			FVector WorldLocation, WorldDirection;
-			PlayerController->DeprojectScreenPositionToWorld(MouseX, MouseY, WorldLocation, WorldDirection);
+			PlayerController->DeprojectScreenPositionToWorld(MouseX, MouseY, WorldLocation, WorldDirection); //Projects the 2d position into the 3D environment and the direction it is in
 			
 			FVector CameraLocation = FollowCamera->GetActorLocation();
 
 			FVector StartLocation = CameraLocation;
 			StartLocation.X = CameraLocation.X;
 			FVector HitLocation = HitTarget(StartLocation, StartLocation + (WorldDirection * 10000.0f));
-			if(!HitLocation.IsZero())
+			if(!HitLocation.IsZero()) //HitLocation only returns Zero if nothing viable is hit.
 			{
 				SpawnBullet(HitLocation);
 				
@@ -168,13 +168,13 @@ void AWesternPlayer::Shoot()
 
 void AWesternPlayer::SpawnBullet(FVector HitLocation)
 {
-	FVector TargetDirection = HitLocation -  GunFlipbook->GetComponentLocation();
+	FVector TargetDirection = HitLocation -  GunFlipbook->GetComponentLocation(); //Creates vector from player in the direction of the enemy
 	FVector SpawnLocation = GunFlipbook->GetComponentLocation();
 	FRotator SpawnRotation = FRotator(0,0,0);
 	TargetDirection.Normalize();
 	ABulletProjectile* TempBullet = Cast<ABulletProjectile>(GetWorld()->SpawnActor(BulletClass, &SpawnLocation, &SpawnRotation));
 	TempBullet->MovementDirection = TargetDirection;
-	if(IsValid(this) && !IsPendingKillPending())
+	if(IsValid(this) && !IsPendingKillPending()) //Prevents issue where player would shoot while being deleted, leading to owningActor being a nullptr. This prevents that
 	{
 		TempBullet->OwningActor = this;
 		TempBullet->FlipbookComponent->SetRelativeRotation(FlipbookComponent->GetRelativeRotation());
@@ -216,11 +216,12 @@ FVector AWesternPlayer::HitTarget(FVector StartLocation, FVector EndLocation) //
 
 void AWesternPlayer::Reload()
 {
-	if(CurrentBulletCount != MaxBulletCount)
+	if(CurrentBulletCount != MaxBulletCount) //Only allowed to reload if missing at least 1 bullet
 	{
 		PlayAudio(ReloadAudio);
 		GunFlipbook->SetFlipbook(ReloadFlipbook);
-		CurrentBulletCount = 0;
+		CurrentBulletCount = 0; //Sets it to 0 as once you start reloading you cant shoot and bullet count becomes 0
+		PlayerDataWidget->ClearAmmo();
 		bCanFire = false;
 		GetWorld()->GetTimerManager().SetTimer(ReloadTimer, this,  &AWesternPlayer::FinishReload, GunFlipbook->GetFlipbookLength(), false);
 	}
@@ -231,14 +232,14 @@ void AWesternPlayer::FinishReload()
 	bCanFire = true;
 	CurrentBulletCount = MaxBulletCount;
 	GunFlipbook->SetFlipbook(DefaultGunFlipbook);
-	PlayerDataWidget->ReloadAmmo();
+	PlayerDataWidget->ReloadAmmo(); //Sets all bullet images to visible again
 }
 
 void AWesternPlayer::Interact()
 {
 	if(PlayerDataWidget)
 	{
-		PlayerDataWidget->RemoveFromParent();
+		PlayerDataWidget->RemoveFromParent(); //Hides it when dialogue begins
 		Super::Interact();
 	}
 	
@@ -246,7 +247,6 @@ void AWesternPlayer::Interact()
 
 void AWesternPlayer::DialogueFinished()
 {
-
 	Super::DialogueFinished();
 	PlayerDataWidget->AddToViewport();
 }
