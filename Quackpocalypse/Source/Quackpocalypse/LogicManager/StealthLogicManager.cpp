@@ -6,6 +6,10 @@
 #include "Camera/CameraActor.h"
 #include "Kismet/GameplayStatics.h"
 
+
+/*
+ * The logic manager for the stealth level. Controls the cinematics and the sandbacgs. The brains of the Stealth Theatre level
+ */
 void AStealthLogicManager::OnLevelStart()
 {
 	Super::OnLevelStart();
@@ -37,11 +41,11 @@ void AStealthLogicManager::Tick(float DeltaSeconds)
 {
 	if(BossNPC)
 	{
-		if(!BossNPC->bTalking && BossNPC->bDialogueActive)
+		if(!BossNPC->bTalking && BossNPC->bDialogueActive) //Waits for boss to have finished its line but still in the dialogue/cinematic
 		{
 			if(CinematicIndex == 4)
 			{
-				DestroyBoss();
+				DestroyBoss(); //Final stage of level occurs at index 4
 			}
 			else
 			{
@@ -66,24 +70,24 @@ void AStealthLogicManager::BeginCinematic()
 {
 	LevelPlayer->GetCharacterMovement()->DisableMovement();
 	LevelPlayer->bInCinematic = true;
-	PlayerController->SetViewTargetWithBlend(CinematicCamera, 0.5);
-	GetWorld()->GetTimerManager().SetTimer(LightsTimer, this, &AStealthLogicManager::DropBag, 1, false);
-	LevelPlayer->PlayerPossessionState = PossessionState::Protected;
+	PlayerController->SetViewTargetWithBlend(CinematicCamera, 0.5); //Blends camera to the cinematic one
+	GetWorld()->GetTimerManager().SetTimer(LightsTimer, this, &AStealthLogicManager::DropBag, 1, false); //Waits for cinematic camera to reach before dropping the sandbag
+	LevelPlayer->PlayerPossessionState = PossessionState::Protected; //Player is protected so they cannot be targeted during cinematic
 	
 }
 
 void AStealthLogicManager::DropBag()
 {
-	Sandbags[CinematicIndex]->Drop();
+	Sandbags[CinematicIndex]->Drop(); //Drops the bag at the current index
 	GetWorld()->GetTimerManager().SetTimer(BossTimer, this, &AStealthLogicManager::UpdateBoss, BossDelay, false);
-	if(CinematicIndex == 4)
+	if(CinematicIndex == 4) //Final cinematic index
 	{
 		GetWorld()->GetTimerManager().SetTimer(CinematicTimer, this, &AStealthLogicManager::FinalCinematic, 1.5, false);
 	}
 	
 }
 
-void AStealthLogicManager::EndCinematic()
+void AStealthLogicManager::EndCinematic() //Finishes the cinematic and allows player to move and be targeted by enemies again
 {
 	PlayerController->SetViewTargetWithBlend(LevelPlayer->FollowCamera, 0.5);
 	LevelPlayer->GetCharacterMovement()->MovementMode = MOVE_Walking;
@@ -97,17 +101,16 @@ void AStealthLogicManager::EndCinematic()
 	CinematicIndex += 1;
 }
 
-void AStealthLogicManager::FinalCinematic()
+void AStealthLogicManager::FinalCinematic() //Pentacle animation begins upon reaching the final cinematic
 {
 	PentacleActor->StartAnimation();
-	//GetWorld()->GetTimerManager().SetTimer(CinematicTimer, this, &AStealthLogicManager::EndCinematic, 3, false);
 }
 
 void AStealthLogicManager::UpdateBoss()
 {
-	BossNPC->DialogueIndex = CinematicIndex;
+	BossNPC->DialogueIndex = CinematicIndex; //Cinematic index and dialogue index are tied together
 	BossNPC->bDialogueActive = true;
-	BossNPC->Interact_Implementation(LevelPlayer);
+	BossNPC->Interact_Implementation(LevelPlayer); //Acts as if the player was interacting with the boss
 }
 
 void AStealthLogicManager::DestroyBoss()
@@ -115,7 +118,7 @@ void AStealthLogicManager::DestroyBoss()
 	BossNPC->Despawn();
 	if(PostProcessVolume)
 	{
-		PostProcessVolume->bEnabled = false;
+		PostProcessVolume->bEnabled = false; //Disables the PPE effect which returns colour to the level
 	}
 }
 

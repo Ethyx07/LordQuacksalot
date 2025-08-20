@@ -84,7 +84,7 @@ void APaperPlayer::BeginPlay()
 			if(PauseMenuClass)
 			{
 				PauseMenuWidget = CreateWidget<UPauseMenuWidget>(MainPlayerController, PauseMenuClass);
-				if(PauseMenuWidget && !bInMainMenu)
+				if(PauseMenuWidget && !bInMainMenu) //Prevents collision issue when trying to press the play or quit button
 				{
 					PauseMenuWidget->AddToViewport();
 					SetPauseMenu();

@@ -82,8 +82,7 @@ public:
 
 	void StartAreaSpawning();
 	void StartBossFight();
-
-	FVector GetCurrentCameraPos();
+	
 
 	UPROPERTY(EditAnywhere)
 	TArray<FEnemySpawns> EnemySpawnArea;
@@ -123,9 +122,7 @@ public:
 	//Not in UML
 	UFMODAudioComponent* AudioComponent;
 	
-
-	UFUNCTION(BlueprintCallable)
-	ACameraActor* GetCamera();
+	
 	AWestLogicManager();
 
 	UPROPERTY(EditAnywhere)

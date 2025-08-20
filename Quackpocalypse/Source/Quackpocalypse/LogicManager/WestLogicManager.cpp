@@ -11,6 +11,9 @@
 #include "GameFramework/PlayerStart.h"
 #include "Kismet/GameplayStatics.h"
 
+/*
+ * Logic manager for the wild west level. Controls spawning, area and tracks player progression within it. The controller/brains of the wild west level
+ */
 AWestLogicManager::AWestLogicManager()
 {
 	AudioComponent = CreateDefaultSubobject<UFMODAudioComponent>(TEXT("Audio Component"));
@@ -19,14 +22,10 @@ AWestLogicManager::AWestLogicManager()
 
 void AWestLogicManager::OnLevelStart() //Gets the current player and removes them. Sets all the values using the struct
 {
-	
 	Super::OnLevelStart();
 	UE_LOG(LogTemp, Warning, TEXT("Cowboy moments"))
 	APaperPlayer* TempPlayer = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
-	TempPlayer->bFollowCamera = false;
-	
 	CurrentAreaIndex = 0;
-	CurrentCamera = AreaData[CurrentAreaIndex].AreaCamera;
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
 	CurrentExitBox = AreaData[CurrentAreaIndex].ExitBox;
@@ -45,14 +44,12 @@ void AWestLogicManager::OnLevelStart() //Gets the current player and removes the
 	TempPlayer->GetController()->Possess(LevelPlayer);
 	TempPlayer->Destroy(); //Need to spawn the new player, destroy the old after possession has occurred
 	
-	PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
 
 	if(CurrentExitBox)
 	{
 		CurrentExitBox->OnActorBeginOverlap.AddDynamic(this, &AWestLogicManager::OnExitBoxEntered);
 	}
 	bInitialEncounter = true;
-	//StartAreaSpawning();
 }
 
 void AWestLogicManager::CheckWinCondition()
@@ -91,24 +88,23 @@ void AWestLogicManager::OnLevelEnd() //On completing the level all enemies and p
 	TArray<AActor*>Projectiles;
 	UGameplayStatics::GetAllActorsOfClass(GetWorld(), ACowboyDuck::StaticClass(), Enemies);
 	UGameplayStatics::GetAllActorsOfClass(GetWorld(), ABulletProjectile::StaticClass(), Projectiles);
-	for(AActor* Enemy : Enemies)
+	for(AActor* Enemy : Enemies) //Spawned in the persistent scene and so need cleanup on level end
 	{
 		Cast<ACowboyDuck>(Enemy)->bClearFootsteps = true;
 		Cast<ACowboyDuck>(Enemy)->StopAudio();
 		Enemy->Destroy();
 	}
-	for(AActor* Proj : Projectiles)
+	for(AActor* Proj : Projectiles) //Removes as they otherwise would remain in the persistent level. Cleans up level
 	{
 		Proj->Destroy();
 		
 	}
 }
 
-void AWestLogicManager::LoadNextSection()
+void AWestLogicManager::LoadNextSection() //Updates to the second area, updating area data
 {
 	
 	CurrentExitBox->OnActorBeginOverlap.RemoveDynamic(this, &AWestLogicManager::OnExitBoxEntered); //Updating area data
-	//CurrentCamera->SetActorLocationAndRotation(AreaData[CurrentAreaIndex].AreaCamera->GetActorLocation(), AreaData[CurrentAreaIndex].AreaCamera->GetActorRotation());
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
 	CurrentExitBox = AreaData[CurrentAreaIndex].ExitBox;
@@ -120,32 +116,27 @@ void AWestLogicManager::LoadNextSection()
 	NextAreaLight->SetBrightness(0);
 	FVector AreaLight = CurrentExitBox->GetActorLocation() + FVector(0,0,210);
 	NextAreaLight->SetActorLocation(AreaLight);
-	//PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
 	
 
 	CurrentExitBox->OnActorBeginOverlap.AddDynamic(this, &AWestLogicManager::OnExitBoxEntered);
 }
 
-void AWestLogicManager::LoadFinalSection()
+void AWestLogicManager::LoadFinalSection() //Loads the final section prior to the boss fight
 {
 	bInFinalArea = true;
 	LevelPlayer->bInFinalArea = true;
 	EnterFinalArea();
 	CurrentAreaIndex = AreaData.Num() - 1;
-	//CurrentCamera->SetActorLocationAndRotation(AreaData[CurrentAreaIndex].AreaCamera->GetActorLocation(), AreaData[CurrentAreaIndex].AreaCamera->GetActorRotation());
 	CurrentBounds = AreaData[CurrentAreaIndex].AreaBounds;
 	CurrentGoal = AreaData[CurrentAreaIndex].TargetGoal;
 	CurrentExitBox->SetActorEnableCollision(false);
 	EnemySpawnLocations = EnemySpawnArea[CurrentAreaIndex].SpawnLocations;
 	EnemyNavAreas = EnemySpawnArea[CurrentAreaIndex].NavArea;
 	bEnemyCanSpawn = true;
-	//LevelPlayer->FlipbookComponent->SetRelativeRotation(FRotator(0,0,0));
-	//LevelPlayer->PlayerDefaultRotation = FRotator(0,0,0);
 	LevelPlayer->SetActorLocation(AreaData[CurrentAreaIndex].SpawnLocation->GetActorLocation());
-	//PlayerController->SetViewTargetWithBlend(CurrentCamera, 0.5);
 }
 
-void AWestLogicManager::OnExitBoxEntered(AActor* BoxActor, AActor* OverlappedActor)
+void AWestLogicManager::OnExitBoxEntered(AActor* BoxActor, AActor* OverlappedActor) //Each box actor increments the index by 1 and calls either next or final section function
 {
 	if(OverlappedActor == LevelPlayer)
 	{
@@ -168,9 +159,9 @@ void AWestLogicManager::StartAreaSpawning()
 {
 	if(bEnemyCanSpawn && EnemySpawnLocations.Num() > 0)
 	{
-		int spawnIndex = FMath::RandRange(0,EnemySpawnLocations.Num()-1);
+		int spawnIndex = FMath::RandRange(0,EnemySpawnLocations.Num()-1); //Index used to pick a random spawn location
 		AActor* TempActor;
-		if(bInitialEncounter)
+		if(bInitialEncounter) //Scripted first encounter called once otherwise its main enemies
 		{
 			spawnIndex = 0;
 			TempActor = EnemySpawnLocations[spawnIndex]->SpawnEnemy(BillyJrClass);
@@ -185,22 +176,21 @@ void AWestLogicManager::StartAreaSpawning()
 			ACowboyDuck* SpawnedDuck = Cast<ACowboyDuck>(TempActor);
 			if(SpawnedDuck)
 			{
-				SpawnedDuck->Spawner = EnemySpawnLocations[spawnIndex];
+				SpawnedDuck->Spawner = EnemySpawnLocations[spawnIndex]; //Sets the spawner to that location, prevents that spawner from being used again until that duck is defeated
 				ACowboyDuckController* DuckController = Cast<ACowboyDuckController>(SpawnedDuck->GetController());
-				DuckController->FleeLocation =  EnemySpawnLocations[spawnIndex]->FleeDirection;
+				DuckController->FleeLocation =  EnemySpawnLocations[spawnIndex]->FleeDirection; //Sets where it will flee to upon player reaching the goal for each area
 				SpawnedDuck->EnemyFlipbook->SetRelativeRotation(LevelPlayer->FlipbookComponent->GetRelativeRotation());
-				//SpawnedDuck->SetNavigationRegion(EnemyNavAreas[CurrentAreaIndex]);
 			}
 		}
 	}
 	if(bInitialEncounter)
 	{
-		bEnemyCanSpawn = false;
+		bEnemyCanSpawn = false; //Prevents more spawning from occurring when the training encounter is being completed
 	}
 	GetWorld()->GetTimerManager().SetTimer(SpawnTimer, this, &AWestLogicManager::StartAreaSpawning, 0.5f, false); //New enemy spawns every 0.5s
 }
 
-void AWestLogicManager::StartBossFight()
+void AWestLogicManager::StartBossFight() //Starts the boss encounter, cancelling the rest of the spawns and only spawning the boss
 {
 	ACowboyDuck* SheriffBoss = Cast<ACowboyDuck>(BossSpawner->SpawnEnemy(BossClass));
 	if(SheriffBoss)
@@ -208,24 +198,9 @@ void AWestLogicManager::StartBossFight()
 		SheriffBoss->Spawner = BossSpawner;
 		SheriffBoss->TrophySpawnLocation = TrophySpawnLocation->GetActorLocation();
 		SheriffBoss->EnemyFlipbook->SetRelativeRotation(LevelPlayer->FlipbookComponent->GetRelativeRotation());
-		UE_LOG(LogTemp, Warning, TEXT("Boss Encounter"));
 	}
 }
 
-FVector AWestLogicManager::GetCurrentCameraPos()
-{
-	if(CurrentCamera)
-	{
-		return CurrentCamera->GetActorLocation();
-	}
-	return FVector(0,0,0);
-	
-}
-
-ACameraActor* AWestLogicManager::GetCamera()
-{
-	return CurrentCamera;
-}
 
 
 

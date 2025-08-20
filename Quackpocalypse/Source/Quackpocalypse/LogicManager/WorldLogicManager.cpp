@@ -3,6 +3,10 @@
 
 #include "WorldLogicManager.h"
 
+/*
+ Default World Logic Manager class. Used as the base class as it allows for the world instance to search for actors of this class and still have their own level based code logic
+ Class is abstracted for this reason
+*/
 // Sets default values
 AWorldLogicManager::AWorldLogicManager()
 {

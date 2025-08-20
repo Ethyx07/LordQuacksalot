@@ -8,7 +8,7 @@
 #include "GameFramework/PlayerStart.h"
 #include "WorldLogicManager.generated.h"
 
-UCLASS()
+UCLASS(Abstract)
 class QUACKPOCALYPSE_API AWorldLogicManager : public AActor
 {
 	GENERATED_BODY()

@@ -6,7 +6,9 @@
 #include "LobbyLogicManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Quackpocalypse/NPCs/LordQuacksalotNPC.h"
-
+/*
+ * The world instance that persists over each level change. Controls the logic for setting up the logic managers and loading and unloading each level
+ */
 
 class ALordQuacksalotNPC;
 
@@ -27,17 +29,16 @@ void UWorldInstance::SetCurrentWorldLogic(FString LevelKey, bool bReturningToLob
 		}
 	}
 	
-	if(WorldLogicManagers.Contains(LevelKey))
+	if(WorldLogicManagers.Contains(LevelKey)) //Ensures that the key being called is in the list of levels, if not there is no level for it to call
 	{
-		UE_LOG(LogTemp, Warning, TEXT ("%s"), *LevelKey)
-		if(CurrentWorldLogic)
+		if(CurrentWorldLogic) //If there is already a current world logic will nullptr it to reset it
 		{
 			CurrentWorldLogic = nullptr;
 		}
 		
 		FTimerHandle LoadTimer;
 		FLatentActionInfo LatentInfo;
-		UGameplayStatics::LoadStreamLevel(this, FName(LevelKey), true, true, LatentInfo); //Streams level but waits 0.2s before next method to ensure new level manager has loaded
+		UGameplayStatics::LoadStreamLevel(this, FName(LevelKey), true, true, LatentInfo); //Streams level but waits 0.2s before next method to ensure new level manager has loaded and level cleanup is complete
 		GetWorld()->GetTimerManager().SetTimer(LoadTimer, [this, LevelKey, bReturningToLobby]()
 		{
 			OnLevelLoaded(LevelKey, bReturningToLobby);
@@ -80,7 +81,7 @@ AWorldLogicManager* UWorldInstance::GetCurrentLogic()
 	return CurrentWorldLogic;
 }
 
-void UWorldInstance::UpdateRotationValue(float RotationValue)
+void UWorldInstance::UpdateRotationValue(float RotationValue) //The rotation value for the camera. Updates the sensitivity as its stored here to be carried across each level
 {
 	RotationMultiplier = RotationValue;
 	APaperPlayer* UpdatePlayer = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());

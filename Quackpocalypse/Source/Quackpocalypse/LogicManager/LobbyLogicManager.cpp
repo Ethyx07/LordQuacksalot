@@ -10,6 +10,9 @@
 #include "Quackpocalypse/Interactables/Portal.h"
 #include "Quackpocalypse/NPCs/LordQuacksalotNPC.h"
 
+/*
+ * The logic manager for the lobby area. Mainly needed for the return cleanup on level complete/level fail. The brains for the lobby and controller for reaching the fina
+ */
 void ALobbyLogicManager::OnLevelStart()
 {
 	Super::OnLevelStart();
@@ -26,17 +29,17 @@ void ALobbyLogicManager::OnLevelEnd()
 	Super::OnLevelEnd();
 }
 
-void ALobbyLogicManager::OnLevelReturn()
+void ALobbyLogicManager::OnLevelReturn() //Custom return logic as opposed to the on level start as it requires a few different checks and changes/cleanup
 {
 	APaperPlayer* TempPlayer =  Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
 	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
 	Player = GetWorld()->SpawnActor<APaperPlayer>(PlayerClass);
 	Player->SetActorLocation(PlayerStart->GetActorLocation());
-	TempPlayer->GetController()->Possess(Player);
+	TempPlayer->GetController()->Possess(Player); //Destroys old player and creates the new one
 	TempPlayer->Destroy();
 	PlayerController->SetViewTargetWithBlend(Player->FollowCamera, 0.5);
 
-	if(CheckLevelCompletion())
+	if(CheckLevelCompletion()) //Returns true if all levels aside from boss have been beaten
 	{
 		UnlockBossLevel();
 	}
@@ -46,21 +49,21 @@ void ALobbyLogicManager::OnLevelReturn()
 bool ALobbyLogicManager::CheckLevelCompletion()
 {
 	UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
-    	for( TPair<FString, bool> LevelStatus : WorldInstance->CompletedLevels)
+    	for( TPair<FString, bool> LevelStatus : WorldInstance->CompletedLevels) //Loops through all levels in the map.
     	{
     		FString LevelKey = LevelStatus.Key;
     		bool bIsComplete = LevelStatus.Value;
-    		if(!bIsComplete)
+    		if(!bIsComplete) //If any level is false it returns false
     		{
     			return false;
     		}
     	}
-    	return true;
+    	return true; //If it escapes the for loop returns true as this means none in the loop were false
 }
 
 void ALobbyLogicManager::UnlockBossLevel()
 {
-	if(BossPortal)
+	if(BossPortal) //Boss portal becomes visible/collision enabled
 	{
 		BossPortal->BecomeVisible();
 	}
