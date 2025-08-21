@@ -6,7 +6,10 @@
 #include "Kismet/GameplayStatics.h"
 #include "Quackpocalypse/Player/PaperPlayer.h"
 
-void UPauseMenuWidget::DisplayMenu()
+/*
+ * The User Widget for the game's pause menu. Stores controls and logic for pausing the game
+ */
+void UPauseMenuWidget::DisplayMenu() //Displays the pause menu and adds their collision/hit test
 {
 	UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 0);
 	GetWorld()->GetFirstPlayerController()->bShowMouseCursor = true;
@@ -18,7 +21,7 @@ void UPauseMenuWidget::DisplayMenu()
 	bInPauseMenu = true;
 }
 
-void UPauseMenuWidget::HideMenu()
+void UPauseMenuWidget::HideMenu() //Hides the pause menu and remove their collision/hit test
 {
 	UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 1);
 	MenuBox->SetRenderOpacity(0);
@@ -28,7 +31,7 @@ void UPauseMenuWidget::HideMenu()
 	GetWorld()->GetFirstPlayerController()->bShowMouseCursor = false;
 }
 
-void UPauseMenuWidget::DisplayControls()
+void UPauseMenuWidget::DisplayControls() //Displays the controls menu and adds their collision/hit test
 {
 	UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 0);
 	SetMouseInput();
@@ -42,9 +45,8 @@ void UPauseMenuWidget::DisplayControls()
 	bInPauseMenu = true;
 }
 
-void UPauseMenuWidget::HideControls()
+void UPauseMenuWidget::HideControls() //Hides the controls menu and remove their collision/hit test
 {
-	//UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 1);
 	ControlsMenu->SetRenderOpacity(0);
 	ControlsMenu->SetVisibility(ESlateVisibility::HitTestInvisible);
 	PauseMenu->SetRenderOpacity(1);
@@ -52,7 +54,7 @@ void UPauseMenuWidget::HideControls()
 	Guidebook->SetBrushFromTexture(ClosedBook, true);
 }
 
-void UPauseMenuWidget::SetControlsDisplay(FString ControlID)
+void UPauseMenuWidget::SetControlsDisplay(FString ControlID) //Sets the controls text based on the controlID given
 {
 	TArray<FString> Controls;
 	if(ControlsDT)
@@ -61,14 +63,14 @@ void UPauseMenuWidget::SetControlsDisplay(FString ControlID)
 		ControlsDT->GetAllRows("Controls Rows", Rows);
 		for(FControlStruct* Row : Rows)
 		{
-			if(Row->ControlID == ControlID)
+			if(Row->ControlID == ControlID) //Finds row with current id and stores the array of controls
 			{
 				Controls = Row->ControlsList;
 			}
 		}
 	}
 	FString ControlText = "";
-	for(FString Control : Controls)
+	for(FString Control : Controls) //Appends/adds all controls to the control text
 	{
 		ControlText = ControlText.Append(Control + "\n");
 	}
