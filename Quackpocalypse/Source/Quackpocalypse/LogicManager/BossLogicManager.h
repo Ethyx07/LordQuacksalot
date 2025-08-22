@@ -18,5 +18,11 @@ public:
 	virtual void OnLevelStart() override;
 	virtual void CheckWinCondition() override;
 	virtual void OnLevelEnd() override;
+
+	APaperPlayer* LevelPlayer;
+	APlayerController* PlayerController;
+
+	UPROPERTY(EditAnywhere)
+	ACameraActor* MainCamera;
 	
 };

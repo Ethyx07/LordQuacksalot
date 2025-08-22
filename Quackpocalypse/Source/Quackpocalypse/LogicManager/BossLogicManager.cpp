@@ -2,10 +2,24 @@
 
 
 #include "BossLogicManager.h"
+#include "Camera/CameraActor.h"
+#include "Kismet/GameplayStatics.h"
 
 void ABossLogicManager::OnLevelStart()
 {
 	Super::OnLevelStart();
+	APaperPlayer* TempPlayer = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
+	TempPlayer->bFollowCamera = false;
+	
+	PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
+	LevelPlayer = GetWorld()->SpawnActor<APaperPlayer>(PlayerClass);
+
+	TempPlayer->GetController()->Possess(LevelPlayer);
+	TempPlayer->Destroy();
+
+	LevelPlayer->SetActorLocation(PlayerStart->GetActorLocation());
+	LevelPlayer->FollowCamera = MainCamera;
+	PlayerController->SetViewTargetWithBlend(LevelPlayer->FollowCamera, 0.5);
 }
 
 void ABossLogicManager::CheckWinCondition()

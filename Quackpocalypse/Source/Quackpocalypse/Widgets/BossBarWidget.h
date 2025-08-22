@@ -29,5 +29,7 @@ public:
 	void UpdateUI(float CurrentHealth);
 	void DeleteUI();
 	void UpdateUIColour(FLinearColor NewColour);
+
+	
 	
 };
