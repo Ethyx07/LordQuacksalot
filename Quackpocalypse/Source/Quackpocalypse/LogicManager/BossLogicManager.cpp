@@ -4,8 +4,10 @@
 #include "BossLogicManager.h"
 #include "Camera/CameraActor.h"
 #include "Kismet/GameplayStatics.h"
-
-void ABossLogicManager::OnLevelStart()
+/*
+ * Logic manager for the boss level. Controls stages of the level and logic for what actions boss/player can currently do
+ */
+void ABossLogicManager::OnLevelStart() //Gets old player and removes them from the world after spawning in the new player and possessing them
 {
 	Super::OnLevelStart();
 	APaperPlayer* TempPlayer = Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
