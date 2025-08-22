@@ -45,6 +45,7 @@ void ACowboyDuck::BeginPlay()
 		{
 			BossUI->AddToViewport();
 			BossUI->SetupUI(BossName, EnemyHealth);
+			BossUI->UpdateUIColour(FColor::Red);
 		}
 	}
 	

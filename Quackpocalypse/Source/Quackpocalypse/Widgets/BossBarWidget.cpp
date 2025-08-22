@@ -8,7 +8,6 @@
  */
 void UBossBarWidget::SetupUI(FString BossText, float MaxHP)
 {
-	BossName->SetText(FText::FromString(BossText)); //Sets text based on the boss that spawns it using their name
 	MaxHealth = MaxHP; //Sets current progression bar hp value to its max value
 }
 
@@ -20,4 +19,9 @@ void UBossBarWidget::UpdateUI(float CurrentHealth)
 void UBossBarWidget::DeleteUI()
 {
 	RemoveFromParent(); //Removes UI on boss death (called by boss before dying)
+}
+
+void UBossBarWidget::UpdateUIColour(FLinearColor NewColour) //Updates colour for bosses with multi stages
+{
+	HealthBar->SetFillColorAndOpacity(NewColour);
 }

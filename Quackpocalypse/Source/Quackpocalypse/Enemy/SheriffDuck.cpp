@@ -6,7 +6,9 @@
 #include "CowboyDuckController.h"
 #include "Quackpocalypse/Player/WesternPlayer.h"
 #include "Kismet/GameplayStatics.h"
-
+/*
+ * Boss sheriff duck class. Currently not used as it repeats too much with cowboy duck actor
+ */
 ASheriffDuck::ASheriffDuck() : Super()
 {
 	
@@ -22,6 +24,7 @@ void ASheriffDuck::BeginPlay()
 		{
 			BossUI->AddToViewport();
 			BossUI->SetupUI(BossName, EnemyHealth);
+			BossUI->UpdateUIColour(FColor::Purple); //Updates boss ui colour. Done in blueprint
 		}
 	}
 }

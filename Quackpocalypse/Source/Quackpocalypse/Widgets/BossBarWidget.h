@@ -15,10 +15,7 @@ UCLASS()
 class QUACKPOCALYPSE_API UBossBarWidget : public UUserWidget
 {
 	GENERATED_BODY()
-
-
-	UPROPERTY(meta = (BindWidget))
-	UTextBlock* BossName;
+	
 
 	UPROPERTY(meta = (BindWidget))
 	UProgressBar* HealthBar;
@@ -31,5 +28,6 @@ public:
 	void SetupUI(FString BossText, float MaxHP);
 	void UpdateUI(float CurrentHealth);
 	void DeleteUI();
+	void UpdateUIColour(FLinearColor NewColour);
 	
 };
