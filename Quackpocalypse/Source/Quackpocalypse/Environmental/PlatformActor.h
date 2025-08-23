@@ -40,6 +40,9 @@ public:
 	UPROPERTY(EditAnywhere)
 	UMaterialInterface* MaterialInterface;
 
+	UPROPERTY(EditAnywhere)
+	float AttackSpeed = 3.0f;
+
 	UMaterialInstanceDynamic* PlatformMaterial;
 	bool bAttackActive = false;
 	bool bHasPlayer = false;

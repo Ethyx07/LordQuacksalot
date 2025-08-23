@@ -17,8 +17,8 @@ APlatformActor::APlatformActor()
 	PlatformComponent->SetupAttachment(RootComponent);
 	OverlapBox->SetupAttachment(PlatformComponent);
 
-	OverlapBox->OnComponentBeginOverlap.AddDynamic(this, &APlatformActor::OnOverlapEnter);
-	OverlapBox->OnComponentEndOverlap.AddDynamic(this, &APlatformActor::OnOverlapExit);
+	OverlapBox->OnComponentBeginOverlap.AddDynamic(this, &APlatformActor::OnOverlapEnter); //Sets up overlap for when player steps onto platform
+	OverlapBox->OnComponentEndOverlap.AddDynamic(this, &APlatformActor::OnOverlapExit); //Updates platform state when player leaves the platform
 }
 
 // Called when the game starts or when spawned
@@ -41,11 +41,11 @@ void APlatformActor::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	if(bAttackActive && PlatformMaterial)
+	if(bAttackActive && PlatformMaterial) //Starts changing colour if this platform is targeted for attack
 	{
 		if(OpacityValue < 0.8)
 		{
-			OpacityValue += (DeltaTime/5);
+			OpacityValue += (DeltaTime/AttackSpeed);
 			PlatformMaterial->SetScalarParameterValue("LerpOpacity", OpacityValue);
 		}
 		else
@@ -64,21 +64,20 @@ void APlatformActor::BeginAttack()
 }
 
 void APlatformActor::OnOverlapEnter(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
-	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult) //On player entering the platforms area it sets its bool to true so boss knows which platform to target
 {
 	if(Cast<APaperPlayer>(OtherActor))
 	{
 		bAttackActive = true;
-		UE_LOG(LogTemp, Warning, TEXT("%s: Player Here"), *GetName())
+		bHasPlayer = true;
 	}
 }
 
-void APlatformActor::OnOverlapExit(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
-	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
+void APlatformActor::OnOverlapExit(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex) //On player leaving the area boss will no longer target that platform
 {
 	if(Cast<APaperPlayer>(OtherActor))
 	{
-		UE_LOG(LogTemp, Warning, TEXT("%s: Player Gone"), *GetName())
+		bHasPlayer = false;
 	}
 }
 
