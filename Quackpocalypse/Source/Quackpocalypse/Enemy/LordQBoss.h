@@ -5,9 +5,23 @@
 #include "CoreMinimal.h"
 #include "PaperFlipbookComponent.h"
 #include "GameFramework/Character.h"
+#include "Quackpocalypse/Components/TentacleComponent.h"
 #include "Quackpocalypse/Environmental/PlatformActor.h"
 #include "Quackpocalypse/Widgets/BossBarWidget.h"
 #include "LordQBoss.generated.h"
+
+
+USTRUCT(BlueprintType)
+struct FPlatformTentaclePair
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Boss|Tentacles")
+	APlatformActor* Platform;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Boss|Tentacles")
+	UTentacleComponent* Tentacle;
+};
 
 UCLASS()
 class QUACKPOCALYPSE_API ALordQBoss : public ACharacter
@@ -30,7 +44,7 @@ public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 	UPROPERTY(EditAnywhere)
-	TMap<APlatformActor*, UPaperFlipbookComponent*> TargetList;
+	TArray<FPlatformTentaclePair> TentacleTargets;
 
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UBossBarWidget> BossWidgetClass;
@@ -41,21 +55,21 @@ public:
 	UPaperFlipbookComponent* FlipbookComponent;
 	
 	UPROPERTY(EditAnywhere)
-	UPaperFlipbookComponent* TentacleOne;
+	UTentacleComponent* TentacleOne;
 
 	UPROPERTY(EditAnywhere)
-	UPaperFlipbookComponent* TentacleTwo;
+	UTentacleComponent* TentacleTwo;
 
 	UPROPERTY(EditAnywhere)
-	UPaperFlipbookComponent* TentacleThree;
+	UTentacleComponent* TentacleThree;
 
 	UPROPERTY(EditAnywhere)
-	UPaperFlipbookComponent* TentacleFour;
+	UTentacleComponent* TentacleFour;
 
 	UPROPERTY(EditAnywhere)
-	UPaperFlipbookComponent* TentacleFive;
+	UTentacleComponent* TentacleFive;
 
 	UPROPERTY(EditAnywhere)
-	UPaperFlipbookComponent* TentacleSix;
+	UTentacleComponent* TentacleSix;
 
 };

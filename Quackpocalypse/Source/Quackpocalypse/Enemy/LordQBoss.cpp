@@ -3,6 +3,8 @@
 
 #include "LordQBoss.h"
 
+#include "Kismet/GameplayStatics.h"
+
 // Sets default values
 ALordQBoss::ALordQBoss()
 {
@@ -11,12 +13,12 @@ ALordQBoss::ALordQBoss()
 
 	FlipbookComponent = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Body Flipbook"));
 	
-	TentacleOne = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Tentacle One"));
-	TentacleTwo = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Tentacle Two"));
-	TentacleThree = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Tentacle Three"));
-	TentacleFour = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Tentacle Four"));
-	TentacleFive = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Tentacle Five"));
-	TentacleSix = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Tentacle Six"));
+	TentacleOne = CreateDefaultSubobject<UTentacleComponent>(TEXT("Tentacle One"));
+	TentacleTwo = CreateDefaultSubobject<UTentacleComponent>(TEXT("Tentacle Two"));
+	TentacleThree = CreateDefaultSubobject<UTentacleComponent>(TEXT("Tentacle Three"));
+	TentacleFour = CreateDefaultSubobject<UTentacleComponent>(TEXT("Tentacle Four"));
+	TentacleFive = CreateDefaultSubobject<UTentacleComponent>(TEXT("Tentacle Five"));
+	TentacleSix = CreateDefaultSubobject<UTentacleComponent>(TEXT("Tentacle Six"));
 
 	FlipbookComponent->SetupAttachment(RootComponent);
 	TentacleOne->SetupAttachment(FlipbookComponent);
@@ -31,11 +33,28 @@ ALordQBoss::ALordQBoss()
 void ALordQBoss::BeginPlay()
 {
 	Super::BeginPlay();
+	TArray<UTentacleComponent*> Tentacles; //Creates the array that will be used to pair platforms to tentacles
+	Tentacles.Add(TentacleOne);
+	Tentacles.Add(TentacleTwo);
+	Tentacles.Add(TentacleThree);
+	Tentacles.Add(TentacleFour);
+	Tentacles.Add(TentacleFive);
+	Tentacles.Add(TentacleSix);
 
-	if(BossWidgetClass)
+	if(BossWidgetClass) //Adds boss ui to player screen once spawned
 	{
 		BossUI = Cast<UBossBarWidget>(CreateWidget(GetWorld()->GetFirstPlayerController(), BossWidgetClass));
 	}
+	for(int i = 0; i < TentacleTargets.Num(); i++)
+	{
+		FPlatformTentaclePair& Pair = TentacleTargets[i];
+		if(Pair.Platform)
+		{
+			Pair.Tentacle = Tentacles[i];
+			UE_LOG(LogTemp, Warning, TEXT("%s, %s"), *Pair.Platform->GetName(), *Pair.Tentacle->GetName())
+		}
+	}
+	//UGameplayStatics::PlayWorldCameraShake()
 	
 }
 
@@ -43,7 +62,7 @@ void ALordQBoss::BeginPlay()
 void ALordQBoss::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
+	
 }
 
 // Called to bind functionality to input
