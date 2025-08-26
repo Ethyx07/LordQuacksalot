@@ -7,9 +7,7 @@
 
 UTentacleComponent::UTentacleComponent()
 {
-	Hitbox = CreateDefaultSubobject<UBoxComponent>(TEXT("Hitbox"));
-	Hitbox->SetupAttachment(this);
-	Hitbox->OnComponentBeginOverlap.AddDynamic(this, &UTentacleComponent::OnHitboxOverlap);
+	
 }
 
 void UTentacleComponent::BeginPlay()
@@ -17,11 +15,9 @@ void UTentacleComponent::BeginPlay()
 	Super::BeginPlay();
 }
 
-void UTentacleComponent::OnHitboxOverlap(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
-	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+
+void UTentacleComponent::Attack()
 {
-	if(Cast<APlatformActor>(OtherActor))
-	{
-		UE_LOG(LogTemp, Warning, TEXT("Hit Target"))
-	}
+	AddRelativeRotation(FRotator(90,0,0));
+	
 }

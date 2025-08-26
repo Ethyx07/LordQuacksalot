@@ -72,4 +72,12 @@ public:
 	UPROPERTY(EditAnywhere)
 	UTentacleComponent* TentacleSix;
 
+	FTimerHandle AttackTimer;
+
+	APlatformActor* TargetPlatform;
+	
+	void SelectTarget();
+
 };
+
+

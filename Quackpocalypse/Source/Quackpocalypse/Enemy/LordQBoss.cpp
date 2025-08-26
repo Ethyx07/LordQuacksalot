@@ -21,6 +21,7 @@ ALordQBoss::ALordQBoss()
 	TentacleSix = CreateDefaultSubobject<UTentacleComponent>(TEXT("Tentacle Six"));
 
 	FlipbookComponent->SetupAttachment(RootComponent);
+	
 	TentacleOne->SetupAttachment(FlipbookComponent);
 	TentacleTwo->SetupAttachment(FlipbookComponent);
 	TentacleThree->SetupAttachment(FlipbookComponent);
@@ -45,7 +46,7 @@ void ALordQBoss::BeginPlay()
 	{
 		BossUI = Cast<UBossBarWidget>(CreateWidget(GetWorld()->GetFirstPlayerController(), BossWidgetClass));
 	}
-	for(int i = 0; i < TentacleTargets.Num(); i++)
+	for(int i = 0; i < TentacleTargets.Num(); i++) //Connects each tentacle to each platform in the arena
 	{
 		FPlatformTentaclePair& Pair = TentacleTargets[i];
 		if(Pair.Platform)
@@ -54,6 +55,7 @@ void ALordQBoss::BeginPlay()
 			UE_LOG(LogTemp, Warning, TEXT("%s, %s"), *Pair.Platform->GetName(), *Pair.Tentacle->GetName())
 		}
 	}
+	GetWorld()->GetTimerManager().SetTimer(AttackTimer, this, &ALordQBoss::SelectTarget, 10, false); //Starts attack cooldown
 	//UGameplayStatics::PlayWorldCameraShake()
 	
 }
@@ -72,3 +74,33 @@ void ALordQBoss::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent
 
 }
 
+void ALordQBoss::SelectTarget()
+{
+	TArray<AActor*> Platforms; //Gets list of platform actors
+	TArray<APlatformActor*> PossibleTargets; //Stored list of possible targets before one is selected
+	UGameplayStatics::GetAllActorsOfClass(GetWorld(), APlatformActor::StaticClass(), Platforms);
+	for (AActor* Platform : Platforms)
+	{
+		APlatformActor* TempPlatform = Cast<APlatformActor>(Platform);
+		if(TempPlatform)
+		{
+			if(TempPlatform->bHasPlayer) //Makes sure player is on that platform before adding it to target list
+			{
+				PossibleTargets.Add(TempPlatform);
+			}
+		}
+	}
+	if(PossibleTargets.Num() > 0) //Player is on a platform (should always be when level is completed
+	{
+		TargetPlatform = PossibleTargets[0];
+		for (FPlatformTentaclePair& TentaclePair : TentacleTargets) //Finds the tentacle linked to that platform
+		{
+			if(TentaclePair.Platform == TargetPlatform)
+			{
+				TentaclePair.Tentacle->Attack();
+				break;
+			}
+		}
+	}
+	GetWorld()->GetTimerManager().SetTimer(AttackTimer, this, &ALordQBoss::SelectTarget, 10, false);
+}
