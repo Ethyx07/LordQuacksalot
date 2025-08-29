@@ -76,6 +76,10 @@ void AWestLogicManager::CheckWinCondition()
 		{
 			StartBossFight();
 		}
+		else
+		{
+			EnterNextArea(CurrentAreaIndex);
+		}
 		
 		NextAreaLight->SetBrightness(100); //Sets the brightness for the exit area 
 	}

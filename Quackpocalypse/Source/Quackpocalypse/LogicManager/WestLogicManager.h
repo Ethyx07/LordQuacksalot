@@ -74,6 +74,9 @@ public:
 	UFUNCTION(BlueprintImplementableEvent)
 	void EnterFinalArea();
 
+	UFUNCTION(BlueprintImplementableEvent)
+	void EnterNextArea(int Index);
+
 	//UFUNCTION(BlueprintImplementableEvent)
 	//void PlayQuack();
 
