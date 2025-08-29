@@ -7,6 +7,7 @@
 #include "GameFramework/Character.h"
 #include "Quackpocalypse/Components/TentacleComponent.h"
 #include "Quackpocalypse/Environmental/PlatformActor.h"
+#include "Quackpocalypse/Interfaces/Damageable.h"
 #include "Quackpocalypse/Widgets/BossBarWidget.h"
 #include "LordQBoss.generated.h"
 
@@ -24,7 +25,7 @@ struct FPlatformTentaclePair
 };
 
 UCLASS()
-class QUACKPOCALYPSE_API ALordQBoss : public ACharacter
+class QUACKPOCALYPSE_API ALordQBoss : public ACharacter, public IDamageable
 {
 	GENERATED_BODY()
 
@@ -42,13 +43,17 @@ public:
 
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
-
+	void SelectTarget();
+	
+	void UpdateHealth();
+	void Die();
 	UPROPERTY(EditAnywhere)
 	TArray<FPlatformTentaclePair> TentacleTargets;
 
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UBossBarWidget> BossWidgetClass;
 
+	UPROPERTY(BlueprintReadWrite)
 	UBossBarWidget* BossUI;
 
 	UPROPERTY(EditAnywhere)
@@ -73,11 +78,25 @@ public:
 	UTentacleComponent* TentacleSix;
 
 	FTimerHandle AttackTimer;
+	FTimerHandle HealthCheckTimer;
 
 	APlatformActor* TargetPlatform;
 	
-	void SelectTarget();
+	
 
+	UPROPERTY(EditAnywhere)
+	int MaxHealth = 5;
+
+	UPROPERTY(EditAnywhere)
+	TArray<FColor> ColourStates;
+
+	int ColourIndex = 0;
+
+	int CurrentHealth;
+	bool bDamageable = true;
+
+	virtual void DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) override;
+	
 };
 
 

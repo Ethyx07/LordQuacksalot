@@ -23,7 +23,7 @@ void ASheriffDuck::BeginPlay()
 		if(BossUI)
 		{
 			BossUI->AddToViewport();
-			BossUI->SetupUI(BossName, EnemyHealth);
+			BossUI->SetupUI(EnemyHealth);
 			BossUI->UpdateUIColour(FColor::Purple); //Updates boss ui colour. Done in blueprint
 		}
 	}

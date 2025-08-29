@@ -44,7 +44,7 @@ void ACowboyDuck::BeginPlay()
 		if(BossUI) //Boss uses same class but has extra stuff added to it
 		{
 			BossUI->AddToViewport();
-			BossUI->SetupUI(BossName, EnemyHealth);
+			BossUI->SetupUI(EnemyHealth);
 			BossUI->UpdateUIColour(FColor::Red);
 		}
 	}

@@ -25,10 +25,13 @@ class QUACKPOCALYPSE_API UBossBarWidget : public UUserWidget
 public:
 	float MaxHealth;
 
-	void SetupUI(FString BossText, float MaxHP);
+	void SetupUI(float MaxHP);
 	void UpdateUI(float CurrentHealth);
 	void DeleteUI();
 	void UpdateUIColour(FLinearColor NewColour);
+
+	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable)
+	void PlayHealAnimation();
 
 	
 	

@@ -6,7 +6,7 @@
 /*
  * The UI widget used when entering a boss battle. Adds to the viewport with boss name and constantly updating hp data
  */
-void UBossBarWidget::SetupUI(FString BossText, float MaxHP)
+void UBossBarWidget::SetupUI(float MaxHP)
 {
 	MaxHealth = MaxHP; //Sets current progression bar hp value to its max value
 }
