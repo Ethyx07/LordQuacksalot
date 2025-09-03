@@ -32,6 +32,7 @@ public:
 	bool bDialogueActive = false;
 	bool bInCinematic = false;
 	bool bLastLine = false;
+	bool bDying = false;
 
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<ATrophy> TrophyClass;

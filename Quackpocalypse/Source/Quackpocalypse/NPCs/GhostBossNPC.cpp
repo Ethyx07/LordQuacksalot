@@ -93,13 +93,13 @@ void AGhostBossNPC::Tick(float DeltaSeconds)
 	{
 		CharacterFlipbook->SetRelativeRotation(StartingRotation); //Sets rotation to face cinematic camera when in the cinematics
 	}
-	/*if(BossUI)
+	if(BossUI)
 	{
-		if(!BossUI->IsInViewport())
+		if(!BossUI->IsInViewport() && !bDying)
 		{
 			BossUI->AddToViewport();
 		}
-	}*/
+	}
 }
 
 
@@ -116,6 +116,11 @@ void AGhostBossNPC::Despawn()
 	if(FlipbookList.Contains("Die"))
 	{
 		CharacterFlipbook->SetFlipbook(FlipbookList["Die"]);
+		if(BossUI)
+		{
+			bDying = true;
+			BossUI->RemoveFromViewport();
+		}
 		GetWorld()->GetTimerManager().SetTimer(AnimationTimer, this, &AGhostBossNPC::SpawnTrophy,CharacterFlipbook->GetFlipbookLength() - 0.1, false);
 	}
 }
