@@ -12,6 +12,24 @@
  * The Ghost Boss NPC for the Stealth Level. Has an alternative interaction for its dialogue and instead the dialogue is activated externally
  */
 
+void AGhostBossNPC::BeginPlay()
+{
+	Super::BeginPlay();
+	StartingRotation = CharacterFlipbook->GetRelativeRotation();
+	if(BossWidgetClass) //Adds boss ui to player screen once spawned
+		{
+		BossUI = Cast<UBossBarWidget>(CreateWidget(GetWorld()->GetFirstPlayerController(), BossWidgetClass));
+			if(BossUI)
+			{
+				BossUI->AddToViewport();
+				BossUI->SetupUI(BossHealth);
+				BossUI->UpdateUIColour(FColor::Blue);
+			
+			}
+		}
+}
+
+
 void AGhostBossNPC::Interact_Implementation(AActor* Interactor)
 {
 	if(!bWaiting && bDialogueActive) //Only able to use this interaction when dialogue is already active. Dialogue for this NPC isnt activated by talking to them
@@ -46,10 +64,44 @@ void AGhostBossNPC::NextLineIndex() //Plays at each time the player hits the bos
 {
 	if(FlipbookList.Contains("Hurt"))
 	{
+		if(!bLastLine) //Since by default next line index is called upon completing a line of dialogue too, fixes 2hp lost each cinematic
+		{
+			BossHealth -= 1;
+			if(BossUI)
+			{
+				BossUI->UpdateUI(BossHealth); //Displays boss "health" aka the remaining levers needed to be pressed
+			}
+			bLastLine = true;
+		}
+		else
+		{
+			bLastLine = false;
+		}
+		
 		CharacterFlipbook->SetFlipbook(FlipbookList["Hurt"]);
 		GetWorld()->GetTimerManager().SetTimer(AnimationTimer, this, &AGhostBossNPC::ResetAnimation,CharacterFlipbook->GetFlipbookLength() - 0.1, false);
 	}
 }
+
+void AGhostBossNPC::Tick(float DeltaSeconds)
+{
+	if(!bInCinematic)
+	{
+		Super::Tick(DeltaSeconds);
+	}
+	else
+	{
+		CharacterFlipbook->SetRelativeRotation(StartingRotation); //Sets rotation to face cinematic camera when in the cinematics
+	}
+	/*if(BossUI)
+	{
+		if(!BossUI->IsInViewport())
+		{
+			BossUI->AddToViewport();
+		}
+	}*/
+}
+
 
 void AGhostBossNPC::ResetAnimation()
 {

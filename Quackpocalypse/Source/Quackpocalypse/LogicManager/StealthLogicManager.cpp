@@ -68,6 +68,7 @@ void AStealthLogicManager::Tick(float DeltaSeconds)
 
 void AStealthLogicManager::BeginCinematic()
 {
+	BossNPC->bInCinematic = true;
 	LevelPlayer->GetCharacterMovement()->DisableMovement();
 	LevelPlayer->bInCinematic = true;
 	PlayerController->SetViewTargetWithBlend(CinematicCamera, 0.5); //Blends camera to the cinematic one
@@ -96,6 +97,7 @@ void AStealthLogicManager::EndCinematic() //Finishes the cinematic and allows pl
 	if(BossNPC)
 	{
 		BossNPC->bDialogueActive = false;
+		BossNPC->bInCinematic = false;
 	}
 	
 	CinematicIndex += 1;
