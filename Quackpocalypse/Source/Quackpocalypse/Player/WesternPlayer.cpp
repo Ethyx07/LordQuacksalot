@@ -292,12 +292,14 @@ void AWesternPlayer::SetPauseMenu()
 {
 	if(PauseMenuWidget)
 	{
-		PauseMenuWidget->SetControlsDisplay("West");
+		float Sens = Cast<UWorldInstance>(GetWorld()->GetGameInstance())->RotationMultiplier;
+		PauseMenuWidget->SetControlsDisplay("West"); //Sets the controls for the pause menu to display from the "West" Row of the data table
+		PauseMenuWidget->SetSensitivityBar(Sens); //Updates sensitivity bar from its default value to current sensitivity
 	}
 	else
 	{
 		PauseMenuWidget = CreateWidget<UPauseMenuWidget>(MainPlayerController, PauseMenuClass);
-		PauseMenuWidget->AddToViewport();
+		PauseMenuWidget->AddToViewport(); //Ensures that the widget is added to player viewport
 		SetPauseMenu();
 	}
 		

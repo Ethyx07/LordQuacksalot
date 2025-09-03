@@ -70,6 +70,7 @@ void APaperPlayer::BeginPlay()
 			if(DialogueWidget)
 			{
 				DialogueWidget->AddToViewport();
+				DialogueWidget->PlayFAnimation();
 			}
 		
 		}
@@ -102,7 +103,9 @@ void APaperPlayer::BeginPlay()
 
 void APaperPlayer::SetPauseMenu()
 {
+	float Sens = Cast<UWorldInstance>(GetWorld()->GetGameInstance())->RotationMultiplier;
 	PauseMenuWidget->SetControlsDisplay("Paper"); //Sets the controls for the pause menu to display from the "Paper" Row of the data table
+	PauseMenuWidget->SetSensitivityBar(Sens);
 }
 
 
@@ -160,7 +163,7 @@ void APaperPlayer::Look(const FInputActionValue& Value)
 	if (Controller != nullptr)
 	{
 		// add yaw and pitch input to controller
-		AddControllerYawInput(LookAxisVector.X/RotationModifier); //Divide by rotation modifier used as the sensitivity setting
+		AddControllerYawInput(LookAxisVector.X/(1/RotationModifier)); //Multiplying wasnt working so this is the alternative
 	}
 }
 
@@ -315,6 +318,7 @@ void APaperPlayer::Tick(float DeltaTime)
 		else
 		{
 			PauseMenuWidget->AddToViewport();
+			SetPauseMenu();
 		}
 	}
 	if(bFollowCamera && IsValid(FollowCamera)) //Updates follow camera position and rotation. Gave better control for camera in changing levels

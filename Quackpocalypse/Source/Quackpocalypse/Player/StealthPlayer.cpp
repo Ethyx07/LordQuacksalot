@@ -218,7 +218,9 @@ void AStealthPlayer::SetPauseMenu() //Sets Pause menu controls to the stealth le
 {
 	if(PauseMenuWidget)
 	{
-		PauseMenuWidget->SetControlsDisplay("Stealth");
+		float Sens = Cast<UWorldInstance>(GetWorld()->GetGameInstance())->RotationMultiplier;
+		PauseMenuWidget->SetControlsDisplay("Stealth"); //Sets the controls for the pause menu to display from the "Stealth" Row of the data table
+		PauseMenuWidget->SetSensitivityBar(Sens); //Updates sensitivity bar from its default value to current sensitivity
 	}
 	else
 	{

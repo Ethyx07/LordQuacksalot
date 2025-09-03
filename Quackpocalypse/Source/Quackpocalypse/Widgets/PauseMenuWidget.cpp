@@ -77,4 +77,10 @@ void UPauseMenuWidget::SetControlsDisplay(FString ControlID) //Sets the controls
 	ControlsText->SetText(FText::FromString(ControlText));
 }
 
+void UPauseMenuWidget::SetSensitivityBar(float Sens)
+{
+	SensitivitySlider->SetValue(Sens);
+	SensText->SetText(FText::AsNumber(Sens));
+}
+
 

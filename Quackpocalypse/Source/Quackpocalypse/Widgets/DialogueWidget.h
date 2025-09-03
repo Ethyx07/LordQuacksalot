@@ -34,6 +34,9 @@ public:
 	UFUNCTION(BlueprintImplementableEvent)
 	void StopShake();
 
+	UFUNCTION(BlueprintImplementableEvent)
+	void PlayFAnimation();
+
 	void SetTextStyle(TArray<TextEffects> Effects);
 
 	FString CurrentDialogue;

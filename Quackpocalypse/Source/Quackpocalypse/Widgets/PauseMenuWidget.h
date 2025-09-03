@@ -8,6 +8,7 @@
 #include "Components/HorizontalBox.h"
 #include "Components/Image.h"
 #include "Components/Overlay.h"
+#include "Components/Slider.h"
 #include "Components/TextBlock.h"
 #include "PauseMenuWidget.generated.h"
 
@@ -67,6 +68,12 @@ class QUACKPOCALYPSE_API UPauseMenuWidget : public UUserWidget
 	
 public:
 	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
+	UTextBlock* SensText;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
+	USlider* SensitivitySlider;
+	
 	void DisplayMenu();
 
 	UFUNCTION(BlueprintCallable)
@@ -79,6 +86,8 @@ public:
 	UFUNCTION(BlueprintImplementableEvent)
 	void SetMouseInput();
 	void SetControlsDisplay(FString ControlID);
+
+	void SetSensitivityBar(float Sens);
 
 	bool bInPauseMenu = false;
 
