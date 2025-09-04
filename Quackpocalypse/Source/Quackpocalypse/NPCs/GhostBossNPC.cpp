@@ -95,7 +95,7 @@ void AGhostBossNPC::Tick(float DeltaSeconds)
 	}
 	if(BossUI)
 	{
-		if(!BossUI->IsInViewport() && !bDying)
+		if(!BossUI->IsInViewport() && !bDying) //Prevents it from reappearing when boss is dying
 		{
 			BossUI->AddToViewport();
 		}

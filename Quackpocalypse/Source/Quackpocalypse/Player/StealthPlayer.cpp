@@ -40,10 +40,7 @@ void AStealthPlayer::MoveVert(const FInputActionValue& Value)
 		{
 			FlipbookComponent->SetFlipbook(WalkFlipbook);
 		}
-		else if(CurrentMovementState == CharacterMovementState::Neutral && bRevealing)
-		{
-			FlipbookComponent->SetFlipbook(StealthFlipbook);
-		}
+		
 	}
 	
 }
@@ -56,11 +53,9 @@ void AStealthPlayer::MoveDepth(const FInputActionValue& Value)
 			if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral && !bRevealing)
 			{
 				FlipbookComponent->SetFlipbook(WalkFlipbook);
+				UE_LOG(LogTemp,Warning,TEXT("WALK"))
 			}
-			else if(CurrentMovementState == CharacterMovementState::Neutral && bRevealing)
-			{
-				FlipbookComponent->SetFlipbook(StealthFlipbook);
-			}
+			
 		}
 	
 }
