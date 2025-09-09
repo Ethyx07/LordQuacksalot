@@ -36,9 +36,23 @@ void AStealthPlayer::MoveVert(const FInputActionValue& Value)
 	if(PlayerPossessionState != PossessionState::Possessed) //Player cannot move if possessed
 	{
 		Super::MoveVert(Value);
-		if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral && !bRevealing)
+		if(CurrentMovementState == CharacterMovementState::Neutral) //Prevents player from walking while midair or dashing
 		{
-			FlipbookComponent->SetFlipbook(WalkFlipbook);
+			if(!bRevealing)
+			{
+				if(WalkFlipbook) //Ensures there is a walk flipbook to call from
+				{
+					FlipbookComponent->SetFlipbook(WalkFlipbook);	
+				}
+			}
+			else
+			{
+				if(StealthFlipbook) //Ensures there is a flipbook to be used
+				{
+					FlipbookComponent->SetFlipbook(StealthFlipbook);	
+				}
+			}
+			
 		}
 		
 	}
@@ -48,14 +62,27 @@ void AStealthPlayer::MoveVert(const FInputActionValue& Value)
 void AStealthPlayer::MoveDepth(const FInputActionValue& Value)
 {
 	if(PlayerPossessionState != PossessionState::Possessed) //Player cannot move if possessed
-	{
+		{
 		Super::MoveDepth(Value);
-			if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral && !bRevealing)
+		if(CurrentMovementState == CharacterMovementState::Neutral) //Picks moving anims when player is not falling or dashing
+		{
+			if(!bRevealing) //Walk if false sneak if true
 			{
-				FlipbookComponent->SetFlipbook(WalkFlipbook);
-				UE_LOG(LogTemp,Warning,TEXT("WALK"))
+				if(WalkFlipbook) 
+				{
+					FlipbookComponent->SetFlipbook(WalkFlipbook);	
+				}
+			}
+			else
+			{
+				if(StealthFlipbook)
+				{
+					FlipbookComponent->SetFlipbook(StealthFlipbook);
+				}
 			}
 			
+		}
+		
 		}
 	
 }
@@ -65,7 +92,6 @@ void AStealthPlayer::RevealPressed()
 	if(PlayerPossessionState != PossessionState::Possessed)
 	{
 		bRevealing = true;
-		FlipbookComponent->SetFlipbook(StealthFlipbook);
 		GetCharacterMovement()->MaxWalkSpeed = MovementSpeed/5;
 		TArray<AActor*> GhostEnemies;
 		UGameplayStatics::GetAllActorsOfClass(GetWorld(), AGhostEnemy::StaticClass(), GhostEnemies);
@@ -187,7 +213,7 @@ void AStealthPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 
 void AStealthPlayer::Tick(float DeltaSeconds)
 {
-	
+	UE_LOG(LogTemp,Warning, TEXT("%hhd") ,bRevealing)
 	if(!bInCinematic && PlayerPossessionState != PossessionState::Possessed) //Super is only ran when the player isn't possessed or in a level cinematic
 	{
 		Super::Tick(DeltaSeconds);
