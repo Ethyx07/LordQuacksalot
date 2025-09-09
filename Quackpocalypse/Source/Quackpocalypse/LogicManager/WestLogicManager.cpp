@@ -40,7 +40,6 @@ void AWestLogicManager::OnLevelStart() //Gets the current player and removes the
 	LevelPlayer = GetWorld()->SpawnActor<AWesternPlayer>(PlayerClass);
 	
 	LevelPlayer->SetActorLocation(AreaData[CurrentAreaIndex].SpawnLocation->GetActorLocation());
-	UE_LOG(LogTemp, Warning, TEXT("%hhd"), CurrentBounds->GetActorEnableCollision())
 	TempPlayer->GetController()->Possess(LevelPlayer);
 	TempPlayer->Destroy(); //Need to spawn the new player, destroy the old after possession has occurred
 	
