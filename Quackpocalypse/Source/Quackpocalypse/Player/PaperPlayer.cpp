@@ -15,6 +15,7 @@
 #include "Quackpocalypse/Widgets/PaperPlayerWidget.h"
 #include "Kismet/GameplayStatics.h"
 #include "PaperSpriteComponent.h"
+#include "StealthPlayer.h"
 #include "Quackpocalypse/NPCs/NPC.h"
 
 /**
@@ -121,7 +122,7 @@ void APaperPlayer::MoveDepth(const FInputActionValue& Value) //Basic depth movem
 		MoveDirection.Z = 0.0f;
 		AddMovementInput(MoveDirection);
 
-		if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral) //Walk anim only used when not jumping
+		if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral  && !IsA(AStealthPlayer::StaticClass())) //Walk anim only used when not jumping
 		{
 		
 			FlipbookComponent->SetFlipbook(WalkFlipbook);
@@ -150,7 +151,7 @@ void APaperPlayer::MoveVert(const FInputActionValue& Value) //Left right movemen
 		MoveDirection.Z = 0.0f;
 		AddMovementInput(MoveDirection);
 	}
-	if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral) //Only sets to walk flipbook if player isnt in a different state(jumping, dashing)
+	if(WalkFlipbook && CurrentMovementState == CharacterMovementState::Neutral && !IsA(AStealthPlayer::StaticClass())) //Only sets to walk flipbook if player isnt in a different state(jumping, dashing)
 	{
 		FlipbookComponent->SetFlipbook(WalkFlipbook);
 	}
