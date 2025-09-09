@@ -38,7 +38,7 @@ void AWestLogicManager::OnLevelStart() //Gets the current player and removes the
 	
 	PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
 	FActorSpawnParameters Params;
-	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn; //Ensures player always spawns as spawn actor doesnt like players spawning too close to bounding boxes
 	LevelPlayer = GetWorld()->SpawnActor<AWesternPlayer>(PlayerClass, Params);
 	LevelPlayer->SetActorLocation(AreaData[CurrentAreaIndex].SpawnLocation->GetActorLocation());
 	

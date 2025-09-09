@@ -278,7 +278,11 @@ void APaperPlayer::Dashing()
 		CurrentMovementState = CharacterMovementState::Dash;
 		GetCharacterMovement()->BrakingFriction = 0;
 		FVector ForwardDirection = GetVelocity();
-		//ForwardDirection.Z = 0;
+		if(ForwardDirection.Z != 0)
+		{
+			ForwardDirection.Z = -180;	//Forces player to dash downwards when in the air
+		}
+		
 		ForwardDirection.Normalize();
 		LaunchCharacter(ForwardDirection * DashDistance, true, false);
 		GetWorld()->GetTimerManager().SetTimer(DashTimer, this, &APaperPlayer::ResetMovementState, FlipbookComponent->GetFlipbookLength(), false);
