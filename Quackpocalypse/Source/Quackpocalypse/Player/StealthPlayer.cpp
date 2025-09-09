@@ -35,24 +35,43 @@ void AStealthPlayer::MoveVert(const FInputActionValue& Value)
 {
 	if(PlayerPossessionState != PossessionState::Possessed) //Player cannot move if possessed
 	{
-		Super::MoveVert(Value);
-		if(CurrentMovementState == CharacterMovementState::Neutral) //Prevents player from walking while midair or dashing
+		FVector2D MovementVector = Value.Get<FVector2D>();
+
+		if(!MovementVector.IsNearlyZero())
 		{
-			if(!bRevealing)
+			if (MovementVector.X < 0 && !bIsFlipped)
 			{
-				if(WalkFlipbook) //Ensures there is a walk flipbook to call from
-				{
-					FlipbookComponent->SetFlipbook(WalkFlipbook);	
-				}
+				bIsFlipped = true;
+				FlipbookComponent->SetRelativeRotation(PlayerDefaultRotation + FRotator(0,180,0));
 			}
-			else
+			else if(MovementVector.X > 0 && bIsFlipped)
 			{
-				if(StealthFlipbook) //Ensures there is a flipbook to be used
-				{
-					FlipbookComponent->SetFlipbook(StealthFlipbook);	
-				}
+				bIsFlipped = false;
+				FlipbookComponent->SetRelativeRotation(PlayerDefaultRotation);
 			}
+			FVector MoveDirection = (MovementVector.X * GetActorRightVector() + MovementVector.Y * GetActorForwardVector());
+
+			MoveDirection.Z = 0.0f;
+			AddMovementInput(MoveDirection);
 			
+			if(CurrentMovementState == CharacterMovementState::Neutral) //Prevents player from walking while midair or dashing
+				{
+				if(!bRevealing)
+				{
+					if(WalkFlipbook) //Ensures there is a walk flipbook to call from
+						{
+						FlipbookComponent->SetFlipbook(WalkFlipbook);	
+						}
+				}
+				else
+				{
+					if(StealthFlipbook) //Ensures there is a flipbook to be used
+						{
+						FlipbookComponent->SetFlipbook(StealthFlipbook);	
+						}
+				}
+			
+				}
 		}
 		
 	}
@@ -63,25 +82,34 @@ void AStealthPlayer::MoveDepth(const FInputActionValue& Value)
 {
 	if(PlayerPossessionState != PossessionState::Possessed) //Player cannot move if possessed
 		{
-		Super::MoveDepth(Value);
-		if(CurrentMovementState == CharacterMovementState::Neutral) //Picks moving anims when player is not falling or dashing
+		FVector2D MovementVector = Value.Get<FVector2D>();
+
+		if(!MovementVector.IsNearlyZero())
 		{
-			if(!bRevealing) //Walk if false sneak if true
-			{
-				if(WalkFlipbook) 
+			FVector MoveDirection = (MovementVector.Y * GetActorRightVector() + MovementVector.X * GetActorForwardVector());
+
+			MoveDirection.Z = 0.0f;
+			AddMovementInput(MoveDirection);
+			if(CurrentMovementState == CharacterMovementState::Neutral) //Picks moving anims when player is not falling or dashing
 				{
-					FlipbookComponent->SetFlipbook(WalkFlipbook);	
-				}
-			}
-			else
-			{
-				if(StealthFlipbook)
+				if(!bRevealing) //Walk if false sneak if true
+					{
+					if(WalkFlipbook) 
+					{
+						FlipbookComponent->SetFlipbook(WalkFlipbook);	
+					}
+					}
+				else
 				{
-					FlipbookComponent->SetFlipbook(StealthFlipbook);
+					if(StealthFlipbook)
+					{
+						FlipbookComponent->SetFlipbook(StealthFlipbook);
+					}
 				}
-			}
 			
+				}
 		}
+		
 		
 		}
 	
@@ -213,7 +241,6 @@ void AStealthPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 
 void AStealthPlayer::Tick(float DeltaSeconds)
 {
-	UE_LOG(LogTemp,Warning, TEXT("%hhd") ,bRevealing)
 	if(!bInCinematic && PlayerPossessionState != PossessionState::Possessed) //Super is only ran when the player isn't possessed or in a level cinematic
 	{
 		Super::Tick(DeltaSeconds);
