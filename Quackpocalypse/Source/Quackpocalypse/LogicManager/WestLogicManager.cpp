@@ -37,9 +37,11 @@ void AWestLogicManager::OnLevelStart() //Gets the current player and removes the
 	EnemyNavAreas = EnemySpawnArea[CurrentAreaIndex].NavArea;
 	
 	PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
-	LevelPlayer = GetWorld()->SpawnActor<AWesternPlayer>(PlayerClass);
-	
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	LevelPlayer = GetWorld()->SpawnActor<AWesternPlayer>(PlayerClass, Params);
 	LevelPlayer->SetActorLocation(AreaData[CurrentAreaIndex].SpawnLocation->GetActorLocation());
+	
 	TempPlayer->GetController()->Possess(LevelPlayer);
 	TempPlayer->Destroy(); //Need to spawn the new player, destroy the old after possession has occurred
 	
