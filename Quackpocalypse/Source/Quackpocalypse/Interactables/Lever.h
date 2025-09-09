@@ -32,7 +32,7 @@ public:
 	UStaticMeshComponent* LeverHandle;
 	
 	UPROPERTY(EditAnywhere)
-	AStealthLogicManager* StealthManager;
+	AWorldLogicManager* LogicManager;
 
 	bool bActivated = false;
 	bool bAnimationFinished = false;

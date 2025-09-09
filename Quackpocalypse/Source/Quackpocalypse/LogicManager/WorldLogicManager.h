@@ -29,6 +29,7 @@ public:
 	virtual void OnLevelStart();
 	virtual void CheckWinCondition();
 	virtual void OnLevelEnd();
+	virtual void LeverPulled();
 	
 	UPROPERTY(EditAnywhere, Category = "SpawnInfo")
 	TSubclassOf<APaperPlayer> PlayerClass;

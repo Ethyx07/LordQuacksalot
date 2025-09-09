@@ -37,6 +37,11 @@ void AStealthLogicManager::OnLevelEnd()
 	Super::OnLevelEnd();
 }
 
+void AStealthLogicManager::LeverPulled()
+{
+	BeginCinematic();
+}
+
 void AStealthLogicManager::Tick(float DeltaSeconds)
 {
 	if(BossNPC)

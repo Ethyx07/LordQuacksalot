@@ -40,9 +40,9 @@ void ALever::Tick(float DeltaTime)
 			Rotation.Pitch = 20;
 			LeverHandle->SetRelativeRotation(Rotation);
 			bAnimationFinished = true;
-			if(StealthManager) //Plays cinematic if in the stealth level
+			if(LogicManager) //Plays cinematic if in the stealth level
 			{
-				StealthManager->BeginCinematic();
+				LogicManager->LeverPulled();
 			}
 		}
 	}

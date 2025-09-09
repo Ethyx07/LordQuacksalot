@@ -18,6 +18,7 @@ public:
 	virtual void OnLevelStart() override;
 	virtual void CheckWinCondition() override;
 	virtual void OnLevelEnd() override;
+	virtual void LeverPulled() override;
 
 	APaperPlayer* LevelPlayer;
 	APlayerController* PlayerController;

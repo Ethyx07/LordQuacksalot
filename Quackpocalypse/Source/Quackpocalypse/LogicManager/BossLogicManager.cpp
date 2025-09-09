@@ -33,3 +33,8 @@ void ABossLogicManager::OnLevelEnd()
 {
 	Super::OnLevelEnd();
 }
+
+void ABossLogicManager::LeverPulled()
+{
+	UE_LOG(LogTemp,Warning, TEXT("Lever pulled in boss level"))
+}

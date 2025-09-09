@@ -35,6 +35,10 @@ void AWorldLogicManager::OnLevelEnd()
 {
 }
 
+void AWorldLogicManager::LeverPulled()
+{
+}
+
 // Called every frame
 void AWorldLogicManager::Tick(float DeltaTime)
 {
