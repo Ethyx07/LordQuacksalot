@@ -54,6 +54,7 @@ void ALever::Interact_Implementation(AActor* Interactor) //Implements interactio
 	if(!bActivated)
 	{
 		bActivated = true;
+		PlayClick();
 	}
 	
 }

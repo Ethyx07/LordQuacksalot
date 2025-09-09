@@ -25,6 +25,9 @@ public:
 	virtual void Tick(float DeltaTime) override;
 	void Interact_Implementation(AActor* Interactor) override;
 
+	UFUNCTION(BlueprintImplementableEvent)
+	void PlayClick();
+
 	UPROPERTY(EditAnywhere)
 	UStaticMeshComponent* LeverMesh;
 
