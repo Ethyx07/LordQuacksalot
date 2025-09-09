@@ -33,16 +33,16 @@ void ALever::Tick(float DeltaTime)
 		FRotator Rotation = LeverHandle->GetRelativeRotation();
 		Rotation.Pitch += DeltaTime * Speed;
 		if(Rotation.Pitch <= 20){
-			LeverHandle->SetRelativeRotation(Rotation);
+			LeverHandle->SetRelativeRotation(Rotation); //Rotates lever mesh until its greater than 20 pitch (down position)
 		}
 		else
 		{
 			Rotation.Pitch = 20;
 			LeverHandle->SetRelativeRotation(Rotation);
 			bAnimationFinished = true;
-			if(LogicManager) //Plays cinematic if in the stealth level
+			if(LogicManager) //Ensures logic manager isnt null
 			{
-				LogicManager->LeverPulled();
+				LogicManager->LeverPulled(); //By using worldlogicmanager lever pulled can now be used in any manager
 			}
 		}
 	}
@@ -54,7 +54,7 @@ void ALever::Interact_Implementation(AActor* Interactor) //Implements interactio
 	if(!bActivated)
 	{
 		bActivated = true;
-		PlayClick();
+		PlayClick(); //Plays blueprint implemented audio on interact
 	}
 	
 }
