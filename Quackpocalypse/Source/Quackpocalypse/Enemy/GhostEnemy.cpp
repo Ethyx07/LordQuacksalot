@@ -89,8 +89,12 @@ void AGhostEnemy::BecomeVisible() //Called when player begins to hold down revea
 
 void AGhostEnemy::BecomeInvisible() //Called on reveal button being released
 {
-	bOpacityLerpComplete = false;
-	bIsVisible = false;
+	if(!bFriendly) //No longer turn invisible after becoming friendly
+	{
+		bOpacityLerpComplete = false;
+		bIsVisible = false;
+	}
+	
 }
 
 void AGhostEnemy::EndPossession() //Called once player breaks free from possession
@@ -108,15 +112,19 @@ void AGhostEnemy::ResetPossession() //After ghost returns from their stunned sta
 
 void AGhostEnemy::PlayerSight() //Custom sight function. Looks SightFOV/2 to the left of enemy and to the right, creating a SightFOV wide cone of vision
 {
-	float ClockwiseAngle = (SightFOV/2); 
-	float AnticlockwiseAngle = -1 * ClockwiseAngle;
-	FVector MoveDirection = GetVelocity().GetSafeNormal();
-	for(float Angle = AnticlockwiseAngle; Angle <= ClockwiseAngle; Angle += 5) //Starts at furthest left and fires a ray every 5 degrees until it reaches the clockwise angle
+	if(!bFriendly) //Searching mechanic ends when enemy becomes friendly
 	{
-		FireRays(MoveDirection, Angle);
+		float ClockwiseAngle = (SightFOV/2); 
+		float AnticlockwiseAngle = -1 * ClockwiseAngle;
+		FVector MoveDirection = GetVelocity().GetSafeNormal();
+		for(float Angle = AnticlockwiseAngle; Angle <= ClockwiseAngle; Angle += 5) //Starts at furthest left and fires a ray every 5 degrees until it reaches the clockwise angle
+			{
+				FireRays(MoveDirection, Angle);
+			}
+	
+		GetWorld()->GetTimerManager().SetTimer(SightUpdateTimer, this, &AGhostEnemy::PlayerSight, 0.5f, false); //Sight is updated every half second	
 	}
 	
-	GetWorld()->GetTimerManager().SetTimer(SightUpdateTimer, this, &AGhostEnemy::PlayerSight, 0.5f, false); //Sight is updated every half second
 }
 
 void AGhostEnemy::FireRays(FVector MoveDirection, float Angle) //Fires a ray from the centre of the enemy but rotated by Angle degrees
@@ -150,20 +158,24 @@ void AGhostEnemy::FireRays(FVector MoveDirection, float Angle) //Fires a ray fro
 void AGhostEnemy::OnGhostOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
                                  UPrimitiveComponent* OtherComponent, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-	if(OtherActor != this)
+	if(!bFriendly) //No more collision effect when enemies are no longer hostile
 	{
-		AStealthPlayer* Player = Cast<AStealthPlayer>(OtherActor);
-		if(Player)
+		if(OtherActor != this)
 		{
-			if(Player->PlayerPossessionState == PossessionState::Neutral) //Ensures that only collisions that occur when player isnt already being possessed or protected
+			AStealthPlayer* Player = Cast<AStealthPlayer>(OtherActor);
+			if(Player)
 			{
-				BecomeVisible();
-				PaperFlipbookComponent->SetFlipbook(FlipbookList["Grab"]);
-				Player->BeginPossession(this);
-				bIsPossessing = true;
-			}
+				if(Player->PlayerPossessionState == PossessionState::Neutral) //Ensures that only collisions that occur when player isnt already being possessed or protected
+					{
+					BecomeVisible();
+					PaperFlipbookComponent->SetFlipbook(FlipbookList["Grab"]);
+					Player->BeginPossession(this);
+					bIsPossessing = true;
+					}
 			
+			}
 		}
 	}
+	
 }
 

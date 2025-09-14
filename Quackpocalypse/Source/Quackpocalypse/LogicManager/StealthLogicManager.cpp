@@ -126,6 +126,13 @@ void AStealthLogicManager::DestroyBoss()
 	if(PostProcessVolume)
 	{
 		PostProcessVolume->bEnabled = false; //Disables the PPE effect which returns colour to the level
+		TArray<AActor*> GhostArray;
+		UGameplayStatics::GetAllActorsOfClass(GetWorld(), AGhostEnemy::StaticClass(), GhostArray);
+		for(AActor* Ghost : GhostArray) //Upon boss being defeated all enemies become friendly
+		{
+			Cast<AGhostEnemy>(Ghost)->bFriendly = true;
+			Cast<AGhostEnemy>(Ghost)->BecomeVisible();
+		}
 	}
 }
 

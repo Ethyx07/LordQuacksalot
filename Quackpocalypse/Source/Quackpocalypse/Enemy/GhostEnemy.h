@@ -33,6 +33,7 @@ public:
 	bool bIsVisible = false;
 	bool bOpacityLerpComplete = true;
 	bool bIsPossessing = false;
+	bool bFriendly = false;
 
 	UPROPERTY(EditAnywhere)
 	float DisappearTimer = 2.5f;
