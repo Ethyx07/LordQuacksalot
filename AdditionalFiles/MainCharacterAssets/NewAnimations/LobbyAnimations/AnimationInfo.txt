@@ -1,0 +1,5 @@
+Frame 1-2 IDLE
+Frame 3-6 WALK
+Frame 7-8 TALK
+Frame 9-17 JUMP
+Frame 18-23 DASH
