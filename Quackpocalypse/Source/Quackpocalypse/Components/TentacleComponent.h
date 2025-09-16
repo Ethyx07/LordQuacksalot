@@ -20,4 +20,10 @@ public:
 	virtual void BeginPlay() override;
 	
 	void Attack();
+	void ResetPosition();
+
+	UPROPERTY(EditAnywhere)
+	bool bIsTrapped = false;
+	bool bOnCooldown = false;
+	FTimerHandle CooldownTimer;
 };

@@ -34,14 +34,14 @@ ALordQBoss::ALordQBoss()
 void ALordQBoss::BeginPlay()
 {
 	Super::BeginPlay();
-	TArray<UTentacleComponent*> Tentacles; //Creates the array that will be used to pair platforms to tentacles
-	Tentacles.Add(TentacleOne);
+	
+	Tentacles.Add(TentacleOne); //Adds all tentacles to an array for later checks
 	Tentacles.Add(TentacleTwo);
 	Tentacles.Add(TentacleThree);
 	Tentacles.Add(TentacleFour);
 	Tentacles.Add(TentacleFive);
 	Tentacles.Add(TentacleSix);
-
+	
 	if(BossWidgetClass) //Adds boss ui to player screen once spawned
 	{
 		BossUI = Cast<UBossBarWidget>(CreateWidget(GetWorld()->GetFirstPlayerController(), BossWidgetClass));
@@ -49,7 +49,7 @@ void ALordQBoss::BeginPlay()
 		{
 			BossUI->AddToViewport();
 			BossUI->SetupUI(MaxHealth);
-			BossUI->UpdateUIColour(ColourStates[ColourIndex]);
+			BossUI->UpdateUIColour(FColor::Silver);
 			
 			CurrentHealth = MaxHealth;
 		}
@@ -63,7 +63,7 @@ void ALordQBoss::BeginPlay()
 			UE_LOG(LogTemp, Warning, TEXT("%s, %s"), *Pair.Platform->GetName(), *Pair.Tentacle->GetName())
 		}
 	}
-	GetWorld()->GetTimerManager().SetTimer(AttackTimer, this, &ALordQBoss::SelectTarget, 10, false); //Starts attack cooldown
+	GetWorld()->GetTimerManager().SetTimer(TargetTimer, this, &ALordQBoss::SelectTarget, 10, false); //Starts attack cooldown
 	//UGameplayStatics::PlayWorldCameraShake()
 	
 }
@@ -119,15 +119,61 @@ void ALordQBoss::SelectTarget()
 		{
 			if(TentaclePair.Platform == TargetPlatform)
 			{
-				TentaclePair.Tentacle->Attack();
+				TargetPlatform->BeginAttack();
+				GetWorld()->GetTimerManager().SetTimer(AttackTimer, [this, Tentacle = TentaclePair.Tentacle]
+				{
+					TriggerTentacle(Tentacle);
+				}, 3, false);
 				break;
 			}
 		}
 	}
-	GetWorld()->GetTimerManager().SetTimer(AttackTimer, this, &ALordQBoss::SelectTarget, 10, false);
+	GetWorld()->GetTimerManager().SetTimer(TargetTimer, this, &ALordQBoss::SelectTarget, 10, false);
 }
 
+void ALordQBoss::TriggerTentacle(UTentacleComponent* Tentacle)
+{
+	if(!Tentacle->bIsTrapped) //Only attacks if not trapped
+	{
+		Tentacle->Attack();
+	}
+	else
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Failed to attack"))
+	}
+	
+}
 
+bool ALordQBoss::UpdateTentacleStatus(APlatformActor* Platform)
+{
+	for(FPlatformTentaclePair& TentaclePair : TentacleTargets) //Checks if the tentacle that is paired with the platform is on cooldown, if so it becomes trapped
+	{
+		if(TentaclePair.Platform == Platform)
+		{
+			if(TentaclePair.Tentacle->bOnCooldown)
+			{
+				TentaclePair.Tentacle->bIsTrapped = true; //Cannot be moved
+				CheckTentacles(); //Checks if all are trapped
+				return true; //Returns if one is found as only 1 is connected to 1 platform
+			}
+			return false; //If the tentacle for that platform isnt on cooldown it will return false
+		}
+	}
+	return false;
+}
+
+void ALordQBoss::CheckTentacles()
+{
+	for(UTentacleComponent* Tentacle : Tentacles)
+	{
+		if(!Tentacle->bIsTrapped) //Only makes player damageable if all are trapped so if 1 comes up not trapped returns
+		{
+			return;
+		}
+	}
+	BossUI->UpdateUIColour(ColourStates[ColourIndex]);
+	bDamageable = true;
+}
 
 void ALordQBoss::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) //Controls damage logic for boss
 {

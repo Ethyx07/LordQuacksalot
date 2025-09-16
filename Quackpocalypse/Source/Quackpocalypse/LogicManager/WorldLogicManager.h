@@ -7,7 +7,7 @@
 #include "Quackpocalypse/Player/PaperPlayer.h"
 #include "GameFramework/PlayerStart.h"
 #include "WorldLogicManager.generated.h"
-
+class ALever;
 UCLASS(Abstract)
 class QUACKPOCALYPSE_API AWorldLogicManager : public AActor
 {
@@ -16,7 +16,7 @@ class QUACKPOCALYPSE_API AWorldLogicManager : public AActor
 public:	
 	// Sets default values for this actor's properties
 	AWorldLogicManager();
-
+	
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
@@ -29,7 +29,7 @@ public:
 	virtual void OnLevelStart();
 	virtual void CheckWinCondition();
 	virtual void OnLevelEnd();
-	virtual void LeverPulled();
+	virtual void LeverPulled(ALever* LeverPulled);
 	
 	UPROPERTY(EditAnywhere, Category = "SpawnInfo")
 	TSubclassOf<APaperPlayer> PlayerClass;

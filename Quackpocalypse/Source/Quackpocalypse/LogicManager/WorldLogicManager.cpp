@@ -3,6 +3,8 @@
 
 #include "WorldLogicManager.h"
 
+#include "Quackpocalypse/Interactables/Lever.h"
+
 /*
  Default World Logic Manager class. Used as the base class as it allows for the world instance to search for actors of this class and still have their own level based code logic
  Class is abstracted for this reason
@@ -35,7 +37,7 @@ void AWorldLogicManager::OnLevelEnd()
 {
 }
 
-void AWorldLogicManager::LeverPulled()
+void AWorldLogicManager::LeverPulled(ALever* LeverPulled)
 {
 }
 

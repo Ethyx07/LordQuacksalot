@@ -28,6 +28,23 @@ void ALever::BeginPlay()
 void ALever::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	if(bReseting && !bAnimationFinished)
+	{
+		FRotator Rotation = LeverHandle->GetRelativeRotation();
+		Rotation.Pitch -= DeltaTime * Speed;
+		if(Rotation.Pitch > -20){
+			LeverHandle->SetRelativeRotation(Rotation); //Rotates lever mesh until its less than 20 pitch (up position). Resets lever
+		}
+		else
+		{
+			Rotation.Pitch = -20;
+			LeverHandle->SetRelativeRotation(Rotation);
+			bAnimationFinished = true;
+			bActivated = false;
+			bReseting = false;
+		}
+		return;
+	}
 	if(bActivated && !bAnimationFinished) //Pulls the level on interaction
 	{
 		FRotator Rotation = LeverHandle->GetRelativeRotation();
@@ -42,9 +59,10 @@ void ALever::Tick(float DeltaTime)
 			bAnimationFinished = true;
 			if(LogicManager) //Ensures logic manager isnt null
 			{
-				LogicManager->LeverPulled(); //By using worldlogicmanager lever pulled can now be used in any manager
+				LogicManager->LeverPulled(this); //By using worldlogicmanager lever pulled can now be used in any manager
 			}
 		}
+		
 	}
 
 }
@@ -54,8 +72,15 @@ void ALever::Interact_Implementation(AActor* Interactor) //Implements interactio
 	if(!bActivated)
 	{
 		bActivated = true;
+		bAnimationFinished = false;
 		PlayClick(); //Plays blueprint implemented audio on interact
 	}
 	
+}
+
+void ALever::ResetLever()
+{
+	bAnimationFinished = false; //Resets lever if it hasnt reached the pre-reqs in the logic manager
+	bReseting = true;
 }
 

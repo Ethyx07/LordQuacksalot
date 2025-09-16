@@ -79,6 +79,7 @@ public:
 	UPROPERTY(EditAnywhere)
 	UTentacleComponent* TentacleSix;
 
+	FTimerHandle TargetTimer;
 	FTimerHandle AttackTimer;
 	FTimerHandle HealthCheckTimer;
 
@@ -91,14 +92,20 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	TArray<FColor> ColourStates;
+	TArray<UTentacleComponent*> Tentacles;
 
 	int ColourIndex = 0;
 
 	int CurrentHealth;
-	bool bDamageable = true;
+	bool bDamageable = false;
+	
 
 	virtual void DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) override;
-	
+	void TriggerTentacle(UTentacleComponent* Tentacle);
+	bool UpdateTentacleStatus(APlatformActor* Platform);
+	void CheckTentacles();
 };
+
+
 
 

@@ -41,7 +41,7 @@ public:
 	UMaterialInterface* MaterialInterface;
 
 	UPROPERTY(EditAnywhere)
-	float AttackSpeed = 3.0f;
+	float AttackSpeed = 3.75f;
 
 	UMaterialInstanceDynamic* PlatformMaterial;
 	bool bAttackActive = false;

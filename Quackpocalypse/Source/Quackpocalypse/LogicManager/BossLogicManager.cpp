@@ -4,6 +4,7 @@
 #include "BossLogicManager.h"
 #include "Camera/CameraActor.h"
 #include "Kismet/GameplayStatics.h"
+#include "Quackpocalypse/Interactables/Lever.h"
 /*
  * Logic manager for the boss level. Controls stages of the level and logic for what actions boss/player can currently do
  */
@@ -34,7 +35,14 @@ void ABossLogicManager::OnLevelEnd()
 	Super::OnLevelEnd();
 }
 
-void ABossLogicManager::LeverPulled()
+void ABossLogicManager::LeverPulled(ALever* LeverPulled)
 {
-	UE_LOG(LogTemp,Warning, TEXT("Lever pulled in boss level"))
+	if(Boss->UpdateTentacleStatus(LeverConnections[LeverPulled]))//returns true or false if tentacle becomes trapped.
+	{
+		
+	}
+	else
+	{
+		LeverPulled->ResetLever();
+	}
 }

@@ -37,7 +37,7 @@ void AStealthLogicManager::OnLevelEnd()
 	Super::OnLevelEnd();
 }
 
-void AStealthLogicManager::LeverPulled()
+void AStealthLogicManager::LeverPulled(ALever* LeverPulled)
 {
 	BeginCinematic();
 }

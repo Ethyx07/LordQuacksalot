@@ -22,7 +22,7 @@ public:
 	virtual void OnLevelStart() override;
 	virtual void CheckWinCondition() override;
 	virtual void OnLevelEnd() override;
-	virtual void LeverPulled() override;
+	virtual void LeverPulled(ALever* LeverPulled) override;
 
 	virtual void Tick(float DeltaSeconds) override;
 

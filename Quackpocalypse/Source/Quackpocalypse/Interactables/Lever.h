@@ -24,6 +24,7 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 	void Interact_Implementation(AActor* Interactor) override;
+	void ResetLever();
 
 	UFUNCTION(BlueprintImplementableEvent)
 	void PlayClick();
@@ -39,6 +40,7 @@ public:
 
 	bool bActivated = false;
 	bool bAnimationFinished = false;
+	bool bReseting = false;
 
 	UPROPERTY(EditAnywhere)
 	float Speed;

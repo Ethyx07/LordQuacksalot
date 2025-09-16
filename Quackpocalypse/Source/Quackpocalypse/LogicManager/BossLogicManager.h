@@ -4,6 +4,8 @@
 
 #include "CoreMinimal.h"
 #include "WorldLogicManager.h"
+#include "Quackpocalypse/Enemy/LordQBoss.h"
+#include "Quackpocalypse/Environmental/PlatformActor.h"
 #include "BossLogicManager.generated.h"
 
 /**
@@ -18,12 +20,18 @@ public:
 	virtual void OnLevelStart() override;
 	virtual void CheckWinCondition() override;
 	virtual void OnLevelEnd() override;
-	virtual void LeverPulled() override;
+	virtual void LeverPulled(ALever* LeverPulled) override;
 
 	APaperPlayer* LevelPlayer;
 	APlayerController* PlayerController;
 
 	UPROPERTY(EditAnywhere)
 	ACameraActor* MainCamera;
+
+	UPROPERTY(EditAnywhere)
+	TMap<ALever*, APlatformActor*> LeverConnections;
+
+	UPROPERTY(EditAnywhere)
+	ALordQBoss* Boss;
 	
 };

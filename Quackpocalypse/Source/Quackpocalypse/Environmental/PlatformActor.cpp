@@ -50,6 +50,7 @@ void APlatformActor::Tick(float DeltaTime)
 		}
 		else
 		{
+			
 			bAttackActive = false;
 			OpacityValue = 0;
 			PlatformMaterial->SetScalarParameterValue("LerpOpacity", OpacityValue);
@@ -60,6 +61,7 @@ void APlatformActor::Tick(float DeltaTime)
 
 void APlatformActor::BeginAttack()
 {
+	bAttackActive = true;
 	
 }
 
@@ -68,7 +70,6 @@ void APlatformActor::OnOverlapEnter(UPrimitiveComponent* OverlappedComponent, AA
 {
 	if(Cast<APaperPlayer>(OtherActor))
 	{
-		bAttackActive = true;
 		bHasPlayer = true;
 	}
 }
