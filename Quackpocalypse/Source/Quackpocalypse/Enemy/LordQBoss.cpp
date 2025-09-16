@@ -146,10 +146,12 @@ void ALordQBoss::TriggerTentacle(UTentacleComponent* Tentacle)
 
 bool ALordQBoss::UpdateTentacleStatus(APlatformActor* Platform)
 {
+	
 	for(FPlatformTentaclePair& TentaclePair : TentacleTargets) //Checks if the tentacle that is paired with the platform is on cooldown, if so it becomes trapped
 	{
 		if(TentaclePair.Platform == Platform)
 		{
+			UE_LOG(LogTemp, Warning, TEXT("%s platform and %s Tentacle"), *TentaclePair.Platform->GetName(), *TentaclePair.Tentacle->GetName())
 			if(TentaclePair.Tentacle->bOnCooldown)
 			{
 				TentaclePair.Tentacle->bIsTrapped = true; //Cannot be moved
