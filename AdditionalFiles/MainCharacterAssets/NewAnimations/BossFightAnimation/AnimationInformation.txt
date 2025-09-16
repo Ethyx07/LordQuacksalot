@@ -1,0 +1,5 @@
+Frame 1-2 (Idle)
+Frame 3-6 (Walk
+Frame 7-8 (Talk)
+Frame 10-16 (Dash)
+Frame 17-23 (Jump)
