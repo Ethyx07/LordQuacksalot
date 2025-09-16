@@ -198,7 +198,7 @@ FVector AWesternPlayer::HitTarget(FVector StartLocation, FVector EndLocation) //
 	  QueryParams
   );
 	
-	//DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Red, false, 2.0, 0, 2.0);
+	DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Red, false, 2.0, 0, 2.0);
 	if(bHit) //Only runs if something is hit to prevent error from HitResults[0]
 	{
 		for(FHitResult Hits : HitResults) //Loops through list from first hit to last

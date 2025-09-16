@@ -72,6 +72,14 @@ void ALordQBoss::BeginPlay()
 void ALordQBoss::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	if(Player)
+	{
+		RootComponent->SetRelativeRotation(Player->GetActorRotation()); //Ensures boss faces player
+	}
+	else
+	{
+		Player = Cast<ABossPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
+	}
 	if(BossUI) //Ensures UI is in the viewport
 	{
 		if(!BossUI->IsInViewport())

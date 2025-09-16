@@ -8,6 +8,8 @@
 #include "Quackpocalypse/Components/TentacleComponent.h"
 #include "Quackpocalypse/Environmental/PlatformActor.h"
 #include "Quackpocalypse/Interfaces/Damageable.h"
+#include "Quackpocalypse/Player/BossPlayer.h"
+#include "Quackpocalypse/Player/PaperPlayer.h"
 #include "Quackpocalypse/Widgets/BossBarWidget.h"
 #include "LordQBoss.generated.h"
 
@@ -82,7 +84,7 @@ public:
 
 	APlatformActor* TargetPlatform;
 	
-	
+	ABossPlayer* Player;
 
 	UPROPERTY(EditAnywhere)
 	int MaxHealth = 5;
