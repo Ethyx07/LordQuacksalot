@@ -27,4 +27,7 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	UStaticMeshComponent* SandbagMesh;
+
+	UPROPERTY(EditAnywhere)
+	UStaticMeshComponent* RopeMesh;
 };
