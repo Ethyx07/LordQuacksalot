@@ -18,17 +18,17 @@ void UTentacleComponent::BeginPlay()
 
 void UTentacleComponent::Attack()
 {
-	AddRelativeRotation(FRotator(90,0,0));
+	AddWorldRotation(FRotator(90,0,0));
 	bOnCooldown = true;
+	UE_LOG(LogTemp, Warning, TEXT("%s"),  *GetName())
 	GetWorld()->GetTimerManager().SetTimer(CooldownTimer, this, &UTentacleComponent::ResetPosition, 5, false);
-	
 }
 
 void UTentacleComponent::ResetPosition()
 {
 	if(!bIsTrapped) //Tentacle does not reset its position if trapped
 	{
-		AddRelativeRotation(FRotator(-90,0,0));
+		AddWorldRotation(FRotator(-90,0,0));
 		bOnCooldown = false;	
 	}
 	

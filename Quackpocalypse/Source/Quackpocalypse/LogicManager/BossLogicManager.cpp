@@ -37,12 +37,10 @@ void ABossLogicManager::OnLevelEnd()
 
 void ABossLogicManager::LeverPulled(ALever* LeverPulled)
 {
-	if(Boss->UpdateTentacleStatus(LeverConnections[LeverPulled]))//returns true or false if tentacle becomes trapped.
-	{
-		
-	}
-	else
+	UE_LOG(LogTemp, Warning, TEXT("%s lever and %s platform"), *LeverPulled->GetName(), *LeverConnections[LeverPulled]->GetName())
+	if(!Boss->UpdateTentacleStatus(LeverConnections[LeverPulled]))//returns true or false if tentacle becomes trapped.
 	{
 		LeverPulled->ResetLever();
 	}
+	
 }
