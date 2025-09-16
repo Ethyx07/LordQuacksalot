@@ -29,6 +29,7 @@ public:
 	void ResetAnimation();
 	void Despawn();
 	void SpawnTrophy();
+	void AddUIToViewport();
 	bool bDialogueActive = false;
 	bool bInCinematic = false;
 	bool bLastLine = false;
@@ -42,6 +43,7 @@ public:
 	FRotator StartingRotation;
 
 	FTimerHandle AnimationTimer;
+	FTimerHandle UISpawnTimer;
 
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UBossBarWidget> BossWidgetClass;

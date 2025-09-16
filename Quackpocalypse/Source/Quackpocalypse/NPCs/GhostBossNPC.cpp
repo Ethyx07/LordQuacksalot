@@ -16,17 +16,7 @@ void AGhostBossNPC::BeginPlay()
 {
 	Super::BeginPlay();
 	StartingRotation = CharacterFlipbook->GetRelativeRotation();
-	if(BossWidgetClass) //Adds boss ui to player screen once spawned
-		{
-		BossUI = Cast<UBossBarWidget>(CreateWidget(GetWorld()->GetFirstPlayerController(), BossWidgetClass));
-			if(BossUI)
-			{
-				BossUI->AddToViewport();
-				BossUI->SetupUI(BossHealth);
-				BossUI->UpdateUIColour(FColor::Blue);
-			
-			}
-		}
+	GetWorld()->GetTimerManager().SetTimer(UISpawnTimer, this, &AGhostBossNPC::AddUIToViewport, 0.3, false);
 }
 
 
@@ -93,13 +83,7 @@ void AGhostBossNPC::Tick(float DeltaSeconds)
 	{
 		CharacterFlipbook->SetRelativeRotation(StartingRotation); //Sets rotation to face cinematic camera when in the cinematics
 	}
-	if(BossUI)
-	{
-		if(!BossUI->IsInViewport() && !bDying) //Prevents it from reappearing when boss is dying
-		{
-			BossUI->AddToViewport();
-		}
-	}
+
 }
 
 
@@ -137,4 +121,19 @@ void AGhostBossNPC::SpawnTrophy() //Spawns the level trophy upon defeating this 
 	GetWorld()->SpawnActor(TrophyClass, &TrophySpawnLocation, &SpawnRotation);
 	Cast<AStealthLogicManager>(UGameplayStatics::GetActorOfClass(GetWorld(), AStealthLogicManager::StaticClass()))->BossNPC = nullptr;
 	Destroy();
+}
+
+void AGhostBossNPC::AddUIToViewport()
+{
+	if(BossWidgetClass) //Adds boss ui to player screen once spawned
+		{
+		BossUI = Cast<UBossBarWidget>(CreateWidget(GetWorld()->GetFirstPlayerController(), BossWidgetClass));
+		if(BossUI)
+		{
+			BossUI->AddToViewport();
+			BossUI->SetupUI(BossHealth);
+			BossUI->UpdateUIColour(FColor::Blue);
+				
+		}
+		}
 }
