@@ -120,9 +120,9 @@ void ALordQBoss::SelectTarget()
 			if(TentaclePair.Platform == TargetPlatform)
 			{
 				TargetPlatform->BeginAttack();
-				GetWorld()->GetTimerManager().SetTimer(AttackTimer, [this, Tentacle = TentaclePair.Tentacle]
+				GetWorld()->GetTimerManager().SetTimer(AttackTimer, [this, Tentacle = TentaclePair.Tentacle, Platform = TentaclePair.Platform]
 				{
-					TriggerTentacle(Tentacle);
+					TriggerTentacle(Tentacle,Platform);
 				}, 3, false);
 				break;
 			}
@@ -131,11 +131,12 @@ void ALordQBoss::SelectTarget()
 	GetWorld()->GetTimerManager().SetTimer(TargetTimer, this, &ALordQBoss::SelectTarget, 10, false);
 }
 
-void ALordQBoss::TriggerTentacle(UTentacleComponent* Tentacle)
+void ALordQBoss::TriggerTentacle(UTentacleComponent* Tentacle, APlatformActor* Platform)
 {
 	if(!Tentacle->bIsTrapped) //Only attacks if not trapped
 	{
 		Tentacle->Attack();
+		Platform->DealDamage();
 	}
 	else
 	{

@@ -3,6 +3,7 @@
 
 #include "PlatformActor.h"
 
+#include "Quackpocalypse/Player/BossPlayer.h"
 #include "Quackpocalypse/Player/PaperPlayer.h"
 
 // Sets default values
@@ -62,11 +63,21 @@ void APlatformActor::Tick(float DeltaTime)
 void APlatformActor::BeginAttack()
 {
 	bAttackActive = true;
-	
+}
+
+void APlatformActor::DealDamage()
+{
+	TArray<AActor*> HitActors;
+	OverlapBox->GetOverlappingActors(HitActors, ABossPlayer::StaticClass());
+	if(HitActors.Num() > 0)
+	{
+		ABossPlayer* TempPlayer = Cast<ABossPlayer>(HitActors[0]);
+		TempPlayer->DealDamage_Implementation(TempPlayer, this);
+	}
 }
 
 void APlatformActor::OnOverlapEnter(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
-	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult) //On player entering the platforms area it sets its bool to true so boss knows which platform to target
+                                    UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult) //On player entering the platforms area it sets its bool to true so boss knows which platform to target
 {
 	if(Cast<APaperPlayer>(OtherActor))
 	{

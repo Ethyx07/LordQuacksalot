@@ -101,7 +101,7 @@ public:
 	
 
 	virtual void DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) override;
-	void TriggerTentacle(UTentacleComponent* Tentacle);
+	void TriggerTentacle(UTentacleComponent* Tentacle, APlatformActor* Platform);
 	bool UpdateTentacleStatus(APlatformActor* Platform);
 	void CheckTentacles();
 };

@@ -15,4 +15,5 @@ class QUACKPOCALYPSE_API ABossPlayer : public AWesternPlayer
 	GENERATED_BODY()
 public:
 	virtual void Interact() override;
+	virtual void DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) override;
 };
