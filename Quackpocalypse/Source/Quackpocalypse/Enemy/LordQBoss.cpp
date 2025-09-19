@@ -72,14 +72,6 @@ void ALordQBoss::BeginPlay()
 void ALordQBoss::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-	if(Player)
-	{
-		RootComponent->SetRelativeRotation(Player->GetActorRotation()); //Ensures boss faces player
-	}
-	else
-	{
-		Player = Cast<ABossPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
-	}
 	if(BossUI) //Ensures UI is in the viewport
 	{
 		if(!BossUI->IsInViewport())
@@ -155,7 +147,7 @@ bool ALordQBoss::UpdateTentacleStatus(APlatformActor* Platform)
 			UE_LOG(LogTemp, Warning, TEXT("%s platform and %s Tentacle"), *TentaclePair.Platform->GetName(), *TentaclePair.Tentacle->GetName())
 			if(TentaclePair.Tentacle->bOnCooldown)
 			{
-				TentaclePair.Tentacle->bIsTrapped = true; //Cannot be moved
+				TentaclePair.Tentacle->SetTrapped(); //Cannot be moved
 				CheckTentacles(); //Checks if all are trapped
 				return true; //Returns if one is found as only 1 is connected to 1 platform
 			}

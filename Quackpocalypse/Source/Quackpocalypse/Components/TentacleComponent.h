@@ -21,9 +21,15 @@ public:
 	
 	void Attack();
 	void ResetPosition();
+	void SetTrapped();
 
 	UPROPERTY(EditAnywhere)
 	bool bIsTrapped = false;
 	bool bOnCooldown = false;
+
+	UPROPERTY(EditAnywhere)
+	UMaterialInterface* MaterialInterface;
+
+	UMaterialInstanceDynamic* TentacleMaterial;
 	FTimerHandle CooldownTimer;
 };
