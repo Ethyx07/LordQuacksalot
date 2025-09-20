@@ -144,7 +144,6 @@ bool ALordQBoss::UpdateTentacleStatus(APlatformActor* Platform)
 	{
 		if(TentaclePair.Platform == Platform)
 		{
-			UE_LOG(LogTemp, Warning, TEXT("%s platform and %s Tentacle"), *TentaclePair.Platform->GetName(), *TentaclePair.Tentacle->GetName())
 			if(TentaclePair.Tentacle->bOnCooldown)
 			{
 				TentaclePair.Tentacle->SetTrapped(); //Cannot be moved
@@ -166,7 +165,7 @@ void ALordQBoss::CheckTentacles()
 			return;
 		}
 	}
-	BossUI->UpdateUIColour(ColourStates[ColourIndex]);
+	BossUI->UpdateUIColour(ColourStates[ColourIndex]); //Changes colour state from grey to red (indicates damageable)
 	bDamageable = true;
 }
 

@@ -68,10 +68,10 @@ void APlatformActor::BeginAttack()
 void APlatformActor::DealDamage()
 {
 	TArray<AActor*> HitActors;
-	OverlapBox->GetOverlappingActors(HitActors, ABossPlayer::StaticClass());
+	OverlapBox->GetOverlappingActors(HitActors, ABossPlayer::StaticClass()); //Checks if player is still overlapping it and stores those actors
 	if(HitActors.Num() > 0)
 	{
-		ABossPlayer* TempPlayer = Cast<ABossPlayer>(HitActors[0]);
+		ABossPlayer* TempPlayer = Cast<ABossPlayer>(HitActors[0]); //Only takes the one at index 0 as that should be the only player (changed in future if coop was added)
 		TempPlayer->DealDamage_Implementation(TempPlayer, this);
 	}
 }

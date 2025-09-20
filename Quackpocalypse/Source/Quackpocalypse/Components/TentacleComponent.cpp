@@ -4,7 +4,9 @@
 #include "TentacleComponent.h"
 
 #include "Quackpocalypse/Environmental/PlatformActor.h"
-
+/*
+ * The custom tentacle component class used for the boss. Allows for attaching component with custom methods within it
+ */
 UTentacleComponent::UTentacleComponent()
 {
 	
@@ -13,7 +15,7 @@ UTentacleComponent::UTentacleComponent()
 void UTentacleComponent::BeginPlay()
 {
 	Super::BeginPlay();
-	if(MaterialInterface)
+	if(MaterialInterface) //Creates material instance for each tentacle
 	{
 		TentacleMaterial = UMaterialInstanceDynamic::Create(MaterialInterface, 0);
 		if(TentacleMaterial)
@@ -45,9 +47,8 @@ void UTentacleComponent::ResetPosition()
 void UTentacleComponent::SetTrapped()
 {
 	bIsTrapped = true;
-	if(TentacleMaterial)
+	if(TentacleMaterial) //Checks and sets tentacle colour if trapped (becomes greyscale)
 	{
 		TentacleMaterial->SetScalarParameterValue("bIsTrapped", 1);
-		UE_LOG(LogTemp,Warning, TEXT("Attacking: %s"), *GetName())
 	}
 }

@@ -4,6 +4,8 @@
 
 #include "CoreMinimal.h"
 #include "WorldLogicManager.h"
+#include "Engine/BlockingVolume.h"
+#include "Engine/ExponentialHeightFog.h"
 #include "Engine/SpotLight.h"
 #include "Quackpocalypse/Environmental//Pentacle.h"
 #include "Quackpocalypse/Environmental/SandbagActor.h"
@@ -33,6 +35,7 @@ public:
 
 	void UpdateBoss();
 	void DestroyBoss();
+	void UpdateFogDensity();
 	
 
 	int CinematicIndex = 0;
@@ -66,4 +69,13 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	APostProcessVolume* PostProcessVolume;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	AExponentialHeightFog* FogHeight;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	ABlockingVolume* BlockingVolume;
+
+	UPROPERTY(EditAnywhere)
+	float DensityDivider = 600.0f;
 };

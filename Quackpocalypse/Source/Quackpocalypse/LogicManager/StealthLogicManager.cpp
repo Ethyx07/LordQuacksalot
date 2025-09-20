@@ -4,6 +4,7 @@
 #include "StealthLogicManager.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Camera/CameraActor.h"
+#include "Components/ExponentialHeightFogComponent.h"
 #include "Kismet/GameplayStatics.h"
 
 
@@ -44,6 +45,7 @@ void AStealthLogicManager::LeverPulled(ALever* LeverPulled)
 
 void AStealthLogicManager::Tick(float DeltaSeconds)
 {
+	UpdateFogDensity();
 	if(BossNPC)
 	{
 		if(!BossNPC->bTalking && BossNPC->bDialogueActive) //Waits for boss to have finished its line but still in the dialogue/cinematic
@@ -134,6 +136,16 @@ void AStealthLogicManager::DestroyBoss()
 			Cast<AGhostEnemy>(Ghost)->BecomeVisible();
 		}
 	}
+}
+
+void AStealthLogicManager::UpdateFogDensity()
+{
+	if(LevelPlayer)
+	{
+		float Distance = LevelPlayer->GetDistanceTo(BlockingVolume);
+		FogHeight->GetComponent()->SetFogDensity(Distance/DensityDivider);	
+	}
+	
 }
 
 
