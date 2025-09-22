@@ -147,7 +147,7 @@ protected:
 	
 	virtual void MoveDepth(const FInputActionValue& Value);
     virtual void MoveVert(const FInputActionValue& Value);
-    void Look(const FInputActionValue& Value);
+    virtual void Look(const FInputActionValue& Value);
 	void Jump() override;
 	void StopJumping() override;
 	virtual void Interact();
@@ -171,6 +171,9 @@ public:
 	
 	UFUNCTION(BlueprintImplementableEvent)
 	void PlayAudio(UFMODEvent* Event);
+
+	UFUNCTION(BlueprintImplementableEvent)
+	void StopAudio(UFMODEvent* Event);
 
 	virtual void SetPauseMenu();
 

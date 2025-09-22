@@ -77,10 +77,12 @@ public:
 	bool bInCinematic = false;
 	bool bRevealing = false;
 	bool bGameOver = false;
+	UPROPERTY(EditAnywhere)
+	UFMODEvent* PossessionAudio;
 
 	FTimerHandle ProtectionTimer;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	virtual void Tick(float DeltaSeconds) override;
-
 	void SetPauseMenu() override;
+	virtual void Look(const FInputActionValue& Value) override;
 };

@@ -22,6 +22,8 @@ public:
 	virtual void OnLevelEnd() override;
 	virtual void LeverPulled(ALever* LeverPulled) override;
 
+	void UpdateArena();
+
 	APaperPlayer* LevelPlayer;
 	APlayerController* PlayerController;
 

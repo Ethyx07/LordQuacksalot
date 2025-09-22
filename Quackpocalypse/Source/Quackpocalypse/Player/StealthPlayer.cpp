@@ -153,7 +153,8 @@ void AStealthPlayer::BeginPossession(AGhostEnemy* Enemy)
 {
 	PossessionEnemy = Enemy;
 	PossessionCounter += 1;
-	GetCharacterMovement()->DisableMovement(); 
+	GetCharacterMovement()->DisableMovement();
+	PlayAudio(PossessionAudio);
 	if(PossessionWidget)
 	{
 		PossessionWidget->ShowPossession();
@@ -169,6 +170,7 @@ void AStealthPlayer::EndPossession()
 	PlayerPossessionState = PossessionState::Protected;
 	PossessionEnemy->EndPossession();
 	GetCharacterMovement()->MovementMode = MOVE_Walking;
+	StopAudio(PossessionAudio);
 	if(PossessionWidget)
 	{
 		PossessionWidget->HidePossession();
@@ -276,6 +278,15 @@ void AStealthPlayer::SetPauseMenu() //Sets Pause menu controls to the stealth le
 		PauseMenuWidget->AddToViewport();
 		SetPauseMenu();
 	}
+}
+
+void AStealthPlayer::Look(const FInputActionValue& Value)
+{
+	if(PlayerPossessionState != PossessionState::Possessed)
+	{
+		Super::Look(Value);	
+	}
+	
 }
 
 
