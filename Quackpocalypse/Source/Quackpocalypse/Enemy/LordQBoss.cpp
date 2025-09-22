@@ -4,7 +4,9 @@
 #include "LordQBoss.h"
 
 #include "Kismet/GameplayStatics.h"
+#include "Quackpocalypse/LogicManager/WorldInstance.h"
 
+class ABossLogicManager;
 // Sets default values
 ALordQBoss::ALordQBoss()
 {
@@ -165,8 +167,24 @@ void ALordQBoss::CheckTentacles()
 			return;
 		}
 	}
-	BossUI->UpdateUIColour(ColourStates[ColourIndex]); //Changes colour state from grey to red (indicates damageable)
+	BossUI->UpdateUIColour(ColourStates[StageIndex]); //Changes colour state from grey to red (indicates damageable)
 	bDamageable = true;
+}
+
+void ALordQBoss::UpdateLogic()
+{
+	switch(StageIndex)
+	{
+	case 1: ClearTimers(); break;
+	case 2: ClearTimers(); break;
+	default: break; 
+	}
+}
+
+void ALordQBoss::ClearTimers()
+{
+	GetWorld()->GetTimerManager().ClearTimer(AttackTimer);
+	GetWorld()->GetTimerManager().ClearTimer(TargetTimer);
 }
 
 void ALordQBoss::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) //Controls damage logic for boss
@@ -180,14 +198,18 @@ void ALordQBoss::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor)
 		}
 		if(CurrentHealth <= 0) //Updates for its 3 stages when hp reaches 0
 			{
-			if(ColourIndex >= 2) //If boss has reached 0 hp in its third phase then die logic begins
+			UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
+			WorldInstance->GetCurrentLogic()->CheckWinCondition(); //Updates level logic for each boss stage
+			if(StageIndex >= 2) //If boss has reached 0 hp in its third phase then die logic begins
 			{
 				Die();
 				return;
 			}
+			
 			CurrentHealth = MaxHealth;
-			ColourIndex += 1; //Used to track the stages of the boss, changing ui colour dependent on each stage
-			BossUI->UpdateUIColour(ColourStates[ColourIndex]);
+			StageIndex += 1; //Used to track the stages of the boss, changing ui colour dependent on each stage
+			UpdateLogic(); //Updates boss attack logic for each section
+			BossUI->UpdateUIColour(ColourStates[StageIndex]);
 			BossUI->PlayHealAnimation(); //Plays the heal animation
 			bDamageable = false;
 			GetWorld()->GetTimerManager().SetTimer(HealthCheckTimer, this, &ALordQBoss::UpdateHealth, 2.2, false); //Prevents boss from being damaged during animation

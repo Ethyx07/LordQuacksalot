@@ -21,8 +21,8 @@ public:
 	virtual void CheckWinCondition() override;
 	virtual void OnLevelEnd() override;
 	virtual void LeverPulled(ALever* LeverPulled) override;
-
-	void UpdateArena();
+	void UpdateStage(int Index);
+	
 
 	APaperPlayer* LevelPlayer;
 	APlayerController* PlayerController;
@@ -35,5 +35,10 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	ALordQBoss* Boss;
+
+	UPROPERTY(EditAnywhere)
+	TArray<AActor*> PlayerSpawn;
+
+	int LevelIndex = 0;
 	
 };

@@ -28,11 +28,18 @@ void ABossLogicManager::OnLevelStart() //Gets old player and removes them from t
 void ABossLogicManager::CheckWinCondition()
 {
 	Super::CheckWinCondition();
+	if(Boss) //Stops this check if boss is already dead
+	{
+		UpdateStage(LevelIndex); //Checks which stage of the boss has been defeated and updates the logic/section of level
+		LevelIndex++;
+	}
+	
 }
 
 void ABossLogicManager::OnLevelEnd()
 {
 	Super::OnLevelEnd();
+	LevelIndex = 0; //Resets index to 0 so boss fight starts again
 }
 
 void ABossLogicManager::LeverPulled(ALever* LeverPulled)
@@ -41,6 +48,20 @@ void ABossLogicManager::LeverPulled(ALever* LeverPulled)
 	if(!Boss->UpdateTentacleStatus(LeverConnections[LeverPulled]))//returns true or false if tentacle becomes trapped.
 	{
 		LeverPulled->ResetLever();
+	}
+	
+}
+
+
+void ABossLogicManager::UpdateStage(int Index) //Used to update the stage of the boss fight, index starts at 0 but this is only called from 1 onwards
+{
+	
+	switch(Index) //Changes players spawn location for each stage
+	{
+	case 0: LevelPlayer->SetActorLocation(PlayerSpawn[Index]->GetActorLocation()); break;
+	case 1: LevelPlayer->SetActorLocation(PlayerSpawn[Index]->GetActorLocation()); break;
+	case 2: LevelPlayer->SetActorLocation(PlayerSpawn[Index]->GetActorLocation());  break;
+	default: break;
 	}
 	
 }

@@ -14,6 +14,7 @@
 #include "LordQBoss.generated.h"
 
 
+
 USTRUCT(BlueprintType)
 struct FPlatformTentaclePair
 {
@@ -94,16 +95,20 @@ public:
 	TArray<FColor> ColourStates;
 	TArray<UTentacleComponent*> Tentacles;
 
-	int ColourIndex = 0;
+	int StageIndex = 0;
 
 	int CurrentHealth;
 	bool bDamageable = false;
-	
 
+	UPROPERTY(EditAnywhere)
+	
+	
 	virtual void DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) override;
 	void TriggerTentacle(UTentacleComponent* Tentacle, APlatformActor* Platform);
 	bool UpdateTentacleStatus(APlatformActor* Platform);
 	void CheckTentacles();
+	void UpdateLogic();
+	void ClearTimers();
 };
 
 
