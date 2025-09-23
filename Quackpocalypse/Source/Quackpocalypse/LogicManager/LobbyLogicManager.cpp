@@ -8,7 +8,7 @@
 #include "Camera/CameraActor.h"
 #include "Kismet/GameplayStatics.h"
 #include "Quackpocalypse/Interactables/Portal.h"
-#include "Quackpocalypse/NPCs/LordQuacksalotNPC.h"
+
 
 /*
  * The logic manager for the lobby area. Mainly needed for the return cleanup on level complete/level fail. The brains for the lobby and controller for reaching the fina
