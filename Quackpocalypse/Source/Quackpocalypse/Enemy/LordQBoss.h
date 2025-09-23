@@ -6,6 +6,7 @@
 #include "PaperFlipbookComponent.h"
 #include "GameFramework/Character.h"
 #include "Quackpocalypse/Components/TentacleComponent.h"
+#include "Quackpocalypse/Environmental/ConveyerBelt.h"
 #include "Quackpocalypse/Environmental/PlatformActor.h"
 #include "Quackpocalypse/Interfaces/Damageable.h"
 #include "Quackpocalypse/Player/BossPlayer.h"
@@ -100,13 +101,24 @@ public:
 	int CurrentHealth;
 	bool bDamageable = false;
 
+	UPROPERTY(EditAnywhere)
+	float TargetTime = 7.5f;
 	
+	UPROPERTY(EditAnywhere)
+	float AttackTime = 3.0f;
+
+	UPROPERTY(EditAnywhere)
+	AConveyerBelt* ConveyerBelt;
+
+	/*UPROPERTY(EditAnywhere)
+	TSubclassOf<>*/
 	
 	virtual void DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) override;
 	void TriggerTentacle(UTentacleComponent* Tentacle, APlatformActor* Platform);
 	bool UpdateTentacleStatus(APlatformActor* Platform);
 	void CheckTentacles();
 	void UpdateLogic();
+	void ThrowProjectile();
 	void ClearTimers();
 };
 

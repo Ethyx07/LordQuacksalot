@@ -4,6 +4,7 @@
 #include "LordQBoss.h"
 
 #include "Kismet/GameplayStatics.h"
+#include "Kismet/KismetMathLibrary.h"
 #include "Quackpocalypse/LogicManager/WorldInstance.h"
 
 class ABossLogicManager;
@@ -65,7 +66,7 @@ void ALordQBoss::BeginPlay()
 			UE_LOG(LogTemp, Warning, TEXT("%s, %s"), *Pair.Platform->GetName(), *Pair.Tentacle->GetName())
 		}
 	}
-	GetWorld()->GetTimerManager().SetTimer(TargetTimer, this, &ALordQBoss::SelectTarget, 10, false); //Starts attack cooldown
+	GetWorld()->GetTimerManager().SetTimer(TargetTimer, this, &ALordQBoss::SelectTarget, TargetTime, false); //Starts attack cooldown
 	//UGameplayStatics::PlayWorldCameraShake()
 	
 }
@@ -117,12 +118,12 @@ void ALordQBoss::SelectTarget()
 				GetWorld()->GetTimerManager().SetTimer(AttackTimer, [this, Tentacle = TentaclePair.Tentacle, Platform = TentaclePair.Platform]
 				{
 					TriggerTentacle(Tentacle,Platform);
-				}, 3, false);
+				}, AttackTime, false);
 				break;
 			}
 		}
 	}
-	GetWorld()->GetTimerManager().SetTimer(TargetTimer, this, &ALordQBoss::SelectTarget, 10, false);
+	GetWorld()->GetTimerManager().SetTimer(TargetTimer, this, &ALordQBoss::SelectTarget, TargetTime, false);
 }
 
 void ALordQBoss::TriggerTentacle(UTentacleComponent* Tentacle, APlatformActor* Platform)
@@ -173,15 +174,23 @@ void ALordQBoss::CheckTentacles()
 
 void ALordQBoss::UpdateLogic()
 {
-	switch(StageIndex)
+	switch(StageIndex) //Changes what logic the boss uses dependant on the stage they are at
 	{
-	case 1: ClearTimers(); break;
+	case 1: ClearTimers(); ThrowProjectile(); break;
 	case 2: ClearTimers(); break;
 	default: break; 
 	}
 }
 
-void ALordQBoss::ClearTimers()
+void ALordQBoss::ThrowProjectile()
+{
+	FVector Centre = ConveyerBelt->CollisionBox->GetComponentLocation();
+	FVector Extent = ConveyerBelt->CollisionBox->GetScaledBoxExtent();
+	FVector TargetPoint = UKismetMathLibrary::RandomPointInBoundingBox(Centre, Extent);
+	GetWorld()->GetTimerManager().SetTimer(TargetTimer, this, &ALordQBoss::ThrowProjectile, TargetTime, false);
+}
+
+void ALordQBoss::ClearTimers() //Clears all timers to prevent previous attacks/actions still running after defeat
 {
 	GetWorld()->GetTimerManager().ClearTimer(AttackTimer);
 	GetWorld()->GetTimerManager().ClearTimer(TargetTimer);
