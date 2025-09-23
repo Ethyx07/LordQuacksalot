@@ -33,7 +33,9 @@ void ALobbyLogicManager::OnLevelReturn() //Custom return logic as opposed to the
 {
 	APaperPlayer* TempPlayer =  Cast<APaperPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
 	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
-	Player = GetWorld()->SpawnActor<APaperPlayer>(PlayerClass);
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	Player = GetWorld()->SpawnActor<APaperPlayer>(PlayerClass, Params);
 	Player->SetActorLocation(PlayerStart->GetActorLocation());
 	TempPlayer->GetController()->Possess(Player); //Destroys old player and creates the new one
 	TempPlayer->Destroy();

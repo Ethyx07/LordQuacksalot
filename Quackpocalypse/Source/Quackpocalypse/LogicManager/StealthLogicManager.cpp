@@ -18,7 +18,9 @@ void AStealthLogicManager::OnLevelStart()
 	TempPlayer->bFollowCamera = false;
 	
 	PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
-	LevelPlayer = GetWorld()->SpawnActor<AStealthPlayer>(PlayerClass);
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	LevelPlayer = GetWorld()->SpawnActor<AStealthPlayer>(PlayerClass, Params);
 
 	TempPlayer->GetController()->Possess(LevelPlayer);
 	TempPlayer->Destroy();
