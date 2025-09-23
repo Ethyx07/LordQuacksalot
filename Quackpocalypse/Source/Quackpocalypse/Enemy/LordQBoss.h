@@ -8,6 +8,7 @@
 #include "Quackpocalypse/Components/TentacleComponent.h"
 #include "Quackpocalypse/Environmental/ConveyerBelt.h"
 #include "Quackpocalypse/Environmental/PlatformActor.h"
+#include "Quackpocalypse/Environmental/Rubble.h"
 #include "Quackpocalypse/Interfaces/Damageable.h"
 #include "Quackpocalypse/Player/BossPlayer.h"
 #include "Quackpocalypse/Player/PaperPlayer.h"
@@ -110,8 +111,14 @@ public:
 	UPROPERTY(EditAnywhere)
 	AConveyerBelt* ConveyerBelt;
 
-	/*UPROPERTY(EditAnywhere)
-	TSubclassOf<>*/
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<ARubble> RubbleClass;
+
+	UPROPERTY(EditAnywhere)
+	int RubbleSpawnAmount = 3;
+
+	UPROPERTY(EditAnywhere)
+	float RubbleHeightOffset = 200.0f;
 	
 	virtual void DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) override;
 	void TriggerTentacle(UTentacleComponent* Tentacle, APlatformActor* Platform);

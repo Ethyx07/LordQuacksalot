@@ -176,7 +176,7 @@ void ALordQBoss::UpdateLogic()
 {
 	switch(StageIndex) //Changes what logic the boss uses dependant on the stage they are at
 	{
-	case 1: ClearTimers(); ThrowProjectile(); break;
+	case 1: ClearTimers(); ThrowProjectile(); TargetTime = 2.5f; break;
 	case 2: ClearTimers(); break;
 	default: break; 
 	}
@@ -184,9 +184,17 @@ void ALordQBoss::UpdateLogic()
 
 void ALordQBoss::ThrowProjectile()
 {
+	
 	FVector Centre = ConveyerBelt->CollisionBox->GetComponentLocation();
 	FVector Extent = ConveyerBelt->CollisionBox->GetScaledBoxExtent();
-	FVector TargetPoint = UKismetMathLibrary::RandomPointInBoundingBox(Centre, Extent);
+	for(int i = 0; i < RubbleSpawnAmount; i++)
+	{
+		FVector TargetPoint = UKismetMathLibrary::RandomPointInBoundingBox(Centre, Extent); //Gets location to spawn rubble in
+		TargetPoint.Z += RubbleHeightOffset; //Spawns it above the enemy by a height of HeightOffset
+		FRotator Rotation;
+		ARubble* RubbleActor = Cast<ARubble>(GetWorld()->SpawnActor(RubbleClass, &TargetPoint, &Rotation));
+	}
+	
 	GetWorld()->GetTimerManager().SetTimer(TargetTimer, this, &ALordQBoss::ThrowProjectile, TargetTime, false);
 }
 

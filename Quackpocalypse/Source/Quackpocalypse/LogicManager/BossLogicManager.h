@@ -22,6 +22,8 @@ public:
 	virtual void OnLevelEnd() override;
 	virtual void LeverPulled(ALever* LeverPulled) override;
 	void UpdateStage(int Index);
+	UFUNCTION(BlueprintCallable)
+	void ResetPlayerPosition();
 	
 
 	APaperPlayer* LevelPlayer;
@@ -38,6 +40,9 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	TArray<AActor*> PlayerSpawn;
+
+	UPROPERTY(EditAnywhere)
+	TArray<AActor*> EnemySpawn;
 
 	int LevelIndex = 0;
 	

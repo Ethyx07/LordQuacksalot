@@ -22,14 +22,29 @@ public:
 	void Attack();
 	void ResetPosition();
 	void SetTrapped();
+	void SetCooldownAnimation();
+	void SetDefaultAnimation();
 
 	UPROPERTY(EditAnywhere)
 	bool bIsTrapped = false;
 	bool bOnCooldown = false;
 
 	UPROPERTY(EditAnywhere)
+	UPaperFlipbook* DefaultFlipbook;
+
+	UPROPERTY(EditAnywhere)
+	UPaperFlipbook* AttackFlipbook;
+
+	UPROPERTY(EditAnywhere)
+	UPaperFlipbook* CooldownFlipbook;
+
+	UPROPERTY(EditAnywhere)
+	UPaperFlipbook* RetractFlipbook;
+
+	UPROPERTY(EditAnywhere)
 	UMaterialInterface* MaterialInterface;
 
 	UMaterialInstanceDynamic* TentacleMaterial;
 	FTimerHandle CooldownTimer;
+	FTimerHandle AnimationTimer;
 };

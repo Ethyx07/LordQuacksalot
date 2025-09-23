@@ -15,7 +15,9 @@ void ABossLogicManager::OnLevelStart() //Gets old player and removes them from t
 	TempPlayer->bFollowCamera = false;
 	
 	PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
-	LevelPlayer = GetWorld()->SpawnActor<APaperPlayer>(PlayerClass);
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn; 
+	LevelPlayer = GetWorld()->SpawnActor<APaperPlayer>(PlayerClass, Params);
 
 	TempPlayer->GetController()->Possess(LevelPlayer);
 	TempPlayer->Destroy();
@@ -55,13 +57,18 @@ void ABossLogicManager::LeverPulled(ALever* LeverPulled)
 
 void ABossLogicManager::UpdateStage(int Index) //Used to update the stage of the boss fight, index starts at 0 but this is only called from 1 onwards
 {
-	
-	switch(Index) //Changes players spawn location for each stage
+	LevelPlayer->SetActorLocation(PlayerSpawn[Index]->GetActorLocation());
+	if(Boss && Index <= 1)
 	{
-	case 0: LevelPlayer->SetActorLocation(PlayerSpawn[Index]->GetActorLocation()); break;
-	case 1: LevelPlayer->SetActorLocation(PlayerSpawn[Index]->GetActorLocation()); break;
-	case 2: LevelPlayer->SetActorLocation(PlayerSpawn[Index]->GetActorLocation());  break;
-	default: break;
+		Boss->SetActorLocation(EnemySpawn[Index]->GetActorLocation());
 	}
 	
+	
 }
+
+void ABossLogicManager::ResetPlayerPosition()
+{
+	LevelPlayer->SetActorLocation(PlayerSpawn[LevelIndex-1]->GetActorLocation()); //-1 as the LevelIndex adds 1 after entering the new section
+}
+
+
