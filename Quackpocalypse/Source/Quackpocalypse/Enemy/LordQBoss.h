@@ -100,7 +100,6 @@ public:
 	int CurrentHealth;
 	bool bDamageable = false;
 
-	UPROPERTY(EditAnywhere)
 	
 	
 	virtual void DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) override;
