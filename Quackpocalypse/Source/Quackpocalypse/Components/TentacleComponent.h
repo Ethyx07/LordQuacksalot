@@ -29,6 +29,8 @@ public:
 	bool bIsTrapped = false;
 	bool bOnCooldown = false;
 
+	float CooldownTime = 5.0f;
+
 	UPROPERTY(EditAnywhere)
 	UPaperFlipbook* DefaultFlipbook;
 

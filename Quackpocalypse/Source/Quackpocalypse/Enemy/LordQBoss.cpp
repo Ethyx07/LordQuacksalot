@@ -6,7 +6,9 @@
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Quackpocalypse/LogicManager/WorldInstance.h"
-
+/*
+ * The class used for the final boss fight. Includes custom attacks and actions dependent on the stage the player is at
+ */
 class ABossLogicManager;
 // Sets default values
 ALordQBoss::ALordQBoss()
@@ -44,6 +46,11 @@ void ALordQBoss::BeginPlay()
 	Tentacles.Add(TentacleFour);
 	Tentacles.Add(TentacleFive);
 	Tentacles.Add(TentacleSix);
+
+	for (UTentacleComponent* Tentacle : Tentacles) //Sets all tentacles to have the same cooldown time as each other
+	{
+		Tentacle->CooldownTime = CooldownTime;
+	}
 	
 	if(BossWidgetClass) //Adds boss ui to player screen once spawned
 	{

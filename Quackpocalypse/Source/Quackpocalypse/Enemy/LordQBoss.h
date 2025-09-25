@@ -109,6 +109,9 @@ public:
 	float AttackTime = 3.0f;
 
 	UPROPERTY(EditAnywhere)
+	float CooldownTime = 5.0f;
+
+	UPROPERTY(EditAnywhere)
 	AConveyerBelt* ConveyerBelt;
 
 	UPROPERTY(EditAnywhere)
