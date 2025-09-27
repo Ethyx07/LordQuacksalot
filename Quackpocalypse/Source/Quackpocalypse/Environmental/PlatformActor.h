@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Components/BoxComponent.h"
+#include "Components/CapsuleComponent.h"
 #include "GameFramework/Actor.h"
 #include "PlatformActor.generated.h"
 
@@ -36,7 +36,7 @@ public:
 	UPROPERTY(EditAnywhere)
 	UStaticMeshComponent* PlatformComponent;
 	UPROPERTY(EditAnywhere)
-	UBoxComponent* OverlapBox;
+	UCapsuleComponent* OverlapBox;
 	
 	UPROPERTY(EditAnywhere)
 	UMaterialInterface* MaterialInterface;

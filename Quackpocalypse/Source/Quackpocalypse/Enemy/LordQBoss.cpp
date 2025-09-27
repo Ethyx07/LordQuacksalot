@@ -187,6 +187,10 @@ void ALordQBoss::UpdateLogic()
 	case 2: ClearTimers(); break;
 	default: break; 
 	}
+	for (UTentacleComponent* Tentacle : Tentacles)
+	{
+		Tentacle->SetVisibility(!Tentacle->IsVisible());
+	}
 }
 
 void ALordQBoss::ThrowProjectile()

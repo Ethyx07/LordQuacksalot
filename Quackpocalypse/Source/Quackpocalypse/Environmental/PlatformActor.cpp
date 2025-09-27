@@ -13,7 +13,7 @@ APlatformActor::APlatformActor()
 	PrimaryActorTick.bCanEverTick = true;
 
 	PlatformComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Platform Mesh"));
-	OverlapBox = CreateDefaultSubobject<UBoxComponent>(TEXT("Overlap Box"));
+	OverlapBox = CreateDefaultSubobject<UCapsuleComponent>(TEXT("Overlap Box"));
 
 	PlatformComponent->SetupAttachment(RootComponent);
 	OverlapBox->SetupAttachment(PlatformComponent);
