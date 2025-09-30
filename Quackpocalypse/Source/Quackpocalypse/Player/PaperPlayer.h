@@ -118,8 +118,10 @@ public:
 	bool bIsJumping = false;
 	UPROPERTY(EditAnywhere, Category = "Movement")
 	float DashDistance = 6000;
-	
 
+	UPROPERTY(EditAnywhere, Category = "Dialogue")
+	float DialogueOffset = 50;
+	
 	bool bFollowCamera = true;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool bInMainMenu = false;

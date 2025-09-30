@@ -229,11 +229,18 @@ void APaperPlayer::Interact()
 void APaperPlayer::DialogueFinished()
 {
 	bInDialogue = false;
+	FVector NewLocation = FollowCamera->GetActorLocation();
+	NewLocation.Z += 30;
+	FollowCamera->SetActorLocation(NewLocation);
 }
 
 void APaperPlayer::DialogueStarted()
 {
 	bInDialogue = true;
+	FVector NewLocation = FollowCamera->GetActorLocation();
+	NewLocation.Z -= DialogueOffset;
+	FollowCamera->SetActorLocation(NewLocation);
+	
 }
 
 
@@ -334,8 +341,11 @@ void APaperPlayer::Tick(float DeltaTime)
 		if(IsValid(FollowCamera))
 		{
 			MainPlayerController->SetViewTargetWithBlend(FollowCamera, 0.1f);
-			FollowCamera->SetActorLocation(CameraLocation);
-			FollowCamera->SetActorRotation(PlayerRotation);
+			if(!bInDialogue)
+			{
+				FollowCamera->SetActorLocation(CameraLocation);
+				FollowCamera->SetActorRotation(PlayerRotation);	
+			}
 		}
 		
 	}
