@@ -30,7 +30,6 @@ void UTentacleComponent::Attack()
 {
 	//AddWorldRotation(FRotator(90,0,0));
 	bOnCooldown = true;
-	UE_LOG(LogTemp, Warning, TEXT("%s"),  *GetName())
 	SetFlipbook(AttackFlipbook);
 	GetWorld()->GetTimerManager().SetTimer(AnimationTimer, this, &UTentacleComponent::SetCooldownAnimation, GetFlipbookLength() - 0.1f, false); //Changes to cooldown flipbook when animation is completed
 	GetWorld()->GetTimerManager().SetTimer(CooldownTimer, this, &UTentacleComponent::ResetPosition, CooldownTime, false); //Changes to the inverse flipbook to retract the tentacle

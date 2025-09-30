@@ -5,12 +5,21 @@
 #include "CoreMinimal.h"
 #include "WorldLogicManager.h"
 #include "Quackpocalypse/Enemy/LordQBoss.h"
+#include "Quackpocalypse/Environmental/Checkpoint.h"
 #include "Quackpocalypse/Environmental/PlatformActor.h"
 #include "BossLogicManager.generated.h"
 
 /**
  * 
  */
+
+enum class ELevelState
+{
+	Platform = 0,
+	Sneak = 1,
+	Run = 2
+};
+
 UCLASS()
 class QUACKPOCALYPSE_API ABossLogicManager : public AWorldLogicManager
 {
@@ -24,6 +33,9 @@ public:
 	void UpdateStage(int Index);
 	UFUNCTION(BlueprintCallable)
 	void ResetPlayerPosition();
+
+	UFUNCTION(BlueprintCallable)
+	void SetCheckpoint(ACheckpoint* Checkpoint);
 	
 
 	APaperPlayer* LevelPlayer;
@@ -45,5 +57,9 @@ public:
 	TArray<AActor*> EnemySpawn;
 
 	int LevelIndex = 0;
+
+	ACheckpoint* CurrentCheckpoint;
+
+	ELevelState CurrentState = static_cast<ELevelState>(0);
 	
 };

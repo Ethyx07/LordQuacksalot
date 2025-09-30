@@ -70,7 +70,6 @@ void ALordQBoss::BeginPlay()
 		if(Pair.Platform)
 		{
 			Pair.Tentacle = Tentacles[i];
-			UE_LOG(LogTemp, Warning, TEXT("%s, %s"), *Pair.Platform->GetName(), *Pair.Tentacle->GetName())
 		}
 	}
 	GetWorld()->GetTimerManager().SetTimer(TargetTimer, this, &ALordQBoss::SelectTarget, TargetTime, false); //Starts attack cooldown
@@ -183,8 +182,8 @@ void ALordQBoss::UpdateLogic()
 {
 	switch(StageIndex) //Changes what logic the boss uses dependant on the stage they are at
 	{
-	case 1: ClearTimers(); ThrowProjectile(); TargetTime = 2.5f; break;
-	case 2: ClearTimers(); break;
+	case 1:  break;
+	case 2: ClearTimers(); ThrowProjectile(); TargetTime = 2.5f; break;
 	default: break; 
 	}
 	for (UTentacleComponent* Tentacle : Tentacles)

@@ -34,6 +34,7 @@ void ABossLogicManager::CheckWinCondition()
 	{
 		UpdateStage(LevelIndex); //Checks which stage of the boss has been defeated and updates the logic/section of level
 		LevelIndex++;
+		CurrentState = static_cast<ELevelState>(LevelIndex); //Updates current level state to that of the level index
 	}
 	
 }
@@ -42,6 +43,7 @@ void ABossLogicManager::OnLevelEnd()
 {
 	Super::OnLevelEnd();
 	LevelIndex = 0; //Resets index to 0 so boss fight starts again
+	CurrentState = ELevelState::Platform;
 }
 
 void ABossLogicManager::LeverPulled(ALever* LeverPulled)
@@ -58,7 +60,7 @@ void ABossLogicManager::LeverPulled(ALever* LeverPulled)
 void ABossLogicManager::UpdateStage(int Index) //Used to update the stage of the boss fight, index starts at 0 but this is only called from 1 onwards
 {
 	LevelPlayer->SetActorLocation(PlayerSpawn[Index]->GetActorLocation());
-	if(Boss && Index <= 1)
+	if(Boss && Index <= 1) //When index is greater than this boss doesnt need to be moved
 	{
 		Boss->SetActorLocation(EnemySpawn[Index]->GetActorLocation());
 	}
@@ -68,7 +70,20 @@ void ABossLogicManager::UpdateStage(int Index) //Used to update the stage of the
 
 void ABossLogicManager::ResetPlayerPosition()
 {
-	LevelPlayer->SetActorLocation(PlayerSpawn[LevelIndex-1]->GetActorLocation()); //-1 as the LevelIndex adds 1 after entering the new section
+	if(CurrentState != ELevelState::Sneak) //Stops resetting the player to the start in the stealth level as that has checkpoints throughout its section
+	{
+		LevelPlayer->SetActorLocation(PlayerSpawn[LevelIndex-1]->GetActorLocation()); //-1 as the LevelIndex adds 1 after entering the new section
+	}
+	else
+	{
+		LevelPlayer->SetActorLocation(CurrentCheckpoint->GetActorLocation());
+	}
+	
+}
+
+void ABossLogicManager::SetCheckpoint(ACheckpoint* Checkpoint)
+{
+	CurrentCheckpoint = Checkpoint;
 }
 
 
