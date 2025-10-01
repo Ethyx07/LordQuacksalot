@@ -1,7 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "Environmental/AttackPoint.h"
+#include "AttackPoint.h"
 
 // Sets default values
 AAttackPoint::AAttackPoint()
