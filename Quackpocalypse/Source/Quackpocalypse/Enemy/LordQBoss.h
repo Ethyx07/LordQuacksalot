@@ -6,6 +6,7 @@
 #include "PaperFlipbookComponent.h"
 #include "GameFramework/Character.h"
 #include "Quackpocalypse/Components/TentacleComponent.h"
+#include "Quackpocalypse/Environmental/AttackPoint.h"
 #include "Quackpocalypse/Environmental/ConveyerBelt.h"
 #include "Quackpocalypse/Environmental/PlatformActor.h"
 #include "Quackpocalypse/Environmental/Rubble.h"
@@ -100,6 +101,8 @@ public:
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UCameraShakeBase> CameraShake;
 
+	TArray<AAttackPoint*> TargetPoints;
+
 	int StageIndex = 0;
 
 	int CurrentHealth;
@@ -132,6 +135,7 @@ public:
 	void CheckTentacles();
 	void UpdateLogic();
 	void ThrowProjectile();
+	void SearchForPlayer();
 	void ClearTimers();
 };
 

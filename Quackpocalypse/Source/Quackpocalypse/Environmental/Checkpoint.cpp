@@ -5,6 +5,9 @@
 
 #include "Quackpocalypse/Player/PaperPlayer.h"
 
+/*
+ * Checkpoint actor that resets player location to it upon taking damage/death
+ */
 // Sets default values
 ACheckpoint::ACheckpoint()
 {

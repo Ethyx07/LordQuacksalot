@@ -3,6 +3,8 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "PaperFlipbookComponent.h"
+#include "Components/BoxComponent.h"
 #include "GameFramework/Actor.h"
 #include "AttackPoint.generated.h"
 
@@ -23,4 +25,20 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+	UPROPERTY(EditAnywhere)
+	UPaperFlipbookComponent* FlipbookComponent;
+
+	UPROPERTY(EditAnywhere)
+	UBoxComponent* BoxCollision;
+
+	UPROPERTY(EditAnywhere)
+	TMap<FString, UPaperFlipbook*> FlipbookMap;
+
+	UFUNCTION()
+	void OnComponentOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComponent, int32 OtherBodyIndex, bool
+	bFromSweep, const FHitResult& SweepResult);
+
+	void Attack();
 };
+
+

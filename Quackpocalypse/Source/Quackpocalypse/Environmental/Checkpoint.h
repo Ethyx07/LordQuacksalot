@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "AttackPoint.h"
 #include "Components/BoxComponent.h"
 #include "GameFramework/Actor.h"
 #include "Checkpoint.generated.h"
@@ -26,7 +27,10 @@ public:
 	
 	UPROPERTY(EditAnywhere)
 	UBoxComponent* BoxComponent;
-	
+
+	UPROPERTY(EditAnywhere)
+	TArray<AAttackPoint*> AttackPoints;
+ 	
 };
 
 

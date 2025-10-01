@@ -84,6 +84,10 @@ void ABossLogicManager::ResetPlayerPosition()
 void ABossLogicManager::SetCheckpoint(ACheckpoint* Checkpoint)
 {
 	CurrentCheckpoint = Checkpoint;
+	if(Boss)
+	{
+		Boss->TargetPoints = CurrentCheckpoint->AttackPoints; //Sets the bosses target points for its search to the ones the current checkpoint uses
+	}
 }
 
 

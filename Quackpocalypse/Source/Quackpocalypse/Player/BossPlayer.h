@@ -16,4 +16,21 @@ class QUACKPOCALYPSE_API ABossPlayer : public AWesternPlayer
 public:
 	virtual void Interact() override;
 	virtual void DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) override;
+	virtual void BeginPlay() override;
+	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+	
+	void PlayerCaught();
+	void SneakPressed();
+	void SneakReleased();
+
+	UPROPERTY(EditAnywhere)
+	UMaterialInterface* MaterialInterface;
+
+	UMaterialInstanceDynamic* CaughtMaterial;
+
+	bool bIsSneaking = false;
+	UPROPERTY(EditAnywhere)
+	UInputAction* SneakAction;
+
+	float MovementSpeed;
 };

@@ -191,7 +191,7 @@ void ALordQBoss::UpdateLogic()
 {
 	switch(StageIndex) //Changes what logic the boss uses dependant on the stage they are at
 	{
-	case 1:  break;
+	case 1: ClearTimers(); SearchForPlayer(); break;
 	case 2: ClearTimers(); ThrowProjectile(); TargetTime = 2.5f; break;
 	default: break; 
 	}
@@ -205,7 +205,7 @@ void ALordQBoss::ThrowProjectile()
 {
 	
 	FVector Centre = ConveyerBelt->CollisionBox->GetComponentLocation();
-	FVector Extent = ConveyerBelt->CollisionBox->GetScaledBoxExtent();
+	FVector Extent = ConveyerBelt->CollisionBox->GetScaledBoxExtent(); //gets the extent of the conveyer belt so it has an area to spawn the rubble on
 	for(int i = 0; i < RubbleSpawnAmount; i++)
 	{
 		FVector TargetPoint = UKismetMathLibrary::RandomPointInBoundingBox(Centre, Extent); //Gets location to spawn rubble in
@@ -215,6 +215,17 @@ void ALordQBoss::ThrowProjectile()
 	}
 	
 	GetWorld()->GetTimerManager().SetTimer(TargetTimer, this, &ALordQBoss::ThrowProjectile, TargetTime, false);
+}
+
+void ALordQBoss::SearchForPlayer() //Searches for player when in phase 2. Specifically targets the current attack points that are between the current and next checkpoint
+{
+	if(TargetPoints.Num() > 0) //Gets the set target points that correspond to the current checkpoint
+	{
+		int RandomIndex = FMath::RandRange(0, TargetPoints.Num() - 1);
+		AAttackPoint* SelectedPoint = TargetPoints[RandomIndex]; //Randomly selects an index as the next target for its search
+		SelectedPoint->Attack();
+	}
+	GetWorld()->GetTimerManager().SetTimer(AttackTimer, this, &ALordQBoss::SearchForPlayer, 5, false);
 }
 
 void ALordQBoss::ClearTimers() //Clears all timers to prevent previous attacks/actions still running after defeat
