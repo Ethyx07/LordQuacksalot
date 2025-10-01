@@ -97,6 +97,9 @@ public:
 	TArray<FColor> ColourStates;
 	TArray<UTentacleComponent*> Tentacles;
 
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<UCameraShakeBase> CameraShake;
+
 	int StageIndex = 0;
 
 	int CurrentHealth;

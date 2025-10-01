@@ -3,6 +3,7 @@
 
 #include "LordQBoss.h"
 
+#include "Camera/CameraActor.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Quackpocalypse/LogicManager/WorldInstance.h"
@@ -73,7 +74,7 @@ void ALordQBoss::BeginPlay()
 		}
 	}
 	GetWorld()->GetTimerManager().SetTimer(TargetTimer, this, &ALordQBoss::SelectTarget, TargetTime, false); //Starts attack cooldown
-	//UGameplayStatics::PlayWorldCameraShake()
+	
 	
 }
 
@@ -138,6 +139,14 @@ void ALordQBoss::TriggerTentacle(UTentacleComponent* Tentacle, APlatformActor* P
 	{
 		Tentacle->Attack();
 		Platform->DealDamage();
+		//UGameplayStatics::PlayWorldCameraShake(GetWorld(), CameraShake, Platform->GetActorLocation(), 0, 99999, 1, false);
+		if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
+		{
+			if (PC->PlayerCameraManager && CameraShake)
+			{
+				PC->PlayerCameraManager->StartCameraShake(CameraShake, 1.f);
+			}
+		}
 	}
 	else
 	{
