@@ -161,7 +161,7 @@ void APaperPlayer::Look(const FInputActionValue& Value)
 {
 	FVector2D LookAxisVector = Value.Get<FVector2D>();
 
-	if (Controller != nullptr)
+	if (Controller != nullptr && !bInDialogue)
 	{
 		// add yaw and pitch input to controller
 		AddControllerYawInput(LookAxisVector.X/(1/RotationModifier)); //Multiplying wasnt working so this is the alternative
