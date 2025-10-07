@@ -25,6 +25,8 @@ public:
 	UPROPERTY(EditAnywhere)
 	bool bAppearOnStart = true;
 
+	bool bActive = false;
+
 	UPROPERTY(EditAnywhere)
 	UStaticMeshComponent* PortalComponent;
 
@@ -36,8 +38,7 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 	virtual void Interact_Implementation(AActor* Interactor) override;
-
-	//Not in UML
+	
 	void BecomeVisible();
 
 };

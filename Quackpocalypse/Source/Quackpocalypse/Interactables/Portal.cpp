@@ -23,8 +23,6 @@ APortal::APortal()
 void APortal::BeginPlay()
 {
 	Super::BeginPlay();
-	SetActorEnableCollision(false); //Portals are initially hidden as currently all portals are in the main area and require NPC interaction before becoming visible
-	SetActorHiddenInGame(true);
 	
 }
 
@@ -37,12 +35,15 @@ void APortal::Tick(float DeltaTime)
 
 void APortal::Interact_Implementation(AActor* Interactor)
 {
-	IInteractable::Interact_Implementation(Interactor);
-	UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
-	WorldInstance->SetCurrentWorldLogic(LevelKey, bReturningToLobby); //Uses its level key that is set in unreal and whether or not the player returns to the lobby (return requires extra cleanup)
+	if(bActive)
+	{
+		IInteractable::Interact_Implementation(Interactor);
+		UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
+		WorldInstance->SetCurrentWorldLogic(LevelKey, bReturningToLobby); //Uses its level key that is set in unreal and whether or not the player returns to the lobby (return requires extra cleanup)
+	}
 }
 
 void APortal::BecomeVisible(){ //Occurs after talking to specific NPCs or after reaching requirements (beating all previous levels for the boss level)
-    SetActorEnableCollision(true);
-	SetActorHiddenInGame(false);
+    bActive = true;
+	
 }
