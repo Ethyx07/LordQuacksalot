@@ -18,6 +18,8 @@ public:
 	virtual void DealDamage_Implementation(AActor* HitActor, AActor* FiredActor) override;
 	virtual void BeginPlay() override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+	virtual void MoveDepth(const FInputActionValue& Value) override;
+	virtual void Look(const FInputActionValue& Value) override;
 	
 	void PlayerCaught();
 	void SneakPressed();
@@ -33,4 +35,5 @@ public:
 	UInputAction* SneakAction;
 
 	float MovementSpeed;
+	bool bInStageTwo = false;
 };

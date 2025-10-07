@@ -17,7 +17,7 @@ void ABossLogicManager::OnLevelStart() //Gets old player and removes them from t
 	PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
 	FActorSpawnParameters Params;
 	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn; 
-	LevelPlayer = GetWorld()->SpawnActor<APaperPlayer>(PlayerClass, Params);
+	LevelPlayer = GetWorld()->SpawnActor<ABossPlayer>(PlayerClass, Params);
 
 	TempPlayer->GetController()->Possess(LevelPlayer);
 	TempPlayer->Destroy();
@@ -35,6 +35,15 @@ void ABossLogicManager::CheckWinCondition()
 		UpdateStage(LevelIndex); //Checks which stage of the boss has been defeated and updates the logic/section of level
 		LevelIndex++;
 		CurrentState = static_cast<ELevelState>(LevelIndex); //Updates current level state to that of the level index
+		if(CurrentState == ELevelState::Sneak)
+		{
+			LevelPlayer->bInStageTwo = true;
+			PlayerController->ClientSetRotation(FRotator(0,0,0), false);
+		}
+		else
+		{
+			LevelPlayer->bInStageTwo = false;
+		}
 	}
 	
 }
