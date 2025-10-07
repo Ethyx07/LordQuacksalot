@@ -28,12 +28,12 @@ ALordQBoss::ALordQBoss()
 
 	FlipbookComponent->SetupAttachment(RootComponent);
 	
-	TentacleOne->SetupAttachment(FlipbookComponent);
-	TentacleTwo->SetupAttachment(FlipbookComponent);
-	TentacleThree->SetupAttachment(FlipbookComponent);
-	TentacleFour->SetupAttachment(FlipbookComponent);
-	TentacleFive->SetupAttachment(FlipbookComponent);
-	TentacleSix->SetupAttachment(FlipbookComponent);
+	TentacleOne->SetupAttachment(RootComponent);
+	TentacleTwo->SetupAttachment(RootComponent);
+	TentacleThree->SetupAttachment(RootComponent);
+	TentacleFour->SetupAttachment(RootComponent);
+	TentacleFive->SetupAttachment(RootComponent);
+	TentacleSix->SetupAttachment(RootComponent);
 }
 
 // Called when the game starts or when spawned
@@ -82,6 +82,14 @@ void ALordQBoss::BeginPlay()
 void ALordQBoss::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	if(Player)
+	{
+		FlipbookComponent->SetRelativeRotation(Player->FlipbookComponent->GetComponentRotation());
+	}
+	else
+	{
+		Player = Cast<ABossPlayer>(GetWorld()->GetFirstPlayerController()->GetPawn());
+	}
 	if(BossUI) //Ensures UI is in the viewport
 	{
 		if(!BossUI->IsInViewport())
