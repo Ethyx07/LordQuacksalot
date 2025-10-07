@@ -36,6 +36,24 @@ void ABossPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponen
 	}
 }
 
+void ABossPlayer::MoveDepth(const FInputActionValue& Value)
+{
+	if(!bInStageTwo)
+	{
+		Super::MoveDepth(Value);
+	}
+	
+}
+
+void ABossPlayer::Look(const FInputActionValue& Value)
+{
+	if(!bInStageTwo)
+	{
+		Super::Look(Value);
+	}
+	
+}
+
 void ABossPlayer::Interact()
 {
 	Super::Interact();

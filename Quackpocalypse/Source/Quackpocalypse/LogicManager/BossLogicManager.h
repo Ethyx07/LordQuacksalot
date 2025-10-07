@@ -38,7 +38,7 @@ public:
 	void SetCheckpoint(ACheckpoint* Checkpoint);
 	
 
-	APaperPlayer* LevelPlayer;
+	ABossPlayer* LevelPlayer;
 	APlayerController* PlayerController;
 
 	UPROPERTY(EditAnywhere)
@@ -55,6 +55,9 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	TArray<AActor*> EnemySpawn;
+
+	UPROPERTY(EditAnywhere)
+	FRotator StageTwoOrientation;
 
 	int LevelIndex = 0;
 
