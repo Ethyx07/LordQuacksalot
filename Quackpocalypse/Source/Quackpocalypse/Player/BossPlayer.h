@@ -22,18 +22,25 @@ public:
 	virtual void Look(const FInputActionValue& Value) override;
 	
 	void PlayerCaught();
+	void PlayerFreed();
 	void SneakPressed();
 	void SneakReleased();
+	
 
 	UPROPERTY(EditAnywhere)
 	UMaterialInterface* MaterialInterface;
 
 	UMaterialInstanceDynamic* CaughtMaterial;
 
+	FTimerHandle CaughtTimer;
+	FTimerHandle MaterialTimer;
+	
 	bool bIsSneaking = false;
 	UPROPERTY(EditAnywhere)
 	UInputAction* SneakAction;
 
 	float MovementSpeed;
+	UPROPERTY(EditAnywhere)
+	float CaughtTime = 1.5f;
 	bool bInStageTwo = false;
 };

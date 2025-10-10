@@ -261,13 +261,8 @@ void ALordQBoss::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor)
 				return;
 			}
 			
-			CurrentHealth = MaxHealth;
-			StageIndex += 1; //Used to track the stages of the boss, changing ui colour dependent on each stage
-			UpdateLogic(); //Updates boss attack logic for each section
-			BossUI->UpdateUIColour(ColourStates[StageIndex]);
-			BossUI->PlayHealAnimation(); //Plays the heal animation
-			bDamageable = false;
-			GetWorld()->GetTimerManager().SetTimer(HealthCheckTimer, this, &ALordQBoss::UpdateHealth, 2.2, false); //Prevents boss from being damaged during animation
+			ResetHealth();
+
 			}
 	}
 	
@@ -278,6 +273,25 @@ void ALordQBoss::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor)
 void ALordQBoss::UpdateHealth()
 {
 	bDamageable = true; //Allows boss to take damage again
+}
+
+void ALordQBoss::ClearStageTwo()
+{
+	CurrentHealth = 0;
+	BossUI->PlayLoseHealthAnimation();
+	GetWorld()->GetTimerManager().SetTimer(HealthRefillTimer, this, &ALordQBoss::ResetHealth, 2.2, false);
+}
+
+void ALordQBoss::ResetHealth()
+{
+	CurrentHealth = MaxHealth;
+	StageIndex += 1; //Used to track the stages of the boss, changing ui colour dependent on each stage
+	UpdateLogic(); //Updates boss attack logic for each section
+	BossUI->UpdateUIColour(ColourStates[StageIndex]);
+	BossUI->PlayHealAnimation(); //Plays the heal animation
+	bDamageable = false;
+	GetWorld()->GetTimerManager().SetTimer(HealthCheckTimer, this, &ALordQBoss::UpdateHealth, 2.2, false); //Prevents boss from being damaged during animation
+			
 }
 
 void ALordQBoss::Die()

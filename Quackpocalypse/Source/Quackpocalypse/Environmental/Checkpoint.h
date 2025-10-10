@@ -30,7 +30,10 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	TArray<AAttackPoint*> AttackPoints;
- 	
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool bFinalCheckpoint = false;
+	
 };
 
 

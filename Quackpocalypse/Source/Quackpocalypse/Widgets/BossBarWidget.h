@@ -33,6 +33,9 @@ public:
 	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable)
 	void PlayHealAnimation();
 
+	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable)
+	void PlayLoseHealthAnimation();
+
 	
 	
 };

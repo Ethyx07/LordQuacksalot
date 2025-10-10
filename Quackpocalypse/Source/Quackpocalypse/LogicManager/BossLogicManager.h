@@ -47,7 +47,7 @@ public:
 	UPROPERTY(EditAnywhere)
 	TMap<ALever*, APlatformActor*> LeverConnections;
 
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	ALordQBoss* Boss;
 
 	UPROPERTY(EditAnywhere)

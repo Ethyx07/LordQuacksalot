@@ -27,6 +27,8 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 	virtual void OnLevelStart();
+
+	UFUNCTION(BlueprintCallable)
 	virtual void CheckWinCondition();
 	virtual void OnLevelEnd();
 	virtual void LeverPulled(ALever* LeverPulled);

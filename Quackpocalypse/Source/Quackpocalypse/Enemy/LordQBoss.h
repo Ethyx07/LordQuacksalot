@@ -52,6 +52,10 @@ public:
 	void SelectTarget();
 	
 	void UpdateHealth();
+	UFUNCTION(BlueprintCallable)
+	void ClearStageTwo();
+	UFUNCTION(BlueprintCallable)
+	void ResetHealth();
 	void Die();
 	UPROPERTY(EditAnywhere)
 	TArray<FPlatformTentaclePair> TentacleTargets;
@@ -86,6 +90,7 @@ public:
 	FTimerHandle TargetTimer;
 	FTimerHandle AttackTimer;
 	FTimerHandle HealthCheckTimer;
+	FTimerHandle HealthRefillTimer;
 
 	APlatformActor* TargetPlatform;
 	
