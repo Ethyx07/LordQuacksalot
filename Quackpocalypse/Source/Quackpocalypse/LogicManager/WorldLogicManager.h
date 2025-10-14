@@ -30,6 +30,7 @@ public:
 
 	UFUNCTION(BlueprintCallable)
 	virtual void CheckWinCondition();
+	UFUNCTION(BlueprintCallable)
 	virtual void OnLevelEnd();
 	virtual void LeverPulled(ALever* LeverPulled);
 	
