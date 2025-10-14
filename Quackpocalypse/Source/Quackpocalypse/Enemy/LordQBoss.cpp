@@ -231,7 +231,7 @@ void ALordQBoss::SearchForPlayer() //Searches for player when in phase 2. Specif
 	{
 		int RandomIndex = FMath::RandRange(0, TargetPoints.Num() - 1);
 		AAttackPoint* SelectedPoint = TargetPoints[RandomIndex]; //Randomly selects an index as the next target for its search
-		SelectedPoint->Attack();
+		SelectedPoint->StartAttack();
 	}
 	GetWorld()->GetTimerManager().SetTimer(AttackTimer, this, &ALordQBoss::SearchForPlayer, 5, false);
 }

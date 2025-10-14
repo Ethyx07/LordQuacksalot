@@ -34,11 +34,18 @@ public:
 	UPROPERTY(EditAnywhere)
 	TMap<FString, UPaperFlipbook*> FlipbookMap;
 
+	FTimerHandle AttackTimer;
+	FTimerHandle CooldownTimer;
+	
 	UFUNCTION()
 	void OnComponentOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComponent, int32 OtherBodyIndex, bool
 	bFromSweep, const FHitResult& SweepResult);
 
+	void CheckOverlap();
+
+	void StartAttack();
 	void Attack();
+	void ResetAttack();
 };
 
 

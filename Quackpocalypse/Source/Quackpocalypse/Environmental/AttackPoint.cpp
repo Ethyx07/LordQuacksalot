@@ -57,12 +57,29 @@ void AAttackPoint::OnComponentOverlap(UPrimitiveComponent* OverlappedComponent, 
 	}
 }
 
+void AAttackPoint::CheckOverlap()
+{
+}
+
+void AAttackPoint::StartAttack()
+{
+	FlipbookComponent->SetFlipbook(FlipbookMap["Warning"]); //Sets flipbook to warning. Gives player opportunity to dodge the attack
+	GetWorld()->GetTimerManager().SetTimer(AttackTimer, this, &AAttackPoint::Attack, 2.5, false);
+}
+
 void AAttackPoint::Attack()
 {
+	FlipbookComponent->SetFlipbook(FlipbookMap["Attack"]); //Sets flipbook to attack
 	TArray<AActor*> HitActors;
 	BoxCollision->GetOverlappingActors(HitActors, ABossPlayer::StaticClass()); //Checks if player is currently overlapping it and if so they are caught
 	if(HitActors.Num() > 0)
 	{
 		Cast<ABossPlayer>(HitActors[0])->PlayerCaught();
 	}
+	GetWorld()->GetTimerManager().SetTimer(CooldownTimer, this, &AAttackPoint::ResetAttack, 1.5f, false);
+}
+
+void AAttackPoint::ResetAttack()
+{
+	FlipbookComponent->SetFlipbook(FlipbookMap["Default"]); //Returns attack point to default flipbook
 }
