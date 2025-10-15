@@ -4,6 +4,7 @@
 #include "PauseMenuWidget.h"
 
 #include "Kismet/GameplayStatics.h"
+#include "Quackpocalypse/LogicManager/WorldInstance.h"
 #include "Quackpocalypse/Player/PaperPlayer.h"
 
 /*
@@ -81,6 +82,15 @@ void UPauseMenuWidget::SetSensitivityBar(float Sens)
 {
 	SensitivitySlider->SetValue(Sens);
 	SensText->SetText(FText::AsNumber(Sens));
+}
+
+void UPauseMenuWidget::ReturnToLobby() //Allows players to return to lobby anytime in a stage
+{
+	HideMenu();
+	UWorldInstance* WorldInstance = Cast<UWorldInstance>(GetWorld()->GetGameInstance());
+	AWorldLogicManager* LogicManager = WorldInstance->GetCurrentLogic();
+	LogicManager->OnLevelEnd();
+	WorldInstance->SetCurrentWorldLogic("Lobby", true);
 }
 
 

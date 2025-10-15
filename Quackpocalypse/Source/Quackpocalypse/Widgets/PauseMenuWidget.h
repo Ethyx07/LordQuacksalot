@@ -89,6 +89,9 @@ public:
 
 	void SetSensitivityBar(float Sens);
 
+	UFUNCTION(BlueprintCallable)
+	void ReturnToLobby();
+
 	bool bInPauseMenu = false;
 
 };

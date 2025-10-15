@@ -29,6 +29,9 @@ public:
 	UPaperFlipbookComponent* FlipbookComponent;
 
 	UPROPERTY(EditAnywhere)
+	UPaperFlipbookComponent* EyeComponent;
+
+	UPROPERTY(EditAnywhere)
 	UBoxComponent* BoxCollision;
 
 	UPROPERTY(EditAnywhere)
@@ -36,6 +39,11 @@ public:
 
 	FTimerHandle AttackTimer;
 	FTimerHandle CooldownTimer;
+
+	UPROPERTY(EditAnywhere)
+	UMaterialInterface* MaterialInterface;
+
+	UMaterialInstanceDynamic* BackgroundMaterial;
 	
 	UFUNCTION()
 	void OnComponentOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComponent, int32 OtherBodyIndex, bool
@@ -46,6 +54,7 @@ public:
 	void StartAttack();
 	void Attack();
 	void ResetAttack();
+	void ClearFlipbook();
 };
 
 

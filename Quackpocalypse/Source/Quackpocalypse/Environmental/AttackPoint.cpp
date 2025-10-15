@@ -17,9 +17,11 @@ AAttackPoint::AAttackPoint()
 	PrimaryActorTick.bCanEverTick = false;
 
 	FlipbookComponent = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Flipbook"));
+	EyeComponent = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Eye"));
 	BoxCollision = CreateDefaultSubobject<UBoxComponent>(TEXT("Collision Box"));
-
+	
 	FlipbookComponent->SetupAttachment(RootComponent);
+	EyeComponent->SetupAttachment(FlipbookComponent);
 	BoxCollision->SetupAttachment(FlipbookComponent);
 
 	BoxCollision->OnComponentBeginOverlap.AddDynamic(this, &AAttackPoint::OnComponentOverlap);
@@ -30,7 +32,14 @@ AAttackPoint::AAttackPoint()
 void AAttackPoint::BeginPlay()
 {
 	Super::BeginPlay();
-	
+	if(MaterialInterface) //Creates material instance for each tentacle
+	{
+		BackgroundMaterial = UMaterialInstanceDynamic::Create(MaterialInterface, 0); //Sets background panning material to the flipbook
+		if(BackgroundMaterial)
+		{
+			FlipbookComponent->SetMaterial(0,BackgroundMaterial);
+		}
+	}
 }
 
 // Called every frame
@@ -63,13 +72,17 @@ void AAttackPoint::CheckOverlap()
 
 void AAttackPoint::StartAttack()
 {
-	FlipbookComponent->SetFlipbook(FlipbookMap["Warning"]); //Sets flipbook to warning. Gives player opportunity to dodge the attack
+	EyeComponent->SetFlipbook(FlipbookMap["Warning"]); //Sets flipbook to warning. Gives player opportunity to dodge the attack
 	GetWorld()->GetTimerManager().SetTimer(AttackTimer, this, &AAttackPoint::Attack, 2.5, false);
 }
 
 void AAttackPoint::Attack()
 {
-	FlipbookComponent->SetFlipbook(FlipbookMap["Attack"]); //Sets flipbook to attack
+	if(BackgroundMaterial) //Sets panning speed to 0 as the eye has stopped at that location
+	{
+		BackgroundMaterial->SetScalarParameterValue("PanSpeed", 0);
+	}
+	EyeComponent->SetFlipbook(FlipbookMap["Attack"]); //Sets eye to open animation
 	TArray<AActor*> HitActors;
 	BoxCollision->GetOverlappingActors(HitActors, ABossPlayer::StaticClass()); //Checks if player is currently overlapping it and if so they are caught
 	if(HitActors.Num() > 0)
@@ -81,5 +94,15 @@ void AAttackPoint::Attack()
 
 void AAttackPoint::ResetAttack()
 {
-	FlipbookComponent->SetFlipbook(FlipbookMap["Default"]); //Returns attack point to default flipbook
+	if(BackgroundMaterial)
+	{
+		BackgroundMaterial->SetScalarParameterValue("PanSpeed", 1);
+	}
+	EyeComponent->SetFlipbook(FlipbookMap["Reset"]); //Returns attack point to default flipbook
+	GetWorld()->GetTimerManager().SetTimer(CooldownTimer, this, &AAttackPoint::ClearFlipbook, EyeComponent->GetFlipbookLength() - 0.1, false); //Found that subtracting 0.1 from the time prevents the flipbook from starting again
+}
+
+void AAttackPoint::ClearFlipbook()
+{
+	EyeComponent->SetFlipbook(FlipbookMap["Clear"]);
 }
