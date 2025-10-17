@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "PaperFlipbookComponent.h"
 #include "Quackpocalypse/Interfaces/Interactable.h"
 #include "GameFramework/Actor.h"
 #include "Portal.generated.h"
@@ -29,6 +30,14 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	UStaticMeshComponent* PortalComponent;
+
+	UPROPERTY(EditAnywhere)
+	UPaperFlipbookComponent* PosterFlipbook;
+
+	UPROPERTY(EditAnywhere)
+	UMaterialInterface* MaterialInterface;
+
+	UMaterialInstanceDynamic* PosterMaterial;
 
 protected:
 	// Called when the game starts or when spawned

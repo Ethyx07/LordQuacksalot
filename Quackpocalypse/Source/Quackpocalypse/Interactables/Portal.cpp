@@ -16,13 +16,24 @@ APortal::APortal()
 	PrimaryActorTick.bCanEverTick = false;
 
 	PortalComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Portal Body"));
+	PosterFlipbook = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Poster Flipbook"));
+	
 	PortalComponent->SetupAttachment(RootComponent);
+	PosterFlipbook->SetupAttachment(PortalComponent);
 }
 
 // Called when the game starts or when spawned
 void APortal::BeginPlay()
 {
 	Super::BeginPlay();
+	if(MaterialInterface)
+	{
+		PosterMaterial = UMaterialInstanceDynamic::Create(MaterialInterface, 0);
+		if(PosterMaterial)
+		{
+			PosterFlipbook->SetMaterial(0, PosterMaterial);
+		}
+	}
 	
 }
 
@@ -45,5 +56,8 @@ void APortal::Interact_Implementation(AActor* Interactor)
 
 void APortal::BecomeVisible(){ //Occurs after talking to specific NPCs or after reaching requirements (beating all previous levels for the boss level)
     bActive = true;
-	
+	if(PosterMaterial)
+	{
+		PosterMaterial->SetScalarParameterValue("bLocked", 0);
+	}
 }
