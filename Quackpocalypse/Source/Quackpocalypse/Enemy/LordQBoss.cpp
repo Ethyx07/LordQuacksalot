@@ -200,7 +200,7 @@ void ALordQBoss::UpdateLogic()
 	switch(StageIndex) //Changes what logic the boss uses dependant on the stage they are at
 	{
 	case 1: ClearTimers(); SearchForPlayer(); break;
-	case 2: ClearTimers(); ThrowProjectile(); TargetTime = 2.5f; break;
+	case 2: ClearTimers(); ThrowProjectile(); StartDamageTimer(); TargetTime = 2.5f; break;
 	default: break; 
 	}
 	for (UTentacleComponent* Tentacle : Tentacles)
@@ -223,6 +223,20 @@ void ALordQBoss::ThrowProjectile()
 	}
 	
 	GetWorld()->GetTimerManager().SetTimer(TargetTimer, this, &ALordQBoss::ThrowProjectile, TargetTime, false);
+}
+
+void ALordQBoss::StartDamageTimer() //Begins the timer/countdown for each instance that the boss becomes vulnerable in the final stage
+{
+	GetWorld()->GetTimerManager().SetTimer(RubbleDamageTimer, this, &ALordQBoss::SpawnDamageRubble, 30, false);
+}
+
+void ALordQBoss::SpawnDamageRubble()
+{
+	FVector TargetPoint = GetActorLocation();
+	TargetPoint.Z += 200;
+	FRotator Rotation;
+	ARubble* RubbleActor = Cast<ARubble>(GetWorld()->SpawnActor(RubbleClass, &TargetPoint, &Rotation));
+	GetWorld()->GetTimerManager().SetTimer(RubbleDamageTimer, this, &ALordQBoss::SpawnDamageRubble, 30, false);
 }
 
 void ALordQBoss::SearchForPlayer() //Searches for player when in phase 2. Specifically targets the current attack points that are between the current and next checkpoint
@@ -270,16 +284,12 @@ void ALordQBoss::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor)
 }
 
 
-void ALordQBoss::UpdateHealth()
-{
-	bDamageable = true; //Allows boss to take damage again
-}
+
 
 void ALordQBoss::ClearStageTwo()
 {
-	CurrentHealth = 0;
-	BossUI->PlayLoseHealthAnimation();
-	GetWorld()->GetTimerManager().SetTimer(HealthRefillTimer, this, &ALordQBoss::ResetHealth, 2.2, false);
+	bDamageable = true;
+	BossUI->UpdateUIColour(ColourStates[StageIndex]);
 }
 
 void ALordQBoss::ResetHealth()
@@ -287,10 +297,10 @@ void ALordQBoss::ResetHealth()
 	CurrentHealth = MaxHealth;
 	StageIndex += 1; //Used to track the stages of the boss, changing ui colour dependent on each stage
 	UpdateLogic(); //Updates boss attack logic for each section
-	BossUI->UpdateUIColour(ColourStates[StageIndex]);
+	BossUI->UpdateUIColour(FColor::Silver);
 	BossUI->PlayHealAnimation(); //Plays the heal animation
 	bDamageable = false;
-	GetWorld()->GetTimerManager().SetTimer(HealthCheckTimer, this, &ALordQBoss::UpdateHealth, 2.2, false); //Prevents boss from being damaged during animation
+	//GetWorld()->GetTimerManager().SetTimer(HealthCheckTimer, this, &ALordQBoss::UpdateHealth, 2.2, false); //Prevents boss from being damaged during animation
 			
 }
 

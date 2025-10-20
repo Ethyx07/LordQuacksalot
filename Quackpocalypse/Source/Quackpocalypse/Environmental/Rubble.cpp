@@ -5,6 +5,7 @@
 
 #include "ConveyerBelt.h"
 #include "Quackpocalypse/Interfaces/Damageable.h"
+#include "Quackpocalypse/Player/BossPlayer.h"
 #include "Quackpocalypse/Player/PaperPlayer.h"
 
 // Sets default values
@@ -49,5 +50,10 @@ void ARubble::OnBoxOverlap(UPrimitiveComponent* OverlappedComponent, AActor* Oth
 	{
 		bOnGround = true;
 		
+	}
+	else if (Cast<ABossPlayer>(OtherActor))
+	{
+		IDamageable::Execute_DealDamage(Cast<ABossPlayer>(OtherActor), Cast<ABossPlayer>(OtherActor), this);
+		Destroy();
 	}
 }
