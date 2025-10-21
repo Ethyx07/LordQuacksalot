@@ -205,7 +205,7 @@ void ALordQBoss::UpdateLogic()
 	}
 	for (UTentacleComponent* Tentacle : Tentacles)
 	{
-		Tentacle->SetVisibility(!Tentacle->IsVisible());
+		Tentacle->SetVisibility(false);
 	}
 }
 
@@ -227,16 +227,16 @@ void ALordQBoss::ThrowProjectile()
 
 void ALordQBoss::StartDamageTimer() //Begins the timer/countdown for each instance that the boss becomes vulnerable in the final stage
 {
-	GetWorld()->GetTimerManager().SetTimer(RubbleDamageTimer, this, &ALordQBoss::SpawnDamageRubble, 5, false);
+	GetWorld()->GetTimerManager().SetTimer(RubbleDamageTimer, this, &ALordQBoss::SpawnDamageRubble, 10, false);
 }
 
 void ALordQBoss::SpawnDamageRubble()
 {
 	FVector TargetPoint = GetActorLocation();
-	TargetPoint.Z += 200;
+	TargetPoint.Z += 1000;
 	FRotator Rotation;
 	ARubble* RubbleActor = Cast<ARubble>(GetWorld()->SpawnActor(RubbleClass, &TargetPoint, &Rotation)); //Spawns rubble above the boss head to hit them
-	GetWorld()->GetTimerManager().SetTimer(RubbleDamageTimer, this, &ALordQBoss::SpawnDamageRubble, 5, false);
+	GetWorld()->GetTimerManager().SetTimer(RubbleDamageTimer, this, &ALordQBoss::SpawnDamageRubble, 10, false);
 }
 
 void ALordQBoss::SearchForPlayer() //Searches for player when in phase 2. Specifically targets the current attack points that are between the current and next checkpoint
