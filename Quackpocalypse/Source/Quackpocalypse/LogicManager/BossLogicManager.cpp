@@ -72,6 +72,10 @@ void ABossLogicManager::UpdateStage(int Index) //Used to update the stage of the
 	if(Boss && Index <= 1) //When index is greater than this boss doesnt need to be moved
 	{
 		Boss->SetActorLocation(EnemySpawn[Index]->GetActorLocation());
+		if(Index == 1)
+		{
+			Boss->SetActorScale3D(FVector(15,15,15));
+		}
 	}
 	
 	

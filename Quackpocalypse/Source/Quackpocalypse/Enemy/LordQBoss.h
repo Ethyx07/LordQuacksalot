@@ -51,7 +51,7 @@ public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	void SelectTarget();
 	
-	void UpdateHealth();
+	//void UpdateHealth();
 	UFUNCTION(BlueprintCallable)
 	void ClearStageTwo();
 	UFUNCTION(BlueprintCallable)
@@ -91,6 +91,8 @@ public:
 	FTimerHandle AttackTimer;
 	FTimerHandle HealthCheckTimer;
 	FTimerHandle HealthRefillTimer;
+	FTimerHandle RubbleDamageTimer;
+	FTimerHandle VulnerabilityTimer;
 
 	APlatformActor* TargetPlatform;
 	
@@ -101,10 +103,14 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	TArray<FColor> ColourStates;
+	
 	TArray<UTentacleComponent*> Tentacles;
 
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UCameraShakeBase> CameraShake;
+
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<UCameraShakeBase> RubbleHit;
 
 	TArray<AAttackPoint*> TargetPoints;
 
@@ -140,8 +146,12 @@ public:
 	void CheckTentacles();
 	void UpdateLogic();
 	void ThrowProjectile();
+	void StartDamageTimer();
+	void SpawnDamageRubble();
 	void SearchForPlayer();
+	void ResetVulnerability();
 	void ClearTimers();
+	
 };
 
 
