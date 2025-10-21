@@ -227,7 +227,7 @@ void ALordQBoss::ThrowProjectile()
 
 void ALordQBoss::StartDamageTimer() //Begins the timer/countdown for each instance that the boss becomes vulnerable in the final stage
 {
-	GetWorld()->GetTimerManager().SetTimer(RubbleDamageTimer, this, &ALordQBoss::SpawnDamageRubble, 30, false);
+	GetWorld()->GetTimerManager().SetTimer(RubbleDamageTimer, this, &ALordQBoss::SpawnDamageRubble, 5, false);
 }
 
 void ALordQBoss::SpawnDamageRubble()
@@ -235,8 +235,8 @@ void ALordQBoss::SpawnDamageRubble()
 	FVector TargetPoint = GetActorLocation();
 	TargetPoint.Z += 200;
 	FRotator Rotation;
-	ARubble* RubbleActor = Cast<ARubble>(GetWorld()->SpawnActor(RubbleClass, &TargetPoint, &Rotation));
-	GetWorld()->GetTimerManager().SetTimer(RubbleDamageTimer, this, &ALordQBoss::SpawnDamageRubble, 30, false);
+	ARubble* RubbleActor = Cast<ARubble>(GetWorld()->SpawnActor(RubbleClass, &TargetPoint, &Rotation)); //Spawns rubble above the boss head to hit them
+	GetWorld()->GetTimerManager().SetTimer(RubbleDamageTimer, this, &ALordQBoss::SpawnDamageRubble, 5, false);
 }
 
 void ALordQBoss::SearchForPlayer() //Searches for player when in phase 2. Specifically targets the current attack points that are between the current and next checkpoint
@@ -248,6 +248,12 @@ void ALordQBoss::SearchForPlayer() //Searches for player when in phase 2. Specif
 		SelectedPoint->StartAttack();
 	}
 	GetWorld()->GetTimerManager().SetTimer(AttackTimer, this, &ALordQBoss::SearchForPlayer, 5, false);
+}
+
+void ALordQBoss::ResetVulnerability()
+{
+	bDamageable = false;
+	BossUI->UpdateUIColour(FColor::Silver); //Makes boss invulnerable again
 }
 
 void ALordQBoss::ClearTimers() //Clears all timers to prevent previous attacks/actions still running after defeat
@@ -278,6 +284,16 @@ void ALordQBoss::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor)
 			ResetHealth();
 
 			}
+	}
+	if(!bDamageable)
+	{
+		if(Cast<ARubble>(FiredActor)) //Should only make the boss vulnerable again
+		{
+			bDamageable = true;
+			BossUI->UpdateUIColour(ColourStates[StageIndex]);
+			GetWorld()->GetFirstPlayerController()->PlayerCameraManager->StartCameraShake(CameraShake, 1.f);
+			GetWorld()->GetTimerManager().SetTimer(VulnerabilityTimer, this, &ALordQBoss::ResetVulnerability, 7, false);
+		}
 	}
 	
 	

@@ -92,6 +92,7 @@ public:
 	FTimerHandle HealthCheckTimer;
 	FTimerHandle HealthRefillTimer;
 	FTimerHandle RubbleDamageTimer;
+	FTimerHandle VulnerabilityTimer;
 
 	APlatformActor* TargetPlatform;
 	
@@ -107,6 +108,9 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UCameraShakeBase> CameraShake;
+
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<UCameraShakeBase> RubbleHit;
 
 	TArray<AAttackPoint*> TargetPoints;
 
@@ -145,6 +149,7 @@ public:
 	void StartDamageTimer();
 	void SpawnDamageRubble();
 	void SearchForPlayer();
+	void ResetVulnerability();
 	void ClearTimers();
 	
 };

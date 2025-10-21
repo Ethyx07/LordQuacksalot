@@ -4,6 +4,7 @@
 #include "Rubble.h"
 
 #include "ConveyerBelt.h"
+#include "Quackpocalypse/Enemy/LordQBoss.h"
 #include "Quackpocalypse/Interfaces/Damageable.h"
 #include "Quackpocalypse/Player/BossPlayer.h"
 #include "Quackpocalypse/Player/PaperPlayer.h"
@@ -51,9 +52,9 @@ void ARubble::OnBoxOverlap(UPrimitiveComponent* OverlappedComponent, AActor* Oth
 		bOnGround = true;
 		
 	}
-	else if (Cast<ABossPlayer>(OtherActor))
+	else if (Cast<ALordQBoss>(OtherActor)) //If boss is hit it checks and executes the vulnerability logic
 	{
-		IDamageable::Execute_DealDamage(Cast<ABossPlayer>(OtherActor), Cast<ABossPlayer>(OtherActor), this);
+		IDamageable::Execute_DealDamage(Cast<ALordQBoss>(OtherActor), Cast<ALordQBoss>(OtherActor), this);
 		Destroy();
 	}
 }
