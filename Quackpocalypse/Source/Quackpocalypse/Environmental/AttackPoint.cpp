@@ -59,8 +59,10 @@ void AAttackPoint::OnComponentOverlap(UPrimitiveComponent* OverlappedComponent, 
 		{
 			if(!TempPlayer->bIsSneaking) //If player overlaps whilst not sneaking they are caught and attacked
 			{
+				EyeComponent->SetFlipbook(FlipbookMap["Attack"]);
 				TempPlayer->DealDamage_Implementation(TempPlayer, this);
 				TempPlayer->PlayerCaught();	//Calls player caught function which runs the return to checkpoint logic
+				GetWorld()->GetTimerManager().SetTimer(CooldownTimer, this, &AAttackPoint::ResetAttack, EyeComponent->GetFlipbookLength() - 0.1, false);
 			}
 		}
 	}
