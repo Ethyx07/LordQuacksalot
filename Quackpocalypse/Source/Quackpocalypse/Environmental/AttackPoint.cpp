@@ -73,7 +73,7 @@ void AAttackPoint::CheckOverlap()
 void AAttackPoint::StartAttack()
 {
 	EyeComponent->SetFlipbook(FlipbookMap["Warning"]); //Sets flipbook to warning. Gives player opportunity to dodge the attack
-	GetWorld()->GetTimerManager().SetTimer(AttackTimer, this, &AAttackPoint::Attack, 2.5, false);
+	GetWorld()->GetTimerManager().SetTimer(AttackTimer, this, &AAttackPoint::Attack, EyeComponent->GetFlipbookLength() - 0.1, false);
 }
 
 void AAttackPoint::Attack()
@@ -89,7 +89,7 @@ void AAttackPoint::Attack()
 	{
 		Cast<ABossPlayer>(HitActors[0])->PlayerCaught();
 	}
-	GetWorld()->GetTimerManager().SetTimer(CooldownTimer, this, &AAttackPoint::ResetAttack, 1.5f, false);
+	GetWorld()->GetTimerManager().SetTimer(CooldownTimer, this, &AAttackPoint::ResetAttack, EyeComponent->GetFlipbookLength() - 0.1, false);
 }
 
 void AAttackPoint::ResetAttack()

@@ -122,8 +122,22 @@ void ALordQBoss::SelectTarget()
 			}
 		}
 	}
+	for (APlatformActor* Platform : PossibleTargets) //Loops through all possible targets, if there tentacle is trapped its removed from the list of potential attacks
+	{
+		for(FPlatformTentaclePair& TentaclePair : TentacleTargets)
+		{
+			if(TentaclePair.Platform == Platform)
+			{
+				if(TentaclePair.Tentacle->bIsTrapped)
+				{
+					PossibleTargets.Remove(Platform);
+				}
+			}
+		}
+	}
 	if(PossibleTargets.Num() > 0) //Player is on a platform (should always be when level is completed
 	{
+		
 		TargetPlatform = PossibleTargets[0];
 		for (FPlatformTentaclePair& TentaclePair : TentacleTargets) //Finds the tentacle linked to that platform
 		{
