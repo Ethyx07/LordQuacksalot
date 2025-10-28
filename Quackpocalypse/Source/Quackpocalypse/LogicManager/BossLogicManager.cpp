@@ -3,6 +3,7 @@
 
 #include "BossLogicManager.h"
 #include "Camera/CameraActor.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Quackpocalypse/Interactables/Lever.h"
 /*
@@ -32,6 +33,7 @@ void ABossLogicManager::CheckWinCondition()
 	Super::CheckWinCondition();
 	if(Boss) //Stops this check if boss is already dead
 	{
+		LevelPlayer->GetCharacterMovement()->DisableMovement();
 		UpdateStage(LevelIndex); //Checks which stage of the boss has been defeated and updates the logic/section of level
 		LevelIndex++;
 		CurrentState = static_cast<ELevelState>(LevelIndex); //Updates current level state to that of the level index
@@ -44,6 +46,7 @@ void ABossLogicManager::CheckWinCondition()
 		{
 			LevelPlayer->bInStageTwo = false;
 		}
+		LevelPlayer->GetCharacterMovement()->MovementMode = MOVE_Walking;
 	}
 	
 }
