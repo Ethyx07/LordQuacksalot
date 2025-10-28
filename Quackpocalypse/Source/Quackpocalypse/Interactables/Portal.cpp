@@ -34,6 +34,15 @@ void APortal::BeginPlay()
 			PosterFlipbook->SetMaterial(0, PosterMaterial);
 		}
 	}
+	if(FrameInstance)
+	{
+		FrameMaterial = UMaterialInstanceDynamic::Create(FrameInstance, 0);
+		if(FrameMaterial)
+		{
+			PortalComponent->SetMaterial(0, FrameMaterial);
+			FrameMaterial->SetScalarParameterValue("bEmissive", 0);
+		}
+	}
 	
 }
 
@@ -59,5 +68,9 @@ void APortal::BecomeVisible(){ //Occurs after talking to specific NPCs or after 
 	if(PosterMaterial)
 	{
 		PosterMaterial->SetScalarParameterValue("bLocked", 0);
+	}
+	if(FrameMaterial)
+	{
+		FrameMaterial->SetScalarParameterValue("bEmissive", 1);
 	}
 }

@@ -39,6 +39,11 @@ public:
 
 	UMaterialInstanceDynamic* PosterMaterial;
 
+	UPROPERTY(EditAnywhere)
+	UMaterialInterface* FrameInstance;
+
+	UMaterialInstanceDynamic* FrameMaterial;
+
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

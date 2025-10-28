@@ -157,6 +157,12 @@ void AStealthPlayer::BeginPossession(AGhostEnemy* Enemy)
 	PlayAudio(PossessionAudio);
 	if(PossessionWidget)
 	{
+		if(PossessionCounter >= 2)
+		{
+			PossessionWidget->ShowPossession();
+			CurrentPossessionValue = MaxPossessionValue;
+			return;
+		}
 		PossessionWidget->ShowPossession();
 		CurrentPossessionValue = 5 * PossessionCounter; //Current possession value starts higher and higher the more the player is possessed
 		PossessionWidget->UpdateProgress(CurrentPossessionValue/MaxPossessionValue);
