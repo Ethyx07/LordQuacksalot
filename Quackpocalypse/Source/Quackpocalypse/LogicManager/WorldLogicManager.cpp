@@ -45,6 +45,5 @@ void AWorldLogicManager::LeverPulled(ALever* LeverPulled)
 void AWorldLogicManager::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
 }
 

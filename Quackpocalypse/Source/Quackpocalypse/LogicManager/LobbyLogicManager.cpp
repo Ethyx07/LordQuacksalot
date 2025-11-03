@@ -7,6 +7,7 @@
 #include "GameFramework/PlayerStart.h"
 #include "Camera/CameraActor.h"
 #include "Kismet/GameplayStatics.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "Quackpocalypse/Interactables/Portal.h"
 
 
@@ -37,15 +38,24 @@ void ALobbyLogicManager::OnLevelReturn() //Custom return logic as opposed to the
 	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 	Player = GetWorld()->SpawnActor<APaperPlayer>(PlayerClass, Params);
 	Player->SetActorLocation(PlayerStart->GetActorLocation());
-	TempPlayer->GetController()->Possess(Player); //Destroys old player and creates the new one
+	PlayerController->Possess(Player); //Destroys old player and creates the new one
 	TempPlayer->Destroy();
 	PlayerController->SetViewTargetWithBlend(Player->FollowCamera, 0.5);
-
 	if(CheckLevelCompletion()) //Returns true if all levels aside from boss have been beaten
 	{
 		UnlockBossLevel();
 	}
-	
+	if(PlayerController) //Fixing return to lobby bug
+	{
+		// Allow movement and camera input again
+		PlayerController->SetIgnoreMoveInput(false);
+		PlayerController->SetIgnoreLookInput(false);
+
+		// Reset input mode to gameplay only
+		FInputModeGameOnly InputMode;
+		PlayerController->SetInputMode(InputMode);
+		PlayerController->bShowMouseCursor = false;
+	}
 }
 
 bool ALobbyLogicManager::CheckLevelCompletion()
@@ -70,3 +80,4 @@ void ALobbyLogicManager::UnlockBossLevel()
 		BossPortal->BecomeVisible();
 	}
 }
+

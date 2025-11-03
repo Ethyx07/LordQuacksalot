@@ -30,6 +30,8 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	APortal* BossPortal;
+
+	
 	
 
 	
