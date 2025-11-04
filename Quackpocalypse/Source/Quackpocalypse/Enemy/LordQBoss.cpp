@@ -144,6 +144,7 @@ void ALordQBoss::SelectTarget()
 			if(TentaclePair.Platform == TargetPlatform)
 			{
 				TargetPlatform->BeginAttack();
+				GetWorld()->GetTimerManager().SetTimer(AnimationTimer, this, &ALordQBoss::AttackWarning, AttackTime - 1, false); //Starts the warning animation 1s before attacking 
 				GetWorld()->GetTimerManager().SetTimer(AttackTimer, [this, Tentacle = TentaclePair.Tentacle, Platform = TentaclePair.Platform]
 				{
 					TriggerTentacle(Tentacle,Platform);
@@ -280,6 +281,13 @@ void ALordQBoss::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor)
 {
 	if(bDamageable)
 	{
+		if(StageIndex == 0)
+		{
+			if(Stage1DamageFlipbook)
+			{
+				FlipbookComponent->SetFlipbook(Stage1DamageFlipbook);
+			}
+		}
 		CurrentHealth -= 1;
 		if(BossUI)
 		{
@@ -341,4 +349,21 @@ void ALordQBoss::Die()
 		BossUI->RemoveFromViewport();
 	}
 	Destroy();
+}
+
+void ALordQBoss::AttackWarning() //Sets warning animation before attack connects
+{
+	if(AttackWarningFlipbook)
+	{
+		FlipbookComponent->SetFlipbook(AttackWarningFlipbook);
+	}
+	GetWorld()->GetTimerManager().SetTimer(AnimationTimer, this, &ALordQBoss::ResetAnimation, FlipbookComponent->GetFlipbookLength() - 0.1, false);
+}
+
+void ALordQBoss::ResetAnimation() //Returns boss flipbook to default state
+{
+	if(DefaultFlipbook)
+	{
+		FlipbookComponent->SetFlipbook(DefaultFlipbook);
+	}
 }

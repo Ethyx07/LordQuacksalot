@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "WorldLogicManager.h"
 #include "LevelStateEnum.h"
+#include "Engine/BlockingVolume.h"
 #include "Quackpocalypse/Enemy/LordQBoss.h"
 #include "Quackpocalypse/Environmental/Checkpoint.h"
 #include "Quackpocalypse/Environmental/PlatformActor.h"
@@ -48,6 +49,15 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	TArray<AActor*> PlayerSpawn;
+
+	UPROPERTY(EditAnywhere)
+	AStaticMeshActor* Stage2Floor;
+
+	UPROPERTY(EditAnywhere)
+	AStaticMeshActor* Stage1Floor;
+
+	UPROPERTY(EditAnywhere)
+	ABlockingVolume* BlockingVolume;
 
 	UPROPERTY(EditAnywhere)
 	TArray<AActor*> EnemySpawn;

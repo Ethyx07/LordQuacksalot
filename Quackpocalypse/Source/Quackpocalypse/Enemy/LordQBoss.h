@@ -57,6 +57,8 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void ResetHealth();
 	void Die();
+	void AttackWarning();
+	void ResetAnimation();
 	UPROPERTY(EditAnywhere)
 	TArray<FPlatformTentaclePair> TentacleTargets;
 
@@ -93,6 +95,7 @@ public:
 	FTimerHandle HealthRefillTimer;
 	FTimerHandle RubbleDamageTimer;
 	FTimerHandle VulnerabilityTimer;
+	FTimerHandle AnimationTimer;
 
 	APlatformActor* TargetPlatform;
 	
@@ -111,6 +114,15 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UCameraShakeBase> RubbleHit;
+
+	UPROPERTY(EditAnywhere)
+	UPaperFlipbook* AttackWarningFlipbook;
+
+	UPROPERTY(EditAnywhere)
+	UPaperFlipbook* DefaultFlipbook;
+
+	UPROPERTY(EditAnywhere)
+	UPaperFlipbook* Stage1DamageFlipbook;
 
 	TArray<AAttackPoint*> TargetPoints;
 

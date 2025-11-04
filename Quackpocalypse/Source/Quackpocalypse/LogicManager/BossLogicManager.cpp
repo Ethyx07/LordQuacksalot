@@ -3,6 +3,7 @@
 
 #include "BossLogicManager.h"
 #include "Camera/CameraActor.h"
+#include "Engine/StaticMeshActor.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Quackpocalypse/Interactables/Lever.h"
@@ -71,11 +72,22 @@ void ABossLogicManager::LeverPulled(ALever* LeverPulled)
 
 void ABossLogicManager::UpdateStage(int Index) //Used to update the stage of the boss fight, index starts at 0 but this is only called from 1 onwards
 {
-	LevelPlayer->SetActorLocation(PlayerSpawn[Index]->GetActorLocation());
+	if(Index != 1) //On final section player falls directly to ground, no teleporting required
+	{
+		LevelPlayer->SetActorLocation(PlayerSpawn[Index]->GetActorLocation());
+	}
+	
+	switch(Index) //Based on the stage, different floors will "break" thereby being hidden and collisions removed
+	{
+	case 0: Stage1Floor->SetActorHiddenInGame(true); Stage1Floor->SetActorEnableCollision(false); BlockingVolume->Destroy(); break;
+	case 1:  Stage2Floor->SetActorHiddenInGame(true); Stage2Floor->SetActorEnableCollision(false); break;
+	case 2: Stage1Floor->SetActorHiddenInGame(false); Stage1Floor->SetActorEnableCollision(true); break;
+	default: break;
+	}
 	if(Boss && Index <= 1) //When index is greater than this boss doesnt need to be moved
 	{
 		Boss->SetActorLocation(EnemySpawn[Index]->GetActorLocation());
-		if(Index == 1)
+		if(Index == 1) //Final stage section makes boss larger
 		{
 			Boss->SetActorScale3D(FVector(15,15,15));
 		}
