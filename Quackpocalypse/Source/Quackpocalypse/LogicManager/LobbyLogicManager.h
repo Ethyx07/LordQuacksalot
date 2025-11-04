@@ -3,9 +3,11 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "LevelStateEnum.h"
 #include "WorldLogicManager.h"
 #include "Quackpocalypse/Interactables/Portal.h"
 #include "Quackpocalypse/Interactables/Trophy.h"
+#include "Quackpocalypse/NPCs/DirectorNPC.h"
 #include "LobbyLogicManager.generated.h"
 
 /**
@@ -25,8 +27,16 @@ public:
 	
 	bool CheckLevelCompletion();
 	void UnlockBossLevel();
+	void StartHintTimer(ELevelState Stage, int Count);
+	void ActivateBossHint(ELevelState Stage, int Count);
 	
 	APaperPlayer* Player;
+
+	UPROPERTY(EditAnywhere)
+	ADirectorNPC* DirectorNPC;
+
+
+	FTimerHandle NPCHintTimer;
 
 	UPROPERTY(EditAnywhere)
 	APortal* BossPortal;

@@ -74,6 +74,8 @@ void ABossPlayer::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor
     		{
     			UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
     			ABossLogicManager* LogicManager = Cast<ABossLogicManager>(WorldInstance->GetCurrentLogic());
+    			WorldInstance->CurrStoredState = LogicManager->CurrentState; //Sets current boss stage and runs logic for the hints at the end
+    			WorldInstance->UpdateDeathCounter();
     			LogicManager->OnLevelEnd(); //Calls level end which does cleanup before the player is returned to lobby
     			WorldInstance->SetCurrentWorldLogic("Lobby", true);
     		}
@@ -89,6 +91,7 @@ void ABossPlayer::PlayerCaught()
 	{
 		CaughtMaterial->SetScalarParameterValue("bCaught", true); //Sets caught material and highlights the player being "Paralysed" by Lord Q's stare
 	}
+	DealDamage_Implementation(this, this);
 	UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
 	ABossLogicManager* LogicManager = Cast<ABossLogicManager>(WorldInstance->GetCurrentLogic());
 	FTimerDelegate Delegate;

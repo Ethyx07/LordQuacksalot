@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "LevelStateEnum.h"
 #include "Engine/GameInstance.h"
 #include "WorldLogicManager.h"
 #include "WorldInstance.generated.h"
@@ -25,12 +26,18 @@ protected:
 
 	FString CurrentKey;
 
+
+
 public:
 	virtual void Init() override;
 
 	UFUNCTION(BlueprintCallable)
 	void SetCurrentWorldLogic(FString LevelKey, bool bReturningToLobby);
 	void OnLevelLoaded(FString LevelKey, bool bReturningToLobby);
+	void UpdateDeathCounter();
+	bool bFromBoss = false;
+
+	FString LevelStateToText(ELevelState Stage);
 
 	UPROPERTY(EditAnywhere)
 	TMap<FString, bool> CompletedLevels;
@@ -44,5 +51,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float RotationMultiplier = 5.0f;
 	
+	UPROPERTY(EditAnywhere)
+	TMap<ELevelState, int> BossFailCounter;
+
+	ELevelState CurrStoredState;
 	
 };

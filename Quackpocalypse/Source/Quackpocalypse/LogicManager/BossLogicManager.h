@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "WorldLogicManager.h"
+#include "LevelStateEnum.h"
 #include "Quackpocalypse/Enemy/LordQBoss.h"
 #include "Quackpocalypse/Environmental/Checkpoint.h"
 #include "Quackpocalypse/Environmental/PlatformActor.h"
@@ -13,12 +14,7 @@
  * 
  */
 
-enum class ELevelState
-{
-	Platform = 0,
-	Sneak = 1,
-	Run = 2
-};
+
 
 UCLASS()
 class QUACKPOCALYPSE_API ABossLogicManager : public AWorldLogicManager
