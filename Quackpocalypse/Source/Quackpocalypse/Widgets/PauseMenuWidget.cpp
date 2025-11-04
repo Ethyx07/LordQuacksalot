@@ -86,6 +86,7 @@ void UPauseMenuWidget::SetSensitivityBar(float Sens)
 
 void UPauseMenuWidget::ReturnToLobby() //Allows players to return to lobby anytime in a stage
 {
+	UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 1.0f);
 	HideMenu();
 	UWorldInstance* WorldInstance = Cast<UWorldInstance>(GetWorld()->GetGameInstance());
 	AWorldLogicManager* LogicManager = WorldInstance->GetCurrentLogic();
