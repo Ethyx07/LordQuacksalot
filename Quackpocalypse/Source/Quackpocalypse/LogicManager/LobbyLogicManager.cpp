@@ -56,6 +56,7 @@ void ALobbyLogicManager::OnLevelReturn() //Custom return logic as opposed to the
 		PlayerController->SetInputMode(InputMode);
 		PlayerController->bShowMouseCursor = false;
 	}
+	
 }
 
 bool ALobbyLogicManager::CheckLevelCompletion()
@@ -78,6 +79,30 @@ void ALobbyLogicManager::UnlockBossLevel()
 	if(BossPortal) //Boss portal becomes visible/collision enabled
 	{
 		BossPortal->BecomeVisible();
+	}
+}
+
+void ALobbyLogicManager::StartHintTimer(ELevelState Stage, int Count)
+{
+	GetWorld()->GetTimerManager().SetTimer(NPCHintTimer, [this, Stage, Count]()
+		{
+			ActivateBossHint(Stage, Count);
+		}, 2.5f, false);
+}
+
+void ALobbyLogicManager::ActivateBossHint(ELevelState Stage, int Count) //Activates the specific boss hint depending on number of deaths and section died at
+{
+	if(Count >= 2 && Count < 4)
+	{
+		DirectorNPC->DialogueIndex = Count;
+		switch(Stage)
+		{
+		case ELevelState::Platform: DirectorNPC->NPCName = "PlatHint"; break;
+		case ELevelState::Sneak: DirectorNPC->NPCName = "SneakHint"; break;
+		case ELevelState::Run: DirectorNPC->NPCName = "RunHint"; break;
+		default: break;
+		}
+		DirectorNPC->Interact_Implementation(Player);
 	}
 }
 

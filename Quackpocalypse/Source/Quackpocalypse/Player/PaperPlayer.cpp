@@ -256,7 +256,6 @@ void APaperPlayer::CheckInteractOverlap() //Checks if there are any overlapping 
 	InteractBox->GetOverlappingActors(OverlappingActors);
 	for(AActor* HitActor : OverlappingActors)
 	{
-		UE_LOG(LogTemp,Warning,TEXT("%ls"), *HitActor->GetName())
 		if(HitActor->Implements<UInteractable>())
 		{
 			if(!bInDialogue)

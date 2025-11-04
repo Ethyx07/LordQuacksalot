@@ -68,12 +68,35 @@ void UWorldInstance::OnLevelLoaded(FString LevelKey, bool bReturningToLobby)
 	if(bReturningToLobby) //Only calls on level return for lobby because it has extra cleanup to do
 	{
 		Cast<ALobbyLogicManager>(CurrentWorldLogic)->OnLevelReturn();
+		if(bFromBoss) //If returning from boss area it activates the boss hint check
+		{
+			Cast<ALobbyLogicManager>(CurrentWorldLogic)->StartHintTimer(CurrStoredState, BossFailCounter.FindChecked(CurrStoredState));
+			bFromBoss = false;
+		}
 	}
 	else
 	{
 		CurrentWorldLogic->OnLevelStart();
 	}
 	
+}
+
+void UWorldInstance::UpdateDeathCounter()
+{
+	BossFailCounter.FindChecked(CurrStoredState) += 1;
+	UE_LOG(LogTemp,Warning, TEXT("Stage: %s, Deaths: %d"), *LevelStateToText(CurrStoredState), BossFailCounter.FindChecked(CurrStoredState))
+	bFromBoss = true;
+}
+
+FString UWorldInstance::LevelStateToText(ELevelState Stage)
+{
+	switch (Stage)
+	{
+	case ELevelState::Platform: return TEXT("Platform");
+	case ELevelState::Sneak: return TEXT("Sneak");
+	case ELevelState::Run: return TEXT("Run");
+	default: return TEXT("Unknown");
+	}
 }
 
 AWorldLogicManager* UWorldInstance::GetCurrentLogic()

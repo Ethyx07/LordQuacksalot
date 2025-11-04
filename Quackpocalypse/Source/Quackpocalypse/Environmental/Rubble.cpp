@@ -27,7 +27,8 @@ ARubble::ARubble()
 void ARubble::BeginPlay()
 {
 	Super::BeginPlay();
-	
+	int randNum = FMath::RandRange(0, MeshList.Num() - 1);
+	Mesh->SetStaticMesh(MeshList[randNum]); //Sets the mesh to one of the random possible debris meshes
 }
 
 // Called every frame
