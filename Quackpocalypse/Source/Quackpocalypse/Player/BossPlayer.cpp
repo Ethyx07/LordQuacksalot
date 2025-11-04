@@ -66,7 +66,7 @@ void ABossPlayer::Interact()
 
 void ABossPlayer::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor)
 {
-	if(CurrentMovementState != CharacterMovementState::Dash) //Damage not dealt if player is dashing
+	if(CurrentMovementState != CharacterMovementState::Dash && bDamageable) //Damage not dealt if player is dashing
     	{
     		PlayerHealth -= 1;
     		PlayerDataWidget->UpdateHealth(PlayerHealth);
@@ -91,7 +91,6 @@ void ABossPlayer::PlayerCaught()
 	{
 		CaughtMaterial->SetScalarParameterValue("bCaught", true); //Sets caught material and highlights the player being "Paralysed" by Lord Q's stare
 	}
-	DealDamage_Implementation(this, this);
 	UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
 	ABossLogicManager* LogicManager = Cast<ABossLogicManager>(WorldInstance->GetCurrentLogic());
 	FTimerDelegate Delegate;

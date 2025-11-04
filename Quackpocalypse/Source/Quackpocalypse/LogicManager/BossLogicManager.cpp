@@ -94,7 +94,7 @@ void ABossLogicManager::ResetPlayerPosition()
 	{
 		LevelPlayer->SetActorLocation(CurrentCheckpoint->GetActorLocation());
 	}
-	
+	LevelPlayer->bDamageable = true;
 }
 
 void ABossLogicManager::SetCheckpoint(ACheckpoint* Checkpoint)

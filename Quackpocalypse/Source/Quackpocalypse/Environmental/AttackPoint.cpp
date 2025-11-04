@@ -62,6 +62,7 @@ void AAttackPoint::OnComponentOverlap(UPrimitiveComponent* OverlappedComponent, 
 				EyeComponent->SetFlipbook(FlipbookMap["Attack"]);
 				TempPlayer->DealDamage_Implementation(TempPlayer, this);
 				TempPlayer->PlayerCaught();	//Calls player caught function which runs the return to checkpoint logic
+				TempPlayer->bDamageable = false;
 				GetWorld()->GetTimerManager().SetTimer(CooldownTimer, this, &AAttackPoint::ResetAttack, EyeComponent->GetFlipbookLength() - 0.1, false);
 			}
 		}
@@ -90,6 +91,8 @@ void AAttackPoint::Attack()
 	if(HitActors.Num() > 0)
 	{
 		Cast<ABossPlayer>(HitActors[0])->PlayerCaught();
+		Cast<ABossPlayer>(HitActors[0])->DealDamage_Implementation(Cast<ABossPlayer>(HitActors[0]), this);
+		Cast<ABossPlayer>(HitActors[0])->bDamageable = false;
 	}
 	GetWorld()->GetTimerManager().SetTimer(CooldownTimer, this, &AAttackPoint::ResetAttack, EyeComponent->GetFlipbookLength() - 0.1, false);
 }

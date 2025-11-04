@@ -43,4 +43,5 @@ public:
 	UPROPERTY(EditAnywhere)
 	float CaughtTime = 1.5f;
 	bool bInStageTwo = false;
+	bool bDamageable = true;
 };
