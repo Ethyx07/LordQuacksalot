@@ -9,6 +9,7 @@
 #include "Quackpocalypse/Enemy/LordQBoss.h"
 #include "Quackpocalypse/Environmental/Checkpoint.h"
 #include "Quackpocalypse/Environmental/PlatformActor.h"
+#include "Quackpocalypse/NPCs/DirectorNPC.h"
 #include "BossLogicManager.generated.h"
 
 /**
@@ -28,6 +29,7 @@ public:
 	virtual void OnLevelEnd() override;
 	virtual void LeverPulled(ALever* LeverPulled) override;
 	void UpdateStage(int Index);
+	void StartFinalCutscene();
 	UFUNCTION(BlueprintCallable)
 	void ResetPlayerPosition();
 
@@ -65,10 +67,14 @@ public:
 	UPROPERTY(EditAnywhere)
 	FRotator StageTwoOrientation;
 
+	UPROPERTY(EditAnywhere)
+	ADirectorNPC* DirectorNPC;
+
 	int LevelIndex = 0;
 
 	ACheckpoint* CurrentCheckpoint;
 
 	ELevelState CurrentState = static_cast<ELevelState>(0);
+	FTimerHandle BossDefeatTimer;
 	
 };

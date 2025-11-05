@@ -81,7 +81,7 @@ void ABossLogicManager::UpdateStage(int Index) //Used to update the stage of the
 	{
 	case 0: Stage1Floor->SetActorHiddenInGame(true); Stage1Floor->SetActorEnableCollision(false); BlockingVolume->Destroy(); break;
 	case 1:  Stage2Floor->SetActorHiddenInGame(true); Stage2Floor->SetActorEnableCollision(false); break;
-	case 2: Stage1Floor->SetActorHiddenInGame(false); Stage1Floor->SetActorEnableCollision(true); break;
+	case 2: Stage1Floor->SetActorHiddenInGame(false); Stage1Floor->SetActorEnableCollision(true); GetWorld()->GetTimerManager().SetTimer(BossDefeatTimer, this, &ABossLogicManager::StartFinalCutscene, 5, false); break;
 	default: break;
 	}
 	if(Boss && Index <= 1) //When index is greater than this boss doesnt need to be moved
@@ -94,6 +94,11 @@ void ABossLogicManager::UpdateStage(int Index) //Used to update the stage of the
 	}
 	
 	
+}
+
+void ABossLogicManager::StartFinalCutscene()
+{
+	DirectorNPC->Interact_Implementation(LevelPlayer);
 }
 
 void ABossLogicManager::ResetPlayerPosition()

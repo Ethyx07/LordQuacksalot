@@ -37,4 +37,7 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float Speed = 10.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool bActive = true;
 };

@@ -56,9 +56,11 @@ public:
 	void ClearStageTwo();
 	UFUNCTION(BlueprintCallable)
 	void ResetHealth();
+	void BeginDeath();
 	void Die();
 	void AttackWarning();
 	void ResetAnimation();
+	void ResetDamageAnimation();
 	UPROPERTY(EditAnywhere)
 	TArray<FPlatformTentaclePair> TentacleTargets;
 
@@ -96,6 +98,8 @@ public:
 	FTimerHandle RubbleDamageTimer;
 	FTimerHandle VulnerabilityTimer;
 	FTimerHandle AnimationTimer;
+	FTimerHandle DamageAnimationTimer;
+	FTimerHandle DieTimer;
 
 	APlatformActor* TargetPlatform;
 	
@@ -122,7 +126,16 @@ public:
 	UPaperFlipbook* DefaultFlipbook;
 
 	UPROPERTY(EditAnywhere)
+	UPaperFlipbook* DefaultFlailFlipbook;
+
+	UPROPERTY(EditAnywhere)
 	UPaperFlipbook* Stage1DamageFlipbook;
+
+	UPROPERTY(EditAnywhere)
+	UPaperFlipbook* Stage3DamageFlipbook;
+
+	UPROPERTY(EditAnywhere)
+	UPaperFlipbook* DeathFlipbook;
 
 	TArray<AAttackPoint*> TargetPoints;
 
@@ -130,6 +143,7 @@ public:
 
 	int CurrentHealth;
 	bool bDamageable = false;
+	bool bDying = false;
 
 	UPROPERTY(EditAnywhere)
 	float TargetTime = 7.5f;

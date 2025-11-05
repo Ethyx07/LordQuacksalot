@@ -19,5 +19,19 @@ public:
 	bool bInLobby = false;
 
 	virtual void SelectDialogue() override;
+	virtual void EndDialogue() override;
+
+	UFUNCTION(BlueprintImplementableEvent)
+	void Play(UFMODEvent* Event);
+
+	UFUNCTION(BlueprintImplementableEvent)
+	void Stop();
+	
+
+	UPROPERTY(EditAnywhere)
+	UUserWidget* CreditWidget;
+
+	UPROPERTY(EditAnywhere)
+	UFMODEvent* CreditsMusicEvent;
 	
 };

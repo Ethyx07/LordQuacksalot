@@ -281,13 +281,21 @@ void ALordQBoss::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor)
 {
 	if(bDamageable)
 	{
-		if(StageIndex == 0)
+		if(StageIndex != 2) //Stages 1 & 2 share a flipbook set, stage 3 (index 2) is its own
 		{
 			if(Stage1DamageFlipbook)
 			{
 				FlipbookComponent->SetFlipbook(Stage1DamageFlipbook);
 			}
 		}
+		else
+		{
+			if(Stage3DamageFlipbook)
+			{
+				FlipbookComponent->SetFlipbook(Stage3DamageFlipbook);
+			}
+		}
+		GetWorld()->GetTimerManager().SetTimer(DamageAnimationTimer, this, &ALordQBoss::ResetDamageAnimation, FlipbookComponent->GetFlipbookLength() - 0.1, false);
 		CurrentHealth -= 1;
 		if(BossUI)
 		{
@@ -295,14 +303,14 @@ void ALordQBoss::DealDamage_Implementation(AActor* HitActor, AActor* FiredActor)
 		}
 		if(CurrentHealth <= 0) //Updates for its 3 stages when hp reaches 0
 			{
-			UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
-			WorldInstance->GetCurrentLogic()->CheckWinCondition(); //Updates level logic for each boss stage
 			if(StageIndex >= 2) //If boss has reached 0 hp in its third phase then die logic begins
 			{
-				Die();
+				ConveyerBelt->bActive = false;
+				BeginDeath();
 				return;
 			}
-			
+			UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld())); //Needs to be called after stage check since stage 3 calls it after the animation plays
+			WorldInstance->GetCurrentLogic()->CheckWinCondition(); //Updates level logic for each boss stage
 			ResetHealth();
 
 			}
@@ -342,8 +350,17 @@ void ALordQBoss::ResetHealth()
 			
 }
 
+void ALordQBoss::BeginDeath()
+{
+	bDying = true;
+	FlipbookComponent->SetFlipbook(DeathFlipbook);
+	GetWorld()->GetTimerManager().SetTimer(DieTimer, this, &ALordQBoss::Die, FlipbookComponent->GetFlipbookLength() - 0.1, false);
+}
+
 void ALordQBoss::Die()
 {
+	UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
+	WorldInstance->GetCurrentLogic()->CheckWinCondition(); //Updates level logic for final boss
 	if(BossUI)
 	{
 		BossUI->RemoveFromViewport();
@@ -366,4 +383,20 @@ void ALordQBoss::ResetAnimation() //Returns boss flipbook to default state
 	{
 		FlipbookComponent->SetFlipbook(DefaultFlipbook);
 	}
+}
+
+void ALordQBoss::ResetDamageAnimation() //Resets to normal animation state after damage animation plays. Stage 3 has different normal state animations
+{
+	if(!bDying) //Prevents animation being reset when player has defeated the boss
+	{
+		if(StageIndex != 2) //Stage 3 is index 2 therefore has its own animations
+			{
+			FlipbookComponent->SetFlipbook(DefaultFlipbook);
+			}
+		else
+		{
+			FlipbookComponent->SetFlipbook(DefaultFlailFlipbook);
+		}
+	}
+	
 }
