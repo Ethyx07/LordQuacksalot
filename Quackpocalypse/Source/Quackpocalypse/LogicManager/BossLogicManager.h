@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "FMODAmbientSound.h"
 #include "WorldLogicManager.h"
 #include "LevelStateEnum.h"
 #include "Engine/BlockingVolume.h"
@@ -30,6 +31,7 @@ public:
 	virtual void LeverPulled(ALever* LeverPulled) override;
 	void UpdateStage(int Index);
 	void StartFinalCutscene();
+	void EndFinalCutscene();
 	UFUNCTION(BlueprintCallable)
 	void ResetPlayerPosition();
 
@@ -69,6 +71,9 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	ADirectorNPC* DirectorNPC;
+
+	UPROPERTY(EditAnywhere)
+	AFMODAmbientSound* BossMusic;
 
 	int LevelIndex = 0;
 

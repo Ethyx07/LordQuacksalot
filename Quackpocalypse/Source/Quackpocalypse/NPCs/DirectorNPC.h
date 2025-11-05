@@ -21,6 +21,8 @@ public:
 	virtual void SelectDialogue() override;
 	virtual void EndDialogue() override;
 
+	void EndCredits();
+
 	UFUNCTION(BlueprintImplementableEvent)
 	void Play(UFMODEvent* Event);
 
@@ -33,5 +35,7 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	UFMODEvent* CreditsMusicEvent;
+
+	FTimerHandle CreditEndTimer;
 	
 };

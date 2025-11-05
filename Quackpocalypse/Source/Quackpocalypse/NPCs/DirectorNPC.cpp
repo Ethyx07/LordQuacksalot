@@ -21,4 +21,14 @@ void ADirectorNPC::EndDialogue()
 	{
 		CreditWidget->AddToViewport(50);
 	}
+	GetWorld()->GetTimerManager().SetTimer(CreditEndTimer, this, &ADirectorNPC::EndCredits, 103, false);
+}
+
+void ADirectorNPC::EndCredits()
+{
+	Stop();
+	if(CreditWidget)
+	{
+		CreditWidget->RemoveFromViewport();
+	}
 }
