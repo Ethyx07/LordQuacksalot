@@ -19,6 +19,7 @@ public:
 	UTentacleComponent();
 	virtual void BeginPlay() override;
 	
+	
 	void Attack();
 	void ResetPosition();
 	void SetTrapped();

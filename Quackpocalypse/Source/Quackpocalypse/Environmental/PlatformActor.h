@@ -26,6 +26,8 @@ public:
 
 	void BeginAttack();
 	void DealDamage();
+	UFUNCTION(BlueprintImplementableEvent)
+	void Play(UFMODEvent* Event);
 
 	UFUNCTION()
 	void OnOverlapEnter(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
@@ -47,6 +49,9 @@ public:
 	UMaterialInstanceDynamic* PlatformMaterial;
 	bool bAttackActive = false;
 	bool bHasPlayer = false;
+
+	UPROPERTY(EditAnywhere)
+	UFMODEvent* TentacleEvent;
 
 	float OpacityValue = 0;
 	

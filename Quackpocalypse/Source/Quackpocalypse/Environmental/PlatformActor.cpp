@@ -67,6 +67,7 @@ void APlatformActor::BeginAttack()
 
 void APlatformActor::DealDamage()
 {
+	Play(TentacleEvent);
 	TArray<AActor*> HitActors;
 	OverlapBox->GetOverlappingActors(HitActors, ABossPlayer::StaticClass()); //Checks if player is still overlapping it and stores those actors
 	if(HitActors.Num() > 0)
