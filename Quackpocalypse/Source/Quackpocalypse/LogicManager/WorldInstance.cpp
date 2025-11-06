@@ -31,6 +31,8 @@ void UWorldInstance::SetCurrentWorldLogic(FString LevelKey, bool bReturningToLob
 	
 	if(WorldLogicManagers.Contains(LevelKey)) //Ensures that the key being called is in the list of levels, if not there is no level for it to call
 	{
+		ShowSplashscreen(); //Spawns splashscreen before level loads
+		
 		if(CurrentWorldLogic) //If there is already a current world logic will nullptr it to reset it
 		{
 			CurrentWorldLogic = nullptr;
@@ -42,12 +44,13 @@ void UWorldInstance::SetCurrentWorldLogic(FString LevelKey, bool bReturningToLob
 		GetWorld()->GetTimerManager().SetTimer(LoadTimer, [this, LevelKey, bReturningToLobby]()
 		{
 			OnLevelLoaded(LevelKey, bReturningToLobby);
-		}, 0.2f, false);
+		}, 3, false);
 	}
 }
 
 void UWorldInstance::OnLevelLoaded(FString LevelKey, bool bReturningToLobby)
 {
+	HideSplashscreen(); //Hides splash screen on level being loaded in
 	TArray<AActor*> WorldLogic;
 	UGameplayStatics::GetAllActorsOfClassWithTag(GetWorld(), AWorldLogicManager::StaticClass(), FName(LevelKey), WorldLogic);
 
@@ -86,6 +89,30 @@ void UWorldInstance::UpdateDeathCounter()
 	BossFailCounter.FindChecked(CurrStoredState) += 1;
 	UE_LOG(LogTemp,Warning, TEXT("Stage: %s, Deaths: %d"), *LevelStateToText(CurrStoredState), BossFailCounter.FindChecked(CurrStoredState))
 	bFromBoss = true;
+}
+
+void UWorldInstance::ShowSplashscreen() //Creates and adds splashscreen to viewport
+{
+	if(!SplashScreenClass)
+	{
+		return;
+	}
+	if(!SplashScreenActive)
+	{
+		SplashScreenActive = CreateWidget<UUserWidget>(this, SplashScreenClass);
+	}
+	if(SplashScreenActive && !SplashScreenActive->IsInViewport())
+	{
+		SplashScreenActive->AddToViewport(100);
+	}
+}
+
+void UWorldInstance::HideSplashscreen() //Hides splashscreen upon load completing
+{
+	if(SplashScreenActive)
+	{
+		SplashScreenActive->RemoveFromParent();
+	}
 }
 
 FString UWorldInstance::LevelStateToText(ELevelState Stage)

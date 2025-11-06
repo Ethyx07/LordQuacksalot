@@ -76,7 +76,7 @@ void ABossLogicManager::UpdateStage(int Index) //Used to update the stage of the
 	{
 		LevelPlayer->SetActorLocation(PlayerSpawn[Index]->GetActorLocation());
 	}
-	
+
 	switch(Index) //Based on the stage, different floors will "break" thereby being hidden and collisions removed
 	{
 	case 0: Stage1Floor->SetActorHiddenInGame(true); Stage1Floor->SetActorEnableCollision(false); BlockingVolume->Destroy(); break;
