@@ -35,6 +35,10 @@ public:
 	void SetCurrentWorldLogic(FString LevelKey, bool bReturningToLobby);
 	void OnLevelLoaded(FString LevelKey, bool bReturningToLobby);
 	void UpdateDeathCounter();
+	void ShowSplashscreen();
+	void HideSplashscreen();
+
+	
 	bool bFromBoss = false;
 
 	FString LevelStateToText(ELevelState Stage);
@@ -50,6 +54,11 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float RotationMultiplier = 5.0f;
+
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<UUserWidget> SplashScreenClass;
+
+	UUserWidget* SplashScreenActive;
 	
 	UPROPERTY(EditAnywhere)
 	TMap<ELevelState, int> BossFailCounter;
