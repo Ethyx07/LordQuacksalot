@@ -40,6 +40,7 @@ void ALobbyLogicManager::OnLevelReturn() //Custom return logic as opposed to the
 	Player->SetActorLocation(PlayerStart->GetActorLocation());
 	PlayerController->Possess(Player); //Destroys old player and creates the new one
 	TempPlayer->Destroy();
+	Player->FollowCamera = MainCamera;
 	PlayerController->SetViewTargetWithBlend(Player->FollowCamera, 0.5);
 	if(CheckLevelCompletion()) //Returns true if all levels aside from boss have been beaten
 	{

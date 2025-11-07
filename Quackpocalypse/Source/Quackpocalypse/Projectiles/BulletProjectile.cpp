@@ -36,6 +36,11 @@ void ABulletProjectile::BeginPlay()
 // Called every frame
 void ABulletProjectile::Tick(float DeltaTime)
 {
+	if(!IsValid(OwningActor))
+	{
+		Destroy();
+		return;
+	}
 	Super::Tick(DeltaTime);
 	FVector NextLocation = GetActorLocation() + MovementDirection * MovementSpeed * DeltaTime;
 	AddActorWorldOffset(MovementDirection * MovementSpeed * DeltaTime, true);

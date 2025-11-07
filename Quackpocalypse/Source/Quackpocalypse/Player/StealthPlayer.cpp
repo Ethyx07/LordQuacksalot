@@ -157,7 +157,7 @@ void AStealthPlayer::BeginPossession(AGhostEnemy* Enemy)
 	PlayAudio(PossessionAudio);
 	if(PossessionWidget)
 	{
-		if(PossessionCounter >= 2)
+		if(PossessionCounter >= 10)
 		{
 			PossessionWidget->ShowPossession();
 			CurrentPossessionValue = MaxPossessionValue;
@@ -262,6 +262,7 @@ void AStealthPlayer::Tick(float DeltaSeconds)
 	}
 	if(CurrentPossessionValue >= MaxPossessionValue && !bGameOver) //Once player has become possessed, level failed and it resets
 	{
+		StopAudio(PossessionAudio);
 		bGameOver = true;
 		UWorldInstance* WorldInstance = Cast<UWorldInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
 		AStealthLogicManager* StealthLogic = Cast<AStealthLogicManager>(WorldInstance->GetCurrentLogic());

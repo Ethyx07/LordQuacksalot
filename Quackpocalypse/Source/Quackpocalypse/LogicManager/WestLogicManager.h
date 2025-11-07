@@ -101,6 +101,9 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	AActor* TrophySpawnLocation;
+
+	UPROPERTY(EditAnywhere)
+	ACameraActor* MainCamera;
 	
 	bool bInitialEncounter = true;
 	int CurrentAreaIndex = 0;

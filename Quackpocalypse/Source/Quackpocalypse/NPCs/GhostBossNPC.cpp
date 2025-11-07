@@ -16,7 +16,7 @@ void AGhostBossNPC::BeginPlay()
 {
 	Super::BeginPlay();
 	StartingRotation = CharacterFlipbook->GetRelativeRotation();
-	GetWorld()->GetTimerManager().SetTimer(UISpawnTimer, this, &AGhostBossNPC::AddUIToViewport, 0.3, false);
+	GetWorld()->GetTimerManager().SetTimer(UISpawnTimer, this, &AGhostBossNPC::AddUIToViewport, 3.5, false);
 }
 
 

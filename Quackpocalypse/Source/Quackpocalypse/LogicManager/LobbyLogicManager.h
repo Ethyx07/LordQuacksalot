@@ -29,6 +29,9 @@ public:
 	void UnlockBossLevel();
 	void StartHintTimer(ELevelState Stage, int Count);
 	void ActivateBossHint(ELevelState Stage, int Count);
+
+	UPROPERTY(EditAnywhere)
+	ACameraActor* MainCamera;
 	
 	APaperPlayer* Player;
 

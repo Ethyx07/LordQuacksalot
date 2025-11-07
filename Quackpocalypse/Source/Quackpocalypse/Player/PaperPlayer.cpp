@@ -309,88 +309,108 @@ void APaperPlayer::ResetMovementState() //Resets player movement and friction va
 // Called every frame
 void APaperPlayer::Tick(float DeltaTime)
 {
-	
 	Super::Tick(DeltaTime);
-	if(bInMainMenu)
-	{
-		if(PauseMenuWidget->IsInViewport())
-		{
-			PauseMenuWidget->SetRenderOpacity(0); //Hides pause menu in main menu
-		}
-	}
-	else
-	{
-		if(PauseMenuWidget->IsInViewport())
-		{
-			if(PauseMenuWidget->GetRenderOpacity() == 0)
-			{
-				PauseMenuWidget->SetRenderOpacity(1);
-			}
-		}
-		else
-		{
-			PauseMenuWidget->AddToViewport();
-			SetPauseMenu();
-		}
-	}
-	if(bFollowCamera && IsValid(FollowCamera)) //Updates follow camera position and rotation. Gave better control for camera in changing levels
-	{
-		FVector PlayerLocation = GetActorLocation();
-		FRotator PlayerRotation = GetActorRotation() + CameraOffsetRotation;
-		FVector CameraLocation = PlayerLocation + PlayerRotation.RotateVector(CameraOffsetLocation);
-		if(IsValid(FollowCamera))
-		{
-			MainPlayerController->SetViewTargetWithBlend(FollowCamera, 0.1f);
-			if(!bInDialogue)
-			{
-				FollowCamera->SetActorLocation(CameraLocation);
-				FollowCamera->SetActorRotation(PlayerRotation);	
-			}
-		}
-		
-	}
-	else if(!IsValid(FollowCamera) || !FollowCamera) //Finds valid camera if none is found
-	{
-		TArray<AActor*> CameraActor;
-		UGameplayStatics::GetAllActorsOfClassWithTag(GetWorld(), ACameraActor::StaticClass(), "FollowCamera", CameraActor);
-		if(CameraActor.Num() > 0)
-		{
-			FollowCamera = Cast<ACameraActor>(CameraActor[0]);
-			CameraDefaultRotation = FollowCamera->GetActorRotation();
-		}
-	}
-	
-	if(GetVelocity().X == 0 && GetVelocity().Y == 0 && CurrentMovementState  == CharacterMovementState::Neutral)
-	{
-		if(IdleFlipbook)
-		{
-			FlipbookComponent->SetFlipbook(IdleFlipbook);
-		}
-	}
-	if(GetVelocity().Z < 0 && CurrentMovementState != CharacterMovementState::Dash) //Checks if player is falling and plays falling portion of animation
-	{
-		CurrentMovementState = CharacterMovementState::Jump;
-		if(FallFlipbook)
-		{
-			FlipbookComponent->SetFlipbook(FallFlipbook);
-		}
-	}
-	else if(GetVelocity().Z == 0 && CurrentMovementState == CharacterMovementState::Jump) //Only plays if player has jumped or had been falling and landed
-	{
-		if(!bPlayerLanded)
-		{
-			PlayAudio(LandAudio);
-			bPlayerLanded = true;
-		}
-		FlipbookComponent->SetFlipbook(LandFlipbook);
-		landDelay += DeltaTime; //Using 0.3 because the land is 3 frames at 10fps and 1 of the frames is 2 frames long (0.4 total)
-		if(landDelay >= 0.3)
-		{
-			CurrentMovementState = CharacterMovementState::Neutral;
-			landDelay = 0;
-			bPlayerLanded = false;
-		}
-	}
+
+  
+    if (!FollowCamera || !IsValid(FollowCamera)) //Only continues if follow camera isn't valid (searches for camera)
+    {
+      
+        TArray<AActor*> CameraActors;
+        UGameplayStatics::GetAllActorsOfClassWithTag(GetWorld(), ACameraActor::StaticClass(), "FollowCamera", CameraActors);
+        if (CameraActors.Num() > 0) 
+        {
+            FollowCamera = Cast<ACameraActor>(CameraActors[0]);
+            if (FollowCamera)
+            {
+                CameraDefaultRotation = FollowCamera->GetActorRotation();
+            }
+        }
+    }
+
+    if (!MainPlayerController || !IsValid(MainPlayerController))
+    {
+        MainPlayerController = Cast<APlayerController>(UGameplayStatics::GetPlayerController(GetWorld(), 0));
+    }
+
+    // Update camera only if both are valid
+    if (FollowCamera && MainPlayerController)
+    {
+        if (bFollowCamera)
+        {
+            FVector PlayerLocation = GetActorLocation();
+            FRotator PlayerRotation = GetActorRotation() + CameraOffsetRotation;
+            FVector CameraLocation = PlayerLocation + PlayerRotation.RotateVector(CameraOffsetLocation);
+
+            MainPlayerController->SetViewTargetWithBlend(FollowCamera, 0.1f);
+            if (!bInDialogue)
+            {
+                FollowCamera->SetActorLocation(CameraLocation);
+                FollowCamera->SetActorRotation(PlayerRotation);
+            }
+        }
+    }
+
+    // Pause menu handling
+    if (PauseMenuWidget)
+    {
+        if (bInMainMenu)
+        {
+            if (PauseMenuWidget->IsInViewport())
+            {
+                PauseMenuWidget->SetRenderOpacity(0);
+            }
+        }
+        else
+        {
+            if (!PauseMenuWidget->IsInViewport())
+            {
+                PauseMenuWidget->AddToViewport();
+                SetPauseMenu();
+            }
+            else if (PauseMenuWidget->GetRenderOpacity() == 0)
+            {
+                PauseMenuWidget->SetRenderOpacity(1);
+            }
+        }
+    }
+
+ 
+    FVector Velocity = GetVelocity();
+
+
+    if (Velocity.X == 0 && Velocity.Y == 0 && CurrentMovementState == CharacterMovementState::Neutral) //If player isnt moving idle anim begins
+    {
+        if (IdleFlipbook)
+        {
+            FlipbookComponent->SetFlipbook(IdleFlipbook);
+        }
+    }
+
+    
+    if (Velocity.Z < 0 && CurrentMovementState != CharacterMovementState::Dash) //Player is falling and not dashing so the fall anim begins
+    {
+        CurrentMovementState = CharacterMovementState::Jump;
+        if (FallFlipbook)
+        {
+            FlipbookComponent->SetFlipbook(FallFlipbook);
+        }
+    }
+    else if (Velocity.Z == 0 && CurrentMovementState == CharacterMovementState::Jump) //If velocity = 0 but state is jump they just landed
+    {
+        if (!bPlayerLanded)
+        {
+            PlayAudio(LandAudio);
+            bPlayerLanded = true;
+        }
+        FlipbookComponent->SetFlipbook(LandFlipbook);
+        landDelay += DeltaTime;
+        if (landDelay >= 0.3f)
+        {
+            CurrentMovementState = CharacterMovementState::Neutral;
+            landDelay = 0.f;
+            bPlayerLanded = false;
+        }
+    }
 
 }
 

@@ -44,7 +44,7 @@ void AWestLogicManager::OnLevelStart() //Gets the current player and removes the
 	
 	TempPlayer->GetController()->Possess(LevelPlayer);
 	TempPlayer->Destroy(); //Need to spawn the new player, destroy the old after possession has occurred
-	
+	LevelPlayer->FollowCamera = MainCamera;
 
 	if(CurrentExitBox)
 	{

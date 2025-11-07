@@ -10,6 +10,7 @@
 #include "Quackpocalypse/Enemy/LordQBoss.h"
 #include "Quackpocalypse/Environmental/Checkpoint.h"
 #include "Quackpocalypse/Environmental/PlatformActor.h"
+#include "Engine/StaticMeshActor.h"
 #include "Quackpocalypse/NPCs/DirectorNPC.h"
 #include "BossLogicManager.generated.h"
 

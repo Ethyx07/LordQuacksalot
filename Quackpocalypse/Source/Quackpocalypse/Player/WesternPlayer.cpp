@@ -56,12 +56,16 @@ void AWesternPlayer::BeginPlay()
 void AWesternPlayer::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
-	if(PauseMenuWidget)
+	if(IsValid(PauseMenuWidget))
 	{
 		if(!bCrosshairReturned && !PauseMenuWidget->bInPauseMenu)
 		{
 			bCrosshairReturned = true;
-			MainPlayerController->CurrentMouseCursor = EMouseCursor::None;
+			if(IsValid(MainPlayerController))
+			{
+				MainPlayerController->CurrentMouseCursor = EMouseCursor::None;
+			}
+			
 		}
 		else if(PauseMenuWidget->bInPauseMenu)
 		{
@@ -76,7 +80,30 @@ void AWesternPlayer::Tick(float DeltaSeconds)
 	{
 		GunFlipbook->SetVisibility(true);
 	}
-	
+	if (bFollowCamera && IsValid(FollowCamera) && IsValid(MainPlayerController))
+	{
+		FVector PlayerLocation = GetActorLocation();
+		FRotator PlayerRotation = GetActorRotation();
+		FVector CameraLocation = PlayerLocation + PlayerRotation.RotateVector(CameraOffsetLocation);
+
+		MainPlayerController->SetViewTargetWithBlend(FollowCamera, 0.1f);
+
+		if (!bInDialogue)
+		{
+			FollowCamera->SetActorLocation(CameraLocation);
+			FollowCamera->SetActorRotation(PlayerRotation);
+		}
+	}
+	else
+	{
+		// Try to find a valid camera if missing
+		TArray<AActor*> CameraActor;
+		UGameplayStatics::GetAllActorsOfClassWithTag(GetWorld(), ACameraActor::StaticClass(), "FollowCamera", CameraActor);
+		if (CameraActor.Num() > 0)
+		{
+			FollowCamera = Cast<ACameraActor>(CameraActor[0]);
+		}
+	}
 }
 
 

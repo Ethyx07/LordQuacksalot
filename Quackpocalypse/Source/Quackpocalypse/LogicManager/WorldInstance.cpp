@@ -31,26 +31,37 @@ void UWorldInstance::SetCurrentWorldLogic(FString LevelKey, bool bReturningToLob
 	
 	if(WorldLogicManagers.Contains(LevelKey)) //Ensures that the key being called is in the list of levels, if not there is no level for it to call
 	{
-		ShowSplashscreen(); //Spawns splashscreen before level loads
+		if(!bReturningToLobby)
+		{
+			ShowSplashscreen(); //Spawns splashscreen before level loads
+		}
 		
 		if(CurrentWorldLogic) //If there is already a current world logic will nullptr it to reset it
 		{
 			CurrentWorldLogic = nullptr;
 		}
-		
+		float LoadTime = 3.0f; //Keeps loading screen up when not returning to lobby
+		if(bReturningToLobby) //When returning to lobby it quickly jolts back
+		{
+			LoadTime = 0.1f;
+		}
 		FTimerHandle LoadTimer;
 		FLatentActionInfo LatentInfo;
 		UGameplayStatics::LoadStreamLevel(this, FName(LevelKey), true, true, LatentInfo); //Streams level but waits 0.2s before next method to ensure new level manager has loaded and level cleanup is complete
 		GetWorld()->GetTimerManager().SetTimer(LoadTimer, [this, LevelKey, bReturningToLobby]()
 		{
 			OnLevelLoaded(LevelKey, bReturningToLobby);
-		}, 3, false);
+		}, LoadTime, false);
 	}
 }
 
 void UWorldInstance::OnLevelLoaded(FString LevelKey, bool bReturningToLobby)
 {
-	HideSplashscreen(); //Hides splash screen on level being loaded in
+	if(!bReturningToLobby)
+	{
+		HideSplashscreen(); //Hides splash screen on level being loaded in
+	}
+	
 	TArray<AActor*> WorldLogic;
 	UGameplayStatics::GetAllActorsOfClassWithTag(GetWorld(), AWorldLogicManager::StaticClass(), FName(LevelKey), WorldLogic);
 
@@ -109,10 +120,11 @@ void UWorldInstance::ShowSplashscreen() //Creates and adds splashscreen to viewp
 
 void UWorldInstance::HideSplashscreen() //Hides splashscreen upon load completing
 {
-	if(SplashScreenActive)
+	/*if(SplashScreenActive)
 	{
 		SplashScreenActive->RemoveFromParent();
-	}
+		SplashScreenActive = nullptr;
+	}*/
 }
 
 FString UWorldInstance::LevelStateToText(ELevelState Stage)
